@@ -1,12 +1,404 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-11-12T11:20:31+01:00",
-  "quellen": [],
+  "aktualisiert": "2026-12-01T18:30:14+01:00",
+  "quellen": [
+    "https://www.pdc-europe.tv/news/auslosung-der-darts-wm-2027-die-erstrundenpartien-stehen-fest",
+    "https://dartspuls.com/darts-wm/turnierbaum/",
+    "https://www.darts1.de/dart-wm/dart-wm-auslosung.php",
+    "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/11/darts-wm-2027-auslosung-heute-live-im-gratis-stream-und-ticker-uebertragung-bei-sport1",
+    "https://www.freebets.com/news/world-darts-championship-2027-draw-luke-littler-route-key-dates/",
+    "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship"
+  ],
   "rounds": [
     {
       "id": 1,
       "best_of": 5
     }
   ],
-  "matches": []
+  "matches": [
+    {
+      "round": 1,
+      "pos": 1,
+      "player1": "Luke Littler",
+      "player2": "Christian Kist"
+    },
+    {
+      "round": 1,
+      "pos": 2,
+      "player1": "Maik Kuivenhoven",
+      "player2": "Adam Sevada"
+    },
+    {
+      "round": 1,
+      "pos": 3,
+      "player1": "Joe Cullen",
+      "player2": "Tommy Morris"
+    },
+    {
+      "round": 1,
+      "pos": 4,
+      "player1": "Scott Williams",
+      "player2": "Jeffrey de Zwaan"
+    },
+    {
+      "round": 1,
+      "pos": 5,
+      "player1": "Chris Dobey",
+      "player2": "Cor Dekker"
+    },
+    {
+      "round": 1,
+      "pos": 6,
+      "player1": "Ian White",
+      "player2": "Kam Weng Cheng"
+    },
+    {
+      "round": 1,
+      "pos": 7,
+      "player1": "Kevin Doets",
+      "player2": "Dawid Herberg"
+    },
+    {
+      "round": 1,
+      "pos": 8,
+      "player1": "Connor Scutt",
+      "player2": "Carl Wilson"
+    },
+    {
+      "round": 1,
+      "pos": 9,
+      "player1": "James Wade",
+      "player2": "Beau Greaves"
+    },
+    {
+      "round": 1,
+      "pos": 10,
+      "player1": "Gabriel Clemens",
+      "player2": "Mal Cuming"
+    },
+    {
+      "round": 1,
+      "pos": 11,
+      "player1": "Cameron Menzies",
+      "player2": "Jack Drayton"
+    },
+    {
+      "round": 1,
+      "pos": 12,
+      "player1": "Jeffrey de Graaf",
+      "player2": "David Fidler"
+    },
+    {
+      "round": 1,
+      "pos": 13,
+      "player1": "Nathan Aspinall",
+      "player2": "Jimmy van Schie"
+    },
+    {
+      "round": 1,
+      "pos": 14,
+      "player1": "Callan Rydz",
+      "player2": "Kaya Baysal"
+    },
+    {
+      "round": 1,
+      "pos": 15,
+      "player1": "Rob Cross",
+      "player2": "Derek Coulson"
+    },
+    {
+      "round": 1,
+      "pos": 16,
+      "player1": "Ricardo Pietreczko",
+      "player2": "Daniel Klose"
+    },
+    {
+      "round": 1,
+      "pos": 17,
+      "player1": "Luke Humphries",
+      "player2": "Owen Bates"
+    },
+    {
+      "round": 1,
+      "pos": 18,
+      "player1": "Bradley Brooks",
+      "player2": "Paul Krohne"
+    },
+    {
+      "round": 1,
+      "pos": 19,
+      "player1": "William O'Connor",
+      "player2": "Lihao Wen"
+    },
+    {
+      "round": 1,
+      "pos": 20,
+      "player1": "Ritchie Edhouse",
+      "player2": "Darius Labanauskas"
+    },
+    {
+      "round": 1,
+      "pos": 21,
+      "player1": "Josh Rock",
+      "player2": "Adam Gawlas"
+    },
+    {
+      "round": 1,
+      "pos": 22,
+      "player1": "James Hurrell",
+      "player2": "Charlie Manby"
+    },
+    {
+      "round": 1,
+      "pos": 23,
+      "player1": "Jermaine Wattimena",
+      "player2": "Jesús Salate"
+    },
+    {
+      "round": 1,
+      "pos": 24,
+      "player1": "Ricky Evans",
+      "player2": "Darryl Pilgrim"
+    },
+    {
+      "round": 1,
+      "pos": 25,
+      "player1": "Jonny Clayton",
+      "player2": "Joe Hunt"
+    },
+    {
+      "round": 1,
+      "pos": 26,
+      "player1": "Cristo Reyes",
+      "player2": "Archie Self"
+    },
+    {
+      "round": 1,
+      "pos": 27,
+      "player1": "Andrew Gilding",
+      "player2": "Lok Yin Lee"
+    },
+    {
+      "round": 1,
+      "pos": 28,
+      "player1": "Kim Huybrechts",
+      "player2": "Haruki Muramatsu"
+    },
+    {
+      "round": 1,
+      "pos": 29,
+      "player1": "Martin Schindler",
+      "player2": "Mario Vandenbogaerde"
+    },
+    {
+      "round": 1,
+      "pos": 30,
+      "player1": "Karel Sedlacek",
+      "player2": "David Munyua"
+    },
+    {
+      "round": 1,
+      "pos": 31,
+      "player1": "Krzysztof Ratajski",
+      "player2": "Jim Long"
+    },
+    {
+      "round": 1,
+      "pos": 32,
+      "player1": "Sebastian Bialecki",
+      "player2": "Christian Perez"
+    },
+    {
+      "round": 1,
+      "pos": 33,
+      "player1": "Gian van Veen",
+      "player2": "Fred Krueger"
+    },
+    {
+      "round": 1,
+      "pos": 34,
+      "player1": "Peter Wright",
+      "player2": "Henry Coates"
+    },
+    {
+      "round": 1,
+      "pos": 35,
+      "player1": "Daryl Gurney",
+      "player2": "András Borbély"
+    },
+    {
+      "round": 1,
+      "pos": 36,
+      "player1": "Mensur Suljovic",
+      "player2": "Stef Kosters"
+    },
+    {
+      "round": 1,
+      "pos": 37,
+      "player1": "Danny Noppert",
+      "player2": "Brayden Hall"
+    },
+    {
+      "round": 1,
+      "pos": 38,
+      "player1": "Justin Hood",
+      "player2": "Daniel Larsson"
+    },
+    {
+      "round": 1,
+      "pos": 39,
+      "player1": "Gary Anderson",
+      "player2": "Jurjen van der Velde"
+    },
+    {
+      "round": 1,
+      "pos": 40,
+      "player1": "Michael Smith",
+      "player2": "Brody Klinge"
+    },
+    {
+      "round": 1,
+      "pos": 41,
+      "player1": "Ross Smith",
+      "player2": "Rusty-Jake Rodriguez"
+    },
+    {
+      "round": 1,
+      "pos": 42,
+      "player1": "Rob Owen",
+      "player2": "David Cameron"
+    },
+    {
+      "round": 1,
+      "pos": 43,
+      "player1": "Niels Zonneveld",
+      "player2": "Gary Mawson"
+    },
+    {
+      "round": 1,
+      "pos": 44,
+      "player1": "Madars Razma",
+      "player2": "Paolo Nebrida"
+    },
+    {
+      "round": 1,
+      "pos": 45,
+      "player1": "Stephen Bunting",
+      "player2": "Motomu Sakai"
+    },
+    {
+      "round": 1,
+      "pos": 46,
+      "player1": "Lukas Wenig",
+      "player2": "Vicky Pruim"
+    },
+    {
+      "round": 1,
+      "pos": 47,
+      "player1": "Dirk van Duijvenbode",
+      "player2": "Rudie van Staden"
+    },
+    {
+      "round": 1,
+      "pos": 48,
+      "player1": "Raymond van Barneveld",
+      "player2": "Gemma Hayter"
+    },
+    {
+      "round": 1,
+      "pos": 49,
+      "player1": "Gerwyn Price",
+      "player2": "Raymond Smith"
+    },
+    {
+      "round": 1,
+      "pos": 50,
+      "player1": "Alan Soutar",
+      "player2": "Alexander Merkx"
+    },
+    {
+      "round": 1,
+      "pos": 51,
+      "player1": "Niko Springer",
+      "player2": "Tom Bissell"
+    },
+    {
+      "round": 1,
+      "pos": 52,
+      "player1": "Brendan Dolan",
+      "player2": "Ryuta Arihara"
+    },
+    {
+      "round": 1,
+      "pos": 53,
+      "player1": "Ryan Searle",
+      "player2": "Tom Sykes"
+    },
+    {
+      "round": 1,
+      "pos": 54,
+      "player1": "Mickey Mansell",
+      "player2": "Cam Crabtree"
+    },
+    {
+      "round": 1,
+      "pos": 55,
+      "player1": "Luke Woodhouse",
+      "player2": "Ben Robb"
+    },
+    {
+      "round": 1,
+      "pos": 56,
+      "player1": "Richard Veenstra",
+      "player2": "Man Lok Leung"
+    },
+    {
+      "round": 1,
+      "pos": 57,
+      "player1": "Michael van Gerwen",
+      "player2": "José Marques"
+    },
+    {
+      "round": 1,
+      "pos": 58,
+      "player1": "Keane Barry",
+      "player2": "Fallon Sherrock"
+    },
+    {
+      "round": 1,
+      "pos": 59,
+      "player1": "Ryan Joyce",
+      "player2": "Leon Weber"
+    },
+    {
+      "round": 1,
+      "pos": 60,
+      "player1": "Mike De Decker",
+      "player2": "Nitin Kumar"
+    },
+    {
+      "round": 1,
+      "pos": 61,
+      "player1": "Wessel Nijman",
+      "player2": "Jamai van den Herik"
+    },
+    {
+      "round": 1,
+      "pos": 62,
+      "player1": "Max Hopp",
+      "player2": "Greg Ritchie"
+    },
+    {
+      "round": 1,
+      "pos": 63,
+      "player1": "Damon Heta",
+      "player2": "Anton Östlund"
+    },
+    {
+      "round": 1,
+      "pos": 64,
+      "player1": "Dave Chisnall",
+      "player2": "Lisa Ashton"
+    }
+  ]
 }
