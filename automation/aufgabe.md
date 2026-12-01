@@ -31,6 +31,7 @@ Diese Datei steuert die geplante Claude-Aufgabe. Sie liegt im Repo, damit Anpass
      - Für jedes Spiel mit `starts_at` in der Vergangenheit und ohne Ergebnis suchst du das Ergebnis (Regel 2). Spiele späterer Runden legst du mit `round` und `pos` an und ergänzt nur `starts_at`. Die Spieler setzt die Datenbank automatisch aus den Siegern. Gib `player1`/`player2` trotzdem an, wenn sie feststehen. Prüfe dabei, dass sie zum Baum passen. Passen sie nicht, nichts schreiben und melden.
      - Ein Walkover oder eine Aufgabe vor Matchbeginn wird mit dem Sieger auf voller Satzzahl und 0 für den Gegner eingetragen. Das erwähnst du im Bericht.
    - **Phase C: das Finale hat ein Ergebnis.** Melde „WM abgeschlossen“ und empfiehl, die geplanten Aufgaben zu deaktivieren. Danach nichts mehr ändern.
+   - **In jeder Phase: Nationalitäten pflegen.** Für jeden Spielernamen in `matches`, der unter `spieler` noch fehlt, ergänzt du den Flaggen-Code (siehe „Format“). Quelle ist die Flagge, mit der PDC, Wikipedia oder dartsdatabase den Spieler führen; England, Schottland, Wales und Nordirland getrennt, so wie die PDC es tut. Der Code muss als Datei `flags/<code>.svg` im Repo existieren. Findest du keine eindeutige Angabe, lässt du den Spieler weg. Bestehende Einträge änderst du nicht.
 3. Gibt es Änderungen: Setze `aktualisiert` auf den aktuellen Zeitstempel und ergänze genutzte Quellen-URLs in `quellen` (die letzten 20 genügen). Prüfe die Datei mit `jq empty data/wm.json` und committe auf `main`, z. B. „Ergebnisse 1. Runde: 6 Spiele“ oder „Spielplan 2. Runde“. Danach pushen.
 4. Warte auf den Lauf der GitHub Action (`gh run list` / `gh run watch`) und lies das Ergebnis.
 5. **Bericht an Mischa** als kurze Nachricht auf Deutsch (SendUserMessage). Während der WM läuft die Aufgabe stündlich; damit Mischas Handy nicht ständig klingelt, geht nur in diesen Fällen eine Nachricht raus:
@@ -47,6 +48,7 @@ Diese Datei steuert die geplante Claude-Aufgabe. Sie liegt im Repo, damit Anpass
   "aktualisiert": "2026-12-12T01:05:00+01:00",
   "quellen": ["https://…"],
   "rounds": [{"id": 1, "best_of": 5}],
+  "spieler": {"Luke Littler": "gb-eng", "Gian van Veen": "nl"},
   "matches": [
     {"round": 1, "pos": 1, "player1": "…", "player2": "…", "starts_at": "2026-12-11 20:00", "sets1": 3, "sets2": 1},
     {"round": 2, "pos": 1, "starts_at": "2026-12-19 14:00"}
@@ -55,6 +57,7 @@ Diese Datei steuert die geplante Claude-Aufgabe. Sie liegt im Repo, damit Anpass
 ```
 - `round`: 1 = 1. Runde, 2 = 2. Runde, 3 = 3. Runde, 4 = Achtelfinale, 5 = Viertelfinale, 6 = Halbfinale, 7 = Finale. Bei 128 Spielern hat Runde 1 64 Spiele, Runde 2 32 und so weiter.
 - Ein Ergebnis ist gültig, wenn eine Seite genau die nötige Satzzahl hat und die andere weniger. Nötig sind (Best of + 1) / 2 Sätze.
+- `spieler`: Spielername exakt wie in `matches` → Flaggen-Code in Kleinbuchstaben. Länder nach ISO 3166-1 (z. B. `nl`, `de`, `be`, `at`, `pl`, `ie`, `us`, `au`, `jp`, `hk`, `mo`), dazu `gb-eng`, `gb-sct`, `gb-wls`, `gb-nir`. Die App zeigt damit Flaggen; die Datenbank braucht das Feld nicht.
 - Einträge nie löschen, nur ergänzen.
 
 Aktuell hinterlegtes Format (Stand WM 2025/26): Runde 1 und 2 Best of 5, Runde 3 und Achtelfinale Best of 7, Viertelfinale 9, Halbfinale 11, Finale 13.

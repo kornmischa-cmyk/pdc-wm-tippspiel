@@ -80,6 +80,7 @@
     codeError: null,       // 'changed', wenn ein gespeicherter Code nicht mehr gilt
     rounds: {},
     matches: [],
+    countries: {},         // Spielername (normalisiert) → Flaggen-Code, aus data/wm.json
     myTips: {},
     publicTips: [],
     board: [],
@@ -167,14 +168,34 @@
     };
   }
 
+  // Nationalitäten stehen in data/wm.json („spieler“), gepflegt von der Automatik.
+  // Fehlt die Datei oder ein Eintrag, gibt es einfach keine Flagge.
+  const normName = (n) => String(n || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+  async function loadCountries() {
+    try {
+      const res = await fetch('data/wm.json', { cache: 'no-cache' });
+      if (!res.ok) return state.countries;
+      const map = (await res.json()).spieler || {};
+      return Object.fromEntries(Object.entries(map)
+        .filter(([, c]) => /^[a-z]{2}(-[a-z]{3})?$/.test(String(c)))
+        .map(([n, c]) => [normName(n), c]));
+    } catch { return state.countries; }
+  }
+  function flag(name) {
+    const c = name && state.countries[normName(name)];
+    return c ? `<img class="flag" src="flags/${c}.svg" alt="" width="20" height="15" decoding="async">` : '';
+  }
+
   async function loadAll() {
-    const [r, m, board, pub, players] = await Promise.all([
+    const [r, m, board, pub, players, countries] = await Promise.all([
       db.from('rounds').select('*'),
       db.from('matches').select('*'),
       rpc('leaderboard', team()),
       rpc('get_public_tips', team()),
-      rpc('list_players', team())
+      rpc('list_players', team()),
+      loadCountries()
     ]);
+    state.countries = countries;
     if (r.error) throw new Error(r.error.message);
     if (m.error) throw new Error(m.error.message);
     state.rounds = Object.fromEntries(r.data.map((x) => [x.id, x]));
@@ -283,7 +304,7 @@
     const winner = t ? pName(m, t.pick) : '';
     const cls = ['match', t && 'tipped', locked && 'locked'].filter(Boolean).join(' ');
 
-    const side = (s) => `<button type="button" class="side${t && t.pick !== s ? ' other' : ''}" data-action="pick" data-id="${m.id}" data-pick="${s}" aria-pressed="${t?.pick === s}"${locked ? ' disabled' : ''}>${esc(pName(m, s))}</button>`;
+    const side = (s) => `<button type="button" class="side${t && t.pick !== s ? ' other' : ''}" data-action="pick" data-id="${m.id}" data-pick="${s}" aria-pressed="${t?.pick === s}"${locked ? ' disabled' : ''}>${flag(s === 1 ? m.player1 : m.player2)}${esc(pName(m, s))}</button>`;
 
     let label;
     if (locked) label = t ? `Dein Tipp: <b>${esc(winner)}</b>` : 'Kein Tipp abgegeben';
@@ -331,7 +352,7 @@
   // Kommende Paarungen, bei denen noch ein Spieler fehlt: sichtbar, aber nicht tippbar.
   function upcomingCard(m) {
     const a = slotLabel(m, 1), b = slotLabel(m, 2);
-    const slot = (x) => `<span class="slot${x.open ? ' tbd' : ''}">${esc(x.text)}</span>`;
+    const slot = (x) => `<span class="slot${x.open ? ' tbd' : ''}">${x.open ? '' : flag(x.text)}${esc(x.text)}</span>`;
     const when = m.start ? `${fmtDay.format(m.start)}, ${fmtTime.format(m.start)}` : 'Beginn folgt';
     return `<article class="match upcoming" aria-label="${esc(`${a.text} gegen ${b.text}, ${when}`)}"><div class="meta"><span>${esc(when)}</span><span>Best of ${m.round.best_of}</span></div><div class="pick">${slot(a)}<span class="vs">vs</span>${slot(b)}</div></article>`;
   }
@@ -527,7 +548,7 @@
       ? `${short1} ${m.sets1}:${m.sets2} ${short2}, dein Tipp ${mine ? ptsText(mine.points) : 'fehlt'}`
       : `${short1} gegen ${short2}, läuft, dein Tipp ${tipLabel(m, mine)}`;
 
-    return `<details class="result${reveal ? ' reveal' : ''}" data-result="${m.id}"${isOpen ? ' open' : ''}><summary aria-label="${esc(summaryLabel)}"><div class="meta">${m.start ? `<span class="time">${fmtTime.format(m.start)}</span>` : ''}<span>${esc(m.round.name)}</span><span>Best of ${m.round.best_of}</span>${m.finished ? '' : '<span class="badge live">läuft</span>'}${mult > 1 ? '<span class="badge x2">×2<span class="sr-only"> Punkte doppelt</span></span>' : ''}</div><div class="scoreline"><span class="p${cls(1)}">${esc(pName(m, 1))}</span>${sets}<span class="p r${cls(2)}">${esc(pName(m, 2))}</span></div><div class="mytip"><span class="tip"><span class="k">Dein Tipp</span><b>${esc(tipLabel(m, mine))}</b>${calc ? `<span class="calc">${calc}</span>` : ''}</span>${big}${ICON.chev}</div></summary><ul class="tiplist">${list || '<li><span class="t">Noch keine Profile.</span></li>'}</ul></details>`;
+    return `<details class="result${reveal ? ' reveal' : ''}" data-result="${m.id}"${isOpen ? ' open' : ''}><summary aria-label="${esc(summaryLabel)}"><div class="meta">${m.start ? `<span class="time">${fmtTime.format(m.start)}</span>` : ''}<span>${esc(m.round.name)}</span><span>Best of ${m.round.best_of}</span>${m.finished ? '' : '<span class="badge live">läuft</span>'}${mult > 1 ? '<span class="badge x2">×2<span class="sr-only"> Punkte doppelt</span></span>' : ''}</div><div class="scoreline"><span class="p${cls(1)}">${flag(m.player1)}${esc(pName(m, 1))}</span>${sets}<span class="p r${cls(2)}">${flag(m.player2)}${esc(pName(m, 2))}</span></div><div class="mytip"><span class="tip"><span class="k">Dein Tipp</span><b>${esc(tipLabel(m, mine))}</b>${calc ? `<span class="calc">${calc}</span>` : ''}</span>${big}${ICON.chev}</div></summary><ul class="tiplist">${list || '<li><span class="t">Noch keine Profile.</span></li>'}</ul></details>`;
   }
 
   function renderErgebnisse() {
