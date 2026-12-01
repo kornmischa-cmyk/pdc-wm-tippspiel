@@ -182,8 +182,6 @@ details.reveal[open] .tiplist li:nth-child(n+7) { animation-delay: 270ms }
 .chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; border: 0; border-radius: 999px; background: 0 0; color: var(--muted); font: 600 0.9375rem/1 var(--ft); cursor: pointer; transition: background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out) }
 .chip[aria-pressed=true] { background: var(--creme); color: var(--sisal-ink) }
 .view .stack { gap: 10px }
-.note { display: flex; gap: 10px; align-items: flex-start; margin: 24px 0 0; padding: 14px; border: 1px dashed var(--edge); border-radius: var(--r-l); font: 500 0.875rem/1.4 var(--ft); color: var(--muted) }
-.note svg { width: 18px; height: 18px; flex: none; margin-top: 1px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
 .empty { display: grid; justify-items: center; gap: 10px; margin-top: 20px; padding: 36px 20px 32px; text-align: center; border: 1px solid var(--line); border-radius: var(--r-l); background: radial-gradient(80% 70% at 50% 0,rgba(255,236,200,.08),rgba(255,236,200,0) 70%),var(--surface) }
 .empty svg { width: 56px; height: 56px; margin-bottom: 4px; fill: none; stroke: var(--edge); stroke-width: 1.5 }
 .empty svg .hit { fill: var(--green); stroke: none }
@@ -612,3 +610,12 @@ body.app { margin: 0; min-height: 100vh; min-height: 100dvh; --tb-h: 61px }
 .info-sec ul { display: grid; gap: 6px; padding-left: 18px }
 .info-sec p + p, .info-sec ul + p { margin-top: 10px }
 .info-back { margin-top: 28px }
+
+/* Spiele ohne Beginnzeit und kommende Paarungen */
+.meta .time.tbd { font: 500 0.9375rem/1.2 var(--ft); color: var(--muted); letter-spacing: 0 }
+.upcoming-sec { margin-top: 32px }
+.upcoming-sec > .sub { margin: 6px 0 0; font: 500 0.875rem/1.4 var(--ft); color: var(--muted) }
+.round-h { margin: 18px 0 8px; font: 600 1rem/1.2 var(--fd); letter-spacing: .06em; text-transform: uppercase; color: var(--muted) }
+.match.upcoming { gap: 10px; background: transparent; box-shadow: none; border-style: dashed }
+.slot { display: grid; place-items: center; min-height: 56px; padding: 8px 10px; border-radius: var(--r-m); border: 1.5px solid var(--line); color: var(--creme); font: 500 1.1875rem/1.12 var(--fd); letter-spacing: .01em; text-align: center; overflow-wrap: break-word; hyphens: auto }
+.slot.tbd { border-style: dashed; color: var(--muted); font: 500 0.875rem/1.3 var(--ft); letter-spacing: 0 }

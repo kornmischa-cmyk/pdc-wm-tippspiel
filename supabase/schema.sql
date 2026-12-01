@@ -11,7 +11,8 @@
 --     Ohne festgelegten Code ist alles zu. Festlegen im SQL Editor:
 --       select public.set_team_code('dein-code');
 --   * Alles andere läuft über Funktionen (RPC), die Name + PIN prüfen.
---   * Fremde Tipps gibt es erst ab Spielbeginn (starts_at <= now()).
+--   * Fremde Tipps gibt es erst ab Spielbeginn (starts_at <= now()) oder
+--     mit dem Ergebnis. Getippt werden kann ohne Beginnzeit bis zum Ergebnis.
 --   * Nach 8 falschen PINs ist ein Profil 15 Minuten gesperrt.
 -- =====================================================================
 
@@ -280,10 +281,12 @@ begin
 
   select * into m from public.matches where id = p_match;
   if not found then return jsonb_build_object('ok', false, 'error', 'match_unknown'); end if;
-  if m.player1 is null or m.player2 is null or m.starts_at is null then
+  -- Tippbar, sobald beide Spieler feststehen. Ohne Beginnzeit gibt es (noch)
+  -- keinen Tippschluss; gesperrt wird dann spätestens mit dem Ergebnis.
+  if m.player1 is null or m.player2 is null then
     return jsonb_build_object('ok', false, 'error', 'match_not_ready');
   end if;
-  if m.starts_at <= now() or m.sets1 is not null then
+  if (m.starts_at is not null and m.starts_at <= now()) or m.sets1 is not null then
     return jsonb_build_object('ok', false, 'error', 'locked_match');
   end if;
 

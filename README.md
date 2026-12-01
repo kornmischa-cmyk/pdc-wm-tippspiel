@@ -67,7 +67,8 @@ Am einfachsten mit dem Code im Link, dann muss ihn niemand abtippen:
 ## Während der WM
 
 Im Normalfall läuft alles automatisch: Die geplante Claude-Aufgabe sucht Spielplan und Ergebnisse im Web und schreibt sie nach `data/wm.json`. Die GitHub Action überträgt sie nach Supabase. Die Regeln dafür stehen in `automation/aufgabe.md`:
-- Ein Ergebnis wird nur eingetragen, wenn zwei Quellen übereinstimmen.
+- Paarungen kommen in die App, sobald der Turnierbaum feststeht, auch ohne Beginnzeit. Ohne Beginnzeit sind sie tippbar, bis die Zeit nachgetragen ist (dann gilt sie als Tippschluss) oder ein Ergebnis vorliegt. Paarungen mit erst einem bekannten Spieler stehen unter „Kommende Paarungen“.
+- Ein Ergebnis wird eingetragen, wenn es auf pdc.tv steht oder zwei andere Quellen übereinstimmen.
 - Bestehende Ergebnisse werden nie still überschrieben. Ein Widerspruch erscheint als **Konflikt** im Protokoll und lässt die Action rot werden. GitHub schickt dir dann eine Mail.
 - Einen Konflikt löst du, indem du entweder das Ergebnis im Admin-Bereich korrigierst oder in `data/wm.json` beim betroffenen Spiel `"force": true` ergänzt.
 
@@ -85,7 +86,7 @@ Sobald Auslosung und Sessionplan veröffentlicht sind (z. B. auf sport1.de), kan
 
 - `round`: 1 = 1. Runde, 2 = 2. Runde, 3 = 3. Runde, 4 = Achtelfinale, 5 = Viertelfinale, 6 = Halbfinale, 7 = Finale
 - `pos`: Position im Turnierbaum der jeweiligen Runde. Die Gewinner von Position 1 und 2 treffen in der nächsten Runde auf Position 1, die von 3 und 4 auf Position 2 und so weiter. **Wichtig:** Die Reihenfolge muss dem offiziellen Turnierbaum folgen, nicht der Reihenfolge im Spielplan. Sonst landen die Sieger in falschen Paarungen.
-- `starts_at`: deutsche Zeit. Bei den späteren Runden reicht `round`, `pos` und `starts_at`, leere Felder bleiben unverändert.
+- `starts_at`: deutsche Zeit, optional. Fehlt sie, ist das Spiel ohne Tippschluss tippbar, bis die Zeit nachgetragen ist oder ein Ergebnis vorliegt. Bei den späteren Runden reicht `round`, `pos` und `starts_at`, leere Felder bleiben unverändert.
 
 ### Ergebnisse eintragen
 Unter **Admin → Spieltag** den Tag wählen, die Sätze eintragen und auf **Speichern** tippen. Danach passiert automatisch:

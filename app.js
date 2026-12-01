@@ -26,7 +26,6 @@
     clock: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
     lock: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
     warn: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17v.5"/></svg>',
-    hourglass: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M7 21h10M8 3c0 5 8 6 8 9s-8 4-8 9M16 3c0 5-8 6-8 9s8 4 8 9"/></svg>',
     chev: '<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg>',
     refresh: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>',
     logout: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l4-4-4-4M14 12H4"/></svg>',
@@ -162,7 +161,8 @@
     return {
       ...m, round: r, start, ft, finished,
       started: !!start && start.getTime() <= Date.now(),
-      ready: !!(m.player1 && m.player2 && start),
+      // Tippbar, sobald beide Spieler feststehen; die Beginnzeit kann nachkommen.
+      ready: !!(m.player1 && m.player2),
       winner: finished ? (m.sets1 === ft ? 1 : 2) : null
     };
   }
@@ -178,9 +178,7 @@
     if (r.error) throw new Error(r.error.message);
     if (m.error) throw new Error(m.error.message);
     state.rounds = Object.fromEntries(r.data.map((x) => [x.id, x]));
-    state.matches = m.data.map(enrich).sort((a, b) =>
-      (a.start ? a.start.getTime() : Infinity) - (b.start ? b.start.getTime() : Infinity) ||
-      a.round_id - b.round_id || a.pos - b.pos);
+    state.matches = m.data.map(enrich).sort(byStart);
     state.board = board || [];
     state.publicTips = pub || [];
     state.players = players || [];
@@ -194,6 +192,11 @@
     if (state.filter === 'offen') state.filterIds = untippedIds();
   }
 
+  // Mit Beginnzeit nach Zeit, ohne Beginnzeit dahinter nach Runde und Baumposition.
+  function byStart(a, b) {
+    return (a.start ? a.start.getTime() : Infinity) - (b.start ? b.start.getTime() : Infinity) ||
+      a.round_id - b.round_id || a.pos - b.pos;
+  }
   const refreshStatus = () => { state.matches = state.matches.map(enrich); };
   const openMatches = () => state.matches.filter((m) => m.ready && !m.started && !m.finished);
   const untippedIds = () => new Set(openMatches().filter((m) => !state.myTips[m.id]).map((m) => m.id));
@@ -218,6 +221,7 @@
 
   // Tippschluss-Hinweis: > 24 Std keiner · bis 24 Std Text · < 3 Std Umriss · < 60 Min kräftig
   function deadline(m) {
+    if (!m.start) return '';
     const min = (m.start.getTime() - Date.now()) / 60000;
     if (min > 24 * 60) return '';
     if (min < 60) return `<span class="deadline now">${ICON.clock}Tippschluss in ${Math.max(1, Math.round(min))} Min</span>`;
@@ -242,6 +246,19 @@
     return t.loser_sets != null ? `${n} ${m.ft}:${t.loser_sets}` : n;
   };
   const ptsText = (p) => (p > 0 ? `+${p}` : String(p));
+
+  // Gruppen im Tippen-Bereich: Spieltag, bei Spielen ohne Beginnzeit die Runde.
+  const groupKey = (m) => (m.start ? dayKey(m.start) : `r${m.round_id}`);
+  const groupLabel = (m) => (m.start ? fmtDay.format(m.start) : m.round.name);
+
+  // Offener Platz einer Paarung: „Sieger Littler/Kist“ aus dem Vorrunden-Spiel.
+  function slotLabel(m, side) {
+    const name = side === 1 ? m.player1 : m.player2;
+    if (name) return { text: name, open: false };
+    const f = state.matches.find((x) => x.round_id === m.round_id - 1 && x.pos === 2 * m.pos - (side === 1 ? 1 : 0));
+    if (f && f.player1 && f.player2) return { text: `Sieger ${shortName(f.player1)}/${shortName(f.player2)}`, open: true };
+    return { text: 'steht noch nicht fest', open: true };
+  }
 
   function groupByDay(list) {
     const groups = new Map();
@@ -280,21 +297,22 @@
     const bonus = locked ? '' : `<span class="bonus"><span aria-hidden="true">exakt +${2 * mult}</span><span class="sr-only">Exaktes Ergebnis bringt ${2 * mult} Zusatzpunkte</span></span>`;
     const groupLabel = t ? `Exaktes Ergebnis für ${winner}` : 'Exaktes Ergebnis, erst Sieger wählen';
 
-    const meta = `<div class="meta"><span class="time">${fmtTime.format(m.start)}</span><span>${esc(m.round.name)}</span><span>Best of ${m.round.best_of}</span>${mult > 1 ? '<span class="badge x2">Punkte ×2</span>' : ''}${locked ? `<span class="deadline locked">${ICON.lock}Tippschluss</span>` : deadline(m)}</div>`;
+    const when = m.start ? fmtTime.format(m.start) : 'Beginn folgt';
+    const meta = `<div class="meta"><span class="time${m.start ? '' : ' tbd'}">${when}</span><span>${esc(m.round.name)}</span><span>Best of ${m.round.best_of}</span>${mult > 1 ? '<span class="badge x2">Punkte ×2</span>' : ''}${locked ? `<span class="deadline locked">${ICON.lock}Tippschluss</span>` : deadline(m)}</div>`;
 
     const errBlock = err ? `<div class="card-error" role="alert" tabindex="-1">${ICON.warn}<div><p>${esc(err)}</p><a href="#ergebnisse">Tipps der anderen ansehen</a></div></div>` : '';
 
-    return `<article class="${cls}" data-card="${m.id}" aria-label="${esc(`${pName(m, 1)} gegen ${pName(m, 2)}, ${fmtTime.format(m.start)}`)}">${meta}<div class="pick">${side(1)}<span class="vs">vs</span>${side(2)}</div><div class="exact" role="group" aria-label="${esc(groupLabel)}"><span class="label">${label}</span>${bonus}${scores}<span class="saving"${phase === 'saving' ? '' : ' hidden'}>speichert …</span><span class="saved"${phase === 'saved' ? '' : ' hidden'}>gespeichert</span></div>${errBlock}</article>`;
+    return `<article class="${cls}" data-card="${m.id}" aria-label="${esc(`${pName(m, 1)} gegen ${pName(m, 2)}, ${m.start ? fmtTime.format(m.start) : 'Beginn folgt'}`)}">${meta}<div class="pick">${side(1)}<span class="vs">vs</span>${side(2)}</div><div class="exact" role="group" aria-label="${esc(groupLabel)}"><span class="label">${label}</span>${bonus}${scores}<span class="saving"${phase === 'saving' ? '' : ' hidden'}>speichert …</span><span class="saved"${phase === 'saved' ? '' : ' hidden'}>gespeichert</span></div>${errBlock}</article>`;
   }
 
   // Bezug der Statusleiste: der nächste Spieltag mit offenen Spielen.
   function nextDayInfo() {
     const open = openMatches();
     if (!open.length) return null;
-    const key = dayKey(open[0].start);
-    const list = open.filter((m) => dayKey(m.start) === key);
+    const key = groupKey(open[0]);
+    const list = open.filter((m) => groupKey(m) === key);
     const tipped = list.filter((m) => state.myTips[m.id]).length;
-    return { key, label: fmtDay.format(open[0].start), list, tipped, left: list.length - tipped };
+    return { key, label: groupLabel(open[0]), list, tipped, left: list.length - tipped };
   }
 
   function statusbar(info) {
@@ -305,27 +323,46 @@
   }
 
   function dayStatus(key) {
-    const list = openMatches().filter((m) => dayKey(m.start) === key);
+    const list = openMatches().filter((m) => groupKey(m) === key);
     const left = list.filter((m) => !state.myTips[m.id]).length;
     return left > 0 ? `<span class="day-status"><b>${left}</b> offen</span>` : '<span class="day-status done">alle getippt</span>';
   }
 
-  function pendingNote() {
-    const n = state.matches.filter((m) => !m.ready && !m.finished).length;
-    if (!n) return '';
-    return `<p class="note">${ICON.hourglass}<span>${n} weitere ${n === 1 ? 'Spiel folgt' : 'Spiele folgen'}, sobald Paarung und Beginn feststehen.</span></p>`;
+  // Kommende Paarungen, bei denen noch ein Spieler fehlt: sichtbar, aber nicht tippbar.
+  function upcomingCard(m) {
+    const a = slotLabel(m, 1), b = slotLabel(m, 2);
+    const slot = (x) => `<span class="slot${x.open ? ' tbd' : ''}">${esc(x.text)}</span>`;
+    const when = m.start ? `${fmtDay.format(m.start)}, ${fmtTime.format(m.start)}` : 'Beginn folgt';
+    return `<article class="match upcoming" aria-label="${esc(`${a.text} gegen ${b.text}, ${when}`)}"><div class="meta"><span>${esc(when)}</span><span>Best of ${m.round.best_of}</span></div><div class="pick">${slot(a)}<span class="vs">vs</span>${slot(b)}</div></article>`;
+  }
+
+  function upcomingSection() {
+    const list = state.matches.filter((m) => !m.ready && !m.finished)
+      .sort((a, b) => a.round_id - b.round_id || a.pos - b.pos);
+    if (!list.length) return '';
+    let html = '<section class="upcoming-sec" aria-labelledby="upcomingH"><h2 class="day" id="upcomingH"><span>Kommende Paarungen</span></h2>'
+      + '<p class="sub">Tippbar, sobald beide Spieler feststehen.</p>';
+    const byRound = new Map();
+    for (const m of list) {
+      if (!byRound.has(m.round_id)) byRound.set(m.round_id, []);
+      byRound.get(m.round_id).push(m);
+    }
+    for (const ms of byRound.values()) {
+      html += `<h3 class="round-h">${esc(ms[0].round.name)}</h3><div class="stack">${ms.map(upcomingCard).join('')}</div>`;
+    }
+    return html + '</section>';
   }
 
   function renderTippen() {
     const h1 = '<h1 class="sr-only">Tippen</h1>';
     if (!state.matches.length) {
-      view.innerHTML = `${h1}<div class="empty">${ICON.bracket}<h2>Noch keine Spiele</h2><p>Sobald Auslosung und Spielplan feststehen, erscheinen die Partien hier.</p></div>`;
+      view.innerHTML = `${h1}<div class="empty">${ICON.bracket}<h2>Noch keine Spiele</h2><p>Sobald die Auslosung feststeht, erscheinen die Paarungen hier. Die Uhrzeiten kommen nach und nach dazu.</p></div>`;
       return;
     }
     const info = nextDayInfo();
     const extra = state.matches.filter((m) => state.lockedErr[m.id] && !(m.ready && !m.started && !m.finished));
     if (!info && !extra.length) {
-      view.innerHTML = `${h1}<div class="empty">${ICON.timer}<h2>Gerade nichts zu tippen</h2><p>Im Moment ist kein Spiel offen.</p><a class="btn" href="#ergebnisse">Zu den Ergebnissen</a></div>${pendingNote()}`;
+      view.innerHTML = `${h1}<div class="empty">${ICON.timer}<h2>Gerade nichts zu tippen</h2><p>Im Moment ist kein Spiel offen.</p><a class="btn" href="#ergebnisse">Zu den Ergebnissen</a></div>${upcomingSection()}`;
       return;
     }
     let base = openMatches();
@@ -333,21 +370,27 @@
       if (!state.filterIds) state.filterIds = untippedIds();
       base = base.filter((m) => state.filterIds.has(m.id));
     }
-    const shown = [...base, ...extra].sort((a, b) => a.start - b.start);
+    const shown = [...base, ...extra].sort(byStart);
 
     let html = h1 + (info ? statusbar(info) : '');
     if (!shown.length) {
       html += `<div class="empty">${ICON.rings}<h2>Alles getippt</h2><p>Du hast auf alle offenen Spiele getippt. Ändern geht bis zum Spielbeginn.</p><button type="button" class="btn" data-action="filter" data-f="alle">Alle anzeigen</button></div>`;
     } else {
-      for (const [key, list] of groupByDay(shown)) {
-        const label = esc(fmtDay.format(list[0].start));
+      const groups = new Map();
+      for (const m of shown) {
+        const k = groupKey(m);
+        if (!groups.has(k)) groups.set(k, []);
+        groups.get(k).push(m);
+      }
+      for (const [key, list] of groups) {
+        const label = esc(list[0].start ? fmtDay.format(list[0].start) : `${list[0].round.name} · Beginn folgt`);
         html += info && key === info.key
           ? `<h2 class="sr-only"><span>${label}</span></h2>`
           : `<h2 class="day" data-day="${key}"><span>${label}</span>${dayStatus(key)}</h2>`;
         html += `<div class="stack">${list.map(matchCard).join('')}</div>`;
       }
     }
-    view.innerHTML = html + pendingNote();
+    view.innerHTML = html + upcomingSection();
   }
 
   // Nach dem Tippen: Karte, Statusleiste und Tagesstatus mitziehen, Fokus halten.
