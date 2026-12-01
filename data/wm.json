@@ -1,6 +1,6 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-01T19:00:24+01:00",
+  "aktualisiert": "2026-12-01T19:09:23+01:00",
   "quellen": [
     "https://dartspuls.com/darts-wm/turnierbaum/",
     "https://en.wikipedia.org/wiki/2026_Grand_Slam_of_Darts",
@@ -14,7 +14,10 @@
     "https://www.dartsdatabase.co.uk/player-profile-live.php?pid=77896",
     "https://www.freebets.com/news/world-darts-championship-2027-draw-luke-littler-route-key-dates/",
     "https://www.pdc-europe.tv/news/auslosung-der-darts-wm-2027-die-erstrundenpartien-stehen-fest",
-    "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/11/darts-wm-2027-auslosung-heute-live-im-gratis-stream-und-ticker-uebertragung-bei-sport1"
+    "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/11/darts-wm-2027-auslosung-heute-live-im-gratis-stream-und-ticker-uebertragung-bei-sport1",
+    "https://www.sport1.de/daten/darts-sport/pdc-darts-wm/spielplan",
+    "https://club.betcity.nl/wk-darts/stef-kosters",
+    "https://www.squawka.com/nl/?p=46001"
   ],
   "rounds": [
     {
@@ -526,6 +529,15 @@
     "Dave Chisnall": "gb-eng",
     "Lisa Ashton": "gb-eng",
     "Jeffrey de Graaf": "se",
-    "Mickey Mansell": "ie"
+    "Mickey Mansell": "ie",
+    "David Fidler": "cz",
+    "Kaya Baysal": "tr",
+    "Paul Krohne": "de",
+    "Lihao Wen": "cn",
+    "Gary Mawson": "us",
+    "Raymond Smith": "au",
+    "José Marques": "pt",
+    "Stef Kosters": "nl",
+    "Rudie van Staden": "za"
   }
 }
