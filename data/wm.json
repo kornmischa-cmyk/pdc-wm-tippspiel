@@ -1,6 +1,6 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-01T19:09:23+01:00",
+  "aktualisiert": "2026-12-01T19:12:38+01:00",
   "quellen": [
     "https://dartspuls.com/darts-wm/turnierbaum/",
     "https://en.wikipedia.org/wiki/2026_Grand_Slam_of_Darts",
@@ -529,7 +529,7 @@
     "Dave Chisnall": "gb-eng",
     "Lisa Ashton": "gb-eng",
     "Jeffrey de Graaf": "se",
-    "Mickey Mansell": "ie",
+    "Mickey Mansell": "gb-nir",
     "David Fidler": "cz",
     "Kaya Baysal": "tr",
     "Paul Krohne": "de",
