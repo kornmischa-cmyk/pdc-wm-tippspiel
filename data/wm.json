@@ -1,6 +1,6 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-01T19:12:38+01:00",
+  "aktualisiert": "2026-12-02T01:37:25+01:00",
   "quellen": [
     "https://dartspuls.com/darts-wm/turnierbaum/",
     "https://en.wikipedia.org/wiki/2026_Grand_Slam_of_Darts",
@@ -17,7 +17,10 @@
     "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/11/darts-wm-2027-auslosung-heute-live-im-gratis-stream-und-ticker-uebertragung-bei-sport1",
     "https://www.sport1.de/daten/darts-sport/pdc-darts-wm/spielplan",
     "https://club.betcity.nl/wk-darts/stef-kosters",
-    "https://www.squawka.com/nl/?p=46001"
+    "https://www.squawka.com/nl/?p=46001",
+    "https://www.skysports.com/darts/news/13618783/world-darts-championship-2027-schedule-and-dates-for-luke-littler-michael-van-gerwen-beau-greaves-matches-confirmed",
+    "https://www.espn.com/darts/story/_/id/50135614/world-darts-championship-2026-2027-results-schedule",
+    "https://www.alexandrapalace.com/blog/all-you-need-to-know-world-darts-championship/"
   ],
   "rounds": [
     {
@@ -30,385 +33,449 @@
       "round": 1,
       "pos": 1,
       "player1": "Luke Littler",
-      "player2": "Christian Kist"
+      "player2": "Christian Kist",
+      "starts_at": "2026-12-11 20:00"
     },
     {
       "round": 1,
       "pos": 2,
       "player1": "Maik Kuivenhoven",
-      "player2": "Adam Sevada"
+      "player2": "Adam Sevada",
+      "starts_at": "2026-12-12 20:00"
     },
     {
       "round": 1,
       "pos": 3,
       "player1": "Joe Cullen",
-      "player2": "Tommy Morris"
+      "player2": "Tommy Morris",
+      "starts_at": "2026-12-11 20:00"
     },
     {
       "round": 1,
       "pos": 4,
       "player1": "Scott Williams",
-      "player2": "Jeffrey de Zwaan"
+      "player2": "Jeffrey de Zwaan",
+      "starts_at": "2026-12-12 13:30"
     },
     {
       "round": 1,
       "pos": 5,
       "player1": "Chris Dobey",
-      "player2": "Cor Dekker"
+      "player2": "Cor Dekker",
+      "starts_at": "2026-12-13 13:30"
     },
     {
       "round": 1,
       "pos": 6,
       "player1": "Ian White",
-      "player2": "Kam Weng Cheng"
+      "player2": "Kam Weng Cheng",
+      "starts_at": "2026-12-13 13:30"
     },
     {
       "round": 1,
       "pos": 7,
       "player1": "Kevin Doets",
-      "player2": "Dawid Herberg"
+      "player2": "Dawid Herberg",
+      "starts_at": "2026-12-16 13:30"
     },
     {
       "round": 1,
       "pos": 8,
       "player1": "Connor Scutt",
-      "player2": "Carl Wilson"
+      "player2": "Carl Wilson",
+      "starts_at": "2026-12-13 13:30"
     },
     {
       "round": 1,
       "pos": 9,
       "player1": "James Wade",
-      "player2": "Beau Greaves"
+      "player2": "Beau Greaves",
+      "starts_at": "2026-12-12 20:00"
     },
     {
       "round": 1,
       "pos": 10,
       "player1": "Gabriel Clemens",
-      "player2": "Mal Cuming"
+      "player2": "Mal Cuming",
+      "starts_at": "2026-12-12 20:00"
     },
     {
       "round": 1,
       "pos": 11,
       "player1": "Cameron Menzies",
-      "player2": "Jack Drayton"
+      "player2": "Jack Drayton",
+      "starts_at": "2026-12-12 13:30"
     },
     {
       "round": 1,
       "pos": 12,
       "player1": "Jeffrey de Graaf",
-      "player2": "David Fidler"
+      "player2": "David Fidler",
+      "starts_at": "2026-12-11 20:00"
     },
     {
       "round": 1,
       "pos": 13,
       "player1": "Nathan Aspinall",
-      "player2": "Jimmy van Schie"
+      "player2": "Jimmy van Schie",
+      "starts_at": "2026-12-19 20:00"
     },
     {
       "round": 1,
       "pos": 14,
       "player1": "Callan Rydz",
-      "player2": "Kaya Baysal"
+      "player2": "Kaya Baysal",
+      "starts_at": "2026-12-12 13:30"
     },
     {
       "round": 1,
       "pos": 15,
       "player1": "Rob Cross",
-      "player2": "Derek Coulson"
+      "player2": "Derek Coulson",
+      "starts_at": "2026-12-14 20:00"
     },
     {
       "round": 1,
       "pos": 16,
       "player1": "Ricardo Pietreczko",
-      "player2": "Daniel Klose"
+      "player2": "Daniel Klose",
+      "starts_at": "2026-12-19 20:00"
     },
     {
       "round": 1,
       "pos": 17,
       "player1": "Luke Humphries",
-      "player2": "Owen Bates"
+      "player2": "Owen Bates",
+      "starts_at": "2026-12-16 20:00"
     },
     {
       "round": 1,
       "pos": 18,
       "player1": "Bradley Brooks",
-      "player2": "Paul Krohne"
+      "player2": "Paul Krohne",
+      "starts_at": "2026-12-17 20:00"
     },
     {
       "round": 1,
       "pos": 19,
       "player1": "William O'Connor",
-      "player2": "Lihao Wen"
+      "player2": "Lihao Wen",
+      "starts_at": "2026-12-18 20:00"
     },
     {
       "round": 1,
       "pos": 20,
       "player1": "Ritchie Edhouse",
-      "player2": "Darius Labanauskas"
+      "player2": "Darius Labanauskas",
+      "starts_at": "2026-12-17 13:30"
     },
     {
       "round": 1,
       "pos": 21,
       "player1": "Josh Rock",
-      "player2": "Adam Gawlas"
+      "player2": "Adam Gawlas",
+      "starts_at": "2026-12-16 13:30"
     },
     {
       "round": 1,
       "pos": 22,
       "player1": "James Hurrell",
-      "player2": "Charlie Manby"
+      "player2": "Charlie Manby",
+      "starts_at": "2026-12-15 20:00"
     },
     {
       "round": 1,
       "pos": 23,
       "player1": "Jermaine Wattimena",
-      "player2": "Jesús Salate"
+      "player2": "Jesús Salate",
+      "starts_at": "2026-12-17 20:00"
     },
     {
       "round": 1,
       "pos": 24,
       "player1": "Ricky Evans",
-      "player2": "Darryl Pilgrim"
+      "player2": "Darryl Pilgrim",
+      "starts_at": "2026-12-17 20:00"
     },
     {
       "round": 1,
       "pos": 25,
       "player1": "Jonny Clayton",
-      "player2": "Joe Hunt"
+      "player2": "Joe Hunt",
+      "starts_at": "2026-12-15 20:00"
     },
     {
       "round": 1,
       "pos": 26,
       "player1": "Cristo Reyes",
-      "player2": "Archie Self"
+      "player2": "Archie Self",
+      "starts_at": "2026-12-15 20:00"
     },
     {
       "round": 1,
       "pos": 27,
       "player1": "Andrew Gilding",
-      "player2": "Lok Yin Lee"
+      "player2": "Lok Yin Lee",
+      "starts_at": "2026-12-13 13:30"
     },
     {
       "round": 1,
       "pos": 28,
       "player1": "Kim Huybrechts",
-      "player2": "Haruki Muramatsu"
+      "player2": "Haruki Muramatsu",
+      "starts_at": "2026-12-14 20:00"
     },
     {
       "round": 1,
       "pos": 29,
       "player1": "Martin Schindler",
-      "player2": "Mario Vandenbogaerde"
+      "player2": "Mario Vandenbogaerde",
+      "starts_at": "2026-12-18 13:30"
     },
     {
       "round": 1,
       "pos": 30,
       "player1": "Karel Sedlacek",
-      "player2": "David Munyua"
+      "player2": "David Munyua",
+      "starts_at": "2026-12-16 20:00"
     },
     {
       "round": 1,
       "pos": 31,
       "player1": "Krzysztof Ratajski",
-      "player2": "Jim Long"
+      "player2": "Jim Long",
+      "starts_at": "2026-12-19 13:30"
     },
     {
       "round": 1,
       "pos": 32,
       "player1": "Sebastian Bialecki",
-      "player2": "Christian Perez"
+      "player2": "Christian Perez",
+      "starts_at": "2026-12-16 13:30"
     },
     {
       "round": 1,
       "pos": 33,
       "player1": "Gian van Veen",
-      "player2": "Fred Krueger"
+      "player2": "Fred Krueger",
+      "starts_at": "2026-12-13 20:00"
     },
     {
       "round": 1,
       "pos": 34,
       "player1": "Peter Wright",
-      "player2": "Henry Coates"
+      "player2": "Henry Coates",
+      "starts_at": "2026-12-18 13:30"
     },
     {
       "round": 1,
       "pos": 35,
       "player1": "Daryl Gurney",
-      "player2": "András Borbély"
+      "player2": "András Borbély",
+      "starts_at": "2026-12-15 13:30"
     },
     {
       "round": 1,
       "pos": 36,
       "player1": "Mensur Suljovic",
-      "player2": "Stef Kosters"
+      "player2": "Stef Kosters",
+      "starts_at": "2026-12-17 13:30"
     },
     {
       "round": 1,
       "pos": 37,
       "player1": "Danny Noppert",
-      "player2": "Brayden Hall"
+      "player2": "Brayden Hall",
+      "starts_at": "2026-12-19 13:30"
     },
     {
       "round": 1,
       "pos": 38,
       "player1": "Justin Hood",
-      "player2": "Daniel Larsson"
+      "player2": "Daniel Larsson",
+      "starts_at": "2026-12-15 13:30"
     },
     {
       "round": 1,
       "pos": 39,
       "player1": "Gary Anderson",
-      "player2": "Jurjen van der Velde"
+      "player2": "Jurjen van der Velde",
+      "starts_at": "2026-12-13 20:00"
     },
     {
       "round": 1,
       "pos": 40,
       "player1": "Michael Smith",
-      "player2": "Brody Klinge"
+      "player2": "Brody Klinge",
+      "starts_at": "2026-12-14 20:00"
     },
     {
       "round": 1,
       "pos": 41,
       "player1": "Ross Smith",
-      "player2": "Rusty-Jake Rodriguez"
+      "player2": "Rusty-Jake Rodriguez",
+      "starts_at": "2026-12-14 20:00"
     },
     {
       "round": 1,
       "pos": 42,
       "player1": "Rob Owen",
-      "player2": "David Cameron"
+      "player2": "David Cameron",
+      "starts_at": "2026-12-16 13:30"
     },
     {
       "round": 1,
       "pos": 43,
       "player1": "Niels Zonneveld",
-      "player2": "Gary Mawson"
+      "player2": "Gary Mawson",
+      "starts_at": "2026-12-12 20:00"
     },
     {
       "round": 1,
       "pos": 44,
       "player1": "Madars Razma",
-      "player2": "Paolo Nebrida"
+      "player2": "Paolo Nebrida",
+      "starts_at": "2026-12-13 20:00"
     },
     {
       "round": 1,
       "pos": 45,
       "player1": "Stephen Bunting",
-      "player2": "Motomu Sakai"
+      "player2": "Motomu Sakai",
+      "starts_at": "2026-12-17 13:30"
     },
     {
       "round": 1,
       "pos": 46,
       "player1": "Lukas Wenig",
-      "player2": "Vicky Pruim"
+      "player2": "Vicky Pruim",
+      "starts_at": "2026-12-13 20:00"
     },
     {
       "round": 1,
       "pos": 47,
       "player1": "Dirk van Duijvenbode",
-      "player2": "Rudie van Staden"
+      "player2": "Rudie van Staden",
+      "starts_at": "2026-12-17 13:30"
     },
     {
       "round": 1,
       "pos": 48,
       "player1": "Raymond van Barneveld",
-      "player2": "Gemma Hayter"
+      "player2": "Gemma Hayter",
+      "starts_at": "2026-12-16 20:00"
     },
     {
       "round": 1,
       "pos": 49,
       "player1": "Gerwyn Price",
-      "player2": "Raymond Smith"
+      "player2": "Raymond Smith",
+      "starts_at": "2026-12-17 20:00"
     },
     {
       "round": 1,
       "pos": 50,
       "player1": "Alan Soutar",
-      "player2": "Alexander Merkx"
+      "player2": "Alexander Merkx",
+      "starts_at": "2026-12-15 13:30"
     },
     {
       "round": 1,
       "pos": 51,
       "player1": "Niko Springer",
-      "player2": "Tom Bissell"
+      "player2": "Tom Bissell",
+      "starts_at": "2026-12-16 20:00"
     },
     {
       "round": 1,
       "pos": 52,
       "player1": "Brendan Dolan",
-      "player2": "Ryuta Arihara"
+      "player2": "Ryuta Arihara",
+      "starts_at": "2026-12-18 13:30"
     },
     {
       "round": 1,
       "pos": 53,
       "player1": "Ryan Searle",
-      "player2": "Tom Sykes"
+      "player2": "Tom Sykes",
+      "starts_at": "2026-12-15 13:30"
     },
     {
       "round": 1,
       "pos": 54,
       "player1": "Mickey Mansell",
-      "player2": "Cam Crabtree"
+      "player2": "Cam Crabtree",
+      "starts_at": "2026-12-18 20:00"
     },
     {
       "round": 1,
       "pos": 55,
       "player1": "Luke Woodhouse",
-      "player2": "Ben Robb"
+      "player2": "Ben Robb",
+      "starts_at": "2026-12-19 20:00"
     },
     {
       "round": 1,
       "pos": 56,
       "player1": "Richard Veenstra",
-      "player2": "Man Lok Leung"
+      "player2": "Man Lok Leung",
+      "starts_at": "2026-12-19 13:30"
     },
     {
       "round": 1,
       "pos": 57,
       "player1": "Michael van Gerwen",
-      "player2": "José Marques"
+      "player2": "José Marques",
+      "starts_at": "2026-12-18 20:00"
     },
     {
       "round": 1,
       "pos": 58,
       "player1": "Keane Barry",
-      "player2": "Fallon Sherrock"
+      "player2": "Fallon Sherrock",
+      "starts_at": "2026-12-18 20:00"
     },
     {
       "round": 1,
       "pos": 59,
       "player1": "Ryan Joyce",
-      "player2": "Leon Weber"
+      "player2": "Leon Weber",
+      "starts_at": "2026-12-18 13:30"
     },
     {
       "round": 1,
       "pos": 60,
       "player1": "Mike De Decker",
-      "player2": "Nitin Kumar"
+      "player2": "Nitin Kumar",
+      "starts_at": "2026-12-19 20:00"
     },
     {
       "round": 1,
       "pos": 61,
       "player1": "Wessel Nijman",
-      "player2": "Jamai van den Herik"
+      "player2": "Jamai van den Herik",
+      "starts_at": "2026-12-12 13:30"
     },
     {
       "round": 1,
       "pos": 62,
       "player1": "Max Hopp",
-      "player2": "Greg Ritchie"
+      "player2": "Greg Ritchie",
+      "starts_at": "2026-12-11 20:00"
     },
     {
       "round": 1,
       "pos": 63,
       "player1": "Damon Heta",
-      "player2": "Anton Östlund"
+      "player2": "Anton Östlund",
+      "starts_at": "2026-12-15 20:00"
     },
     {
       "round": 1,
       "pos": 64,
       "player1": "Dave Chisnall",
-      "player2": "Lisa Ashton"
+      "player2": "Lisa Ashton",
+      "starts_at": "2026-12-19 13:30"
     }
   ],
   "spieler": {
