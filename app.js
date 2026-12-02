@@ -58,6 +58,9 @@
     round_unknown: 'Diese Runde gibt es nicht.',
     import_format: 'Der Import muss eine JSON-Liste sein.',
     self_delete: 'Du kannst dein eigenes Profil nicht löschen.',
+    bonus_locked: 'Tippschluss: Die Sondertipps sind seit WM-Beginn gesperrt.',
+    bonus_invalid: 'Diese Antwort ist nicht möglich.',
+    bonus_unknown: 'Diese Frage gibt es nicht.',
     team_code: 'Dieser Code stimmt nicht.'
   };
   const isNetwork = (e) => !e?.code && /fetch|network|load failed|netzwerk/i.test(e?.message || '');
@@ -81,6 +84,10 @@
     rounds: {},
     matches: [],
     countries: {},         // Spielername (normalisiert) → Flaggen-Code, aus data/wm.json
+    bonus: null,           // Sondertipps: { deadline, locked, questions, tips }
+    myBonus: {},           // question_id → { answer, correct, points }
+    bonusOpen: null,       // Frage, deren Spielerauswahl gerade offen ist
+    bonusSearch: '',
     myTips: {},
     publicTips: [],
     board: [],
@@ -187,15 +194,17 @@
   }
 
   async function loadAll() {
-    const [r, m, board, pub, players, countries] = await Promise.all([
+    const [r, m, board, pub, players, countries, bonus] = await Promise.all([
       db.from('rounds').select('*'),
       db.from('matches').select('*'),
       rpc('leaderboard', team()),
       rpc('get_public_tips', team()),
       rpc('list_players', team()),
-      loadCountries()
+      loadCountries(),
+      rpc('get_bonus', team()).catch(() => null)
     ]);
     state.countries = countries;
+    state.bonus = bonus;
     if (r.error) throw new Error(r.error.message);
     if (m.error) throw new Error(m.error.message);
     state.rounds = Object.fromEntries(r.data.map((x) => [x.id, x]));
@@ -206,6 +215,10 @@
     if (state.session) {
       const t = await rpc('get_my_tips', auth());
       state.myTips = Object.fromEntries(t.tips.map((x) => [x.match_id, x]));
+      if (state.bonus) {
+        const b = await rpc('get_my_bonus', auth()).catch(() => null);
+        state.myBonus = b ? Object.fromEntries(b.tips.map((x) => [x.question_id, x])) : {};
+      }
     }
     state.loaded = true;
     state.loadError = null;
@@ -383,7 +396,7 @@
     const info = nextDayInfo();
     const extra = state.matches.filter((m) => state.lockedErr[m.id] && !(m.ready && !m.started && !m.finished));
     if (!info && !extra.length) {
-      view.innerHTML = `${h1}<div class="empty">${ICON.timer}<h2>Gerade nichts zu tippen</h2><p>Im Moment ist kein Spiel offen.</p><a class="btn" href="#ergebnisse">Zu den Ergebnissen</a></div>${upcomingSection()}`;
+      view.innerHTML = `${h1}${bonusTeaser()}<div class="empty">${ICON.timer}<h2>Gerade nichts zu tippen</h2><p>Im Moment ist kein Spiel offen.</p><a class="btn" href="#ergebnisse">Zu den Ergebnissen</a></div>${upcomingSection()}`;
       return;
     }
     let base = openMatches();
@@ -393,7 +406,7 @@
     }
     const shown = [...base, ...extra].sort(byStart);
 
-    let html = h1 + (info ? statusbar(info) : '');
+    let html = h1 + bonusTeaser() + (info ? statusbar(info) : '');
     if (!shown.length) {
       html += `<div class="empty">${ICON.rings}<h2>Alles getippt</h2><p>Du hast auf alle offenen Spiele getippt. Ändern geht bis zum Spielbeginn.</p><button type="button" class="btn" data-action="filter" data-f="alle">Alle anzeigen</button></div>`;
     } else {
@@ -578,12 +591,113 @@
   // Rangliste
   // ------------------------------------------------------------------
 
+  // ------------------------------------------------------------------
+  // Sondertipps
+  // ------------------------------------------------------------------
+
+  const fieldPlayers = () => [...new Set(state.matches.filter((m) => m.round_id === 1)
+    .flatMap((m) => [m.player1, m.player2]).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'de'));
+  const bonusWhen = () => {
+    const d = new Date(state.bonus.deadline);
+    return `${fmtDay.format(d)}, ${fmtTime.format(d)} Uhr`;
+  };
+  const answerLabel = (q, v) => (v === 'keiner' ? (q.id === 'neun_darter' ? 'Keiner wirft einen' : 'Keiner checkt sie') : v);
+
+  function bonusTeaser() {
+    const b = state.bonus;
+    if (!b || !b.questions.length) return '';
+    const n = b.questions.length;
+    const done = b.questions.filter((q) => state.myBonus[q.id]).length;
+    if (b.locked) {
+      return `<a class="bonus-teaser locked" href="#sondertipps"><span class="bt-k">Sondertipps</span><span class="bt-t">Gesperrt seit WM-Beginn · Tipps aller ansehen</span><span class="bt-go" aria-hidden="true"></span></a>`;
+    }
+    return `<a class="bonus-teaser${done < n ? ' todo' : ''}" href="#sondertipps"><span class="bt-k">Sondertipps</span><span class="bt-t">${done} von ${n} getippt · bis ${esc(bonusWhen())}</span><span class="bt-go" aria-hidden="true"></span></a>`;
+  }
+
+  function bonusOptions(q) {
+    if (q.kind === 'german') return fieldPlayers().filter((n) => state.countries[normName(n)] === 'de');
+    const term = normName(state.bonusSearch);
+    const list = fieldPlayers().filter((n) => !term || normName(n).includes(term));
+    return q.kind === 'player_or_none' && (!term || 'keiner'.includes(term)) ? ['keiner', ...list] : list;
+  }
+
+  function bonusList(q) {
+    const cur = state.myBonus[q.id]?.answer;
+    const opts = bonusOptions(q);
+    if (!opts.length) return '<p class="bq-none">Kein Spieler gefunden.</p>';
+    return `<ul class="bq-list" role="list">${opts.map((v) => `<li><button type="button" class="bq-opt" data-action="bq-pick" data-q="${q.id}" data-v="${esc(v)}" aria-pressed="${cur === v}">${v === 'keiner' ? '' : flag(v)}${esc(answerLabel(q, v))}</button></li>`).join('')}</ul>`;
+  }
+
+  function bonusQuestion(q) {
+    const b = state.bonus;
+    const mine = state.myBonus[q.id];
+    const head = `<div class="bq-head"><h2>${esc(q.title)}</h2><span class="bq-pts">${q.points} Pkt</span></div>${q.hint ? `<p class="bq-hint">${esc(q.hint)}</p>` : ''}`;
+    const show = (v) => (q.kind === 'number' ? esc(v) : `${v === 'keiner' ? '' : flag(v)}${esc(answerLabel(q, v))}`);
+    const resolved = q.kind === 'number' ? q.number != null : q.answers.length > 0;
+
+    if (b.locked) {
+      const res = resolved
+        ? `<p class="bq-res"><span class="k">Auflösung</span>${q.kind === 'number' ? esc(String(q.number)) : q.answers.map(show).join(', ')}</p>`
+        : '<p class="bq-res open"><span class="k">Auflösung</span>steht noch aus</p>';
+      const my = mine
+        ? `<p class="bq-mine${resolved ? (mine.correct ? ' hit' : ' miss') : ''}"><span class="k">Dein Tipp</span>${show(mine.answer)}${resolved && mine.correct ? ` <b>+${mine.points}</b>` : ''}</p>`
+        : '<p class="bq-mine none"><span class="k">Dein Tipp</span>kein Tipp</p>';
+      const all = b.tips.filter((t) => t.question_id === q.id);
+      const list = all.length
+        ? `<details class="reveal"><summary>Tipps aller (${all.length})</summary><ul class="tiplist">${all.map((t) => `<li${t.player_id === state.session.id ? ' class="me"' : ''}><span class="n">${esc(t.name)}</span><span class="t">${show(t.answer)}</span>${resolved && t.correct ? `<span class="pts">+${t.points}</span>` : ''}</li>`).join('')}</ul></details>`
+        : '';
+      return `<section class="bq" id="bq-${q.id}">${head}${res}${my}${list}</section>`;
+    }
+
+    if (q.kind === 'number') {
+      return `<section class="bq" id="bq-${q.id}">${head}<form class="bq-num" data-q="${q.id}" novalidate><label class="f">Deine Schätzung<input name="n" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" value="${esc(mine?.answer || '')}"></label><button type="submit" class="btn">Speichern</button></form>${mine ? `<p class="bq-saved">Gespeichert: ${esc(mine.answer)}</p>` : ''}</section>`;
+    }
+
+    const open = state.bonusOpen === q.id;
+    const current = mine ? `<span class="bq-cur">${show(mine.answer)}</span>` : '<span class="bq-cur none">Noch kein Tipp</span>';
+    const toggle = `<button type="button" class="btn small" data-action="bq-open" data-q="${q.id}" aria-expanded="${open}" aria-controls="bqp-${q.id}">${open ? 'Schließen' : mine ? 'Ändern' : 'Wählen'}</button>`;
+    const search = q.kind === 'german' ? '' : `<label class="f bq-search">Spieler suchen<input type="search" data-action="bq-search" data-q="${q.id}" value="${esc(state.bonusSearch)}" autocomplete="off" enterkeyhint="search"></label>`;
+    const panel = open ? `<div class="bq-panel" id="bqp-${q.id}">${search}<div class="bq-scroll" data-list="${q.id}">${bonusList(q)}</div>${mine ? `<button type="button" class="btn-text" data-action="bq-clear" data-q="${q.id}">Tipp löschen</button>` : ''}</div>` : '';
+    return `<section class="bq" id="bq-${q.id}">${head}<div class="bq-row">${current}${toggle}</div>${panel}</section>`;
+  }
+
+  function renderBonus() {
+    const b = state.bonus;
+    if (!b) {
+      view.innerHTML = `<div class="empty">${ICON.timer}<h2>Sondertipps kommen gleich</h2><p>Die Sondertipps sind noch nicht freigeschaltet.</p><a class="btn" href="#tippen">Zurück zum Tippen</a></div>`;
+      return;
+    }
+    const done = b.questions.filter((q) => state.myBonus[q.id]).length;
+    const sub = b.locked ? `Gesperrt seit ${esc(bonusWhen())}` : `${done} von ${b.questions.length} getippt · tippbar bis ${esc(bonusWhen())}`;
+    view.innerHTML = `<div class="rank-head"><h1>Sondertipps</h1><p class="sub">${sub}</p></div>`
+      + `<p class="bq-intro">${b.locked ? 'Die Punkte kommen dazu, sobald eine Frage aufgelöst ist.' : 'Einmal vor WM-Beginn tippen. Die Punkte zählen zur Rangliste; die Tipps der anderen siehst du ab WM-Beginn.'}</p>`
+      + `<div class="bq-stack">${b.questions.map(bonusQuestion).join('')}</div>`;
+  }
+
+  async function saveBonus(qid, value) {
+    try {
+      await rpc('save_bonus_tip', { ...auth(), p_question: qid, p_answer: value ?? '' });
+      if (value == null || value === '') delete state.myBonus[qid];
+      else state.myBonus[qid] = { question_id: qid, answer: String(value), correct: false, points: 0 };
+      const q = state.bonus.questions.find((x) => x.id === qid);
+      state.bonusOpen = null; state.bonusSearch = '';
+      renderBonus();
+      view.querySelector(`#bq-${qid} [data-action="bq-open"], #bq-${qid} input[name="n"]`)?.focus();
+      announce(value ? `${q.title} Gespeichert: ${answerLabel(q, String(value))}` : `${q.title} Tipp gelöscht`);
+    } catch (e) {
+      toast(errText(e), true);
+      if (e.code === 'bonus_locked') reload(true);
+    }
+  }
+
   function renderRangliste() {
     const meId = state.session?.id;
     const finishedCount = state.matches.filter((m) => m.finished).length;
-    const rows = [...state.board].sort((a, b) => b.points - a.points || b.exacts - a.exacts || a.name.localeCompare(b.name, 'de'));
+    // Wie in der Datenbank: Punkte, dann Abstand bei der 180er-Schätzfrage, dann exakte Tipps.
+    const est = (r) => (r.est_diff == null ? Infinity : r.est_diff);
+    const rows = [...state.board].sort((a, b) => b.points - a.points || est(a) - est(b) || b.exacts - a.exacts || a.name.localeCompare(b.name, 'de'));
     let rank = 0; let prev = null;
-    rows.forEach((r, i) => { const k = `${r.points}|${r.exacts}`; if (k !== prev) { rank = i + 1; prev = k; } r.rank = rank; });
+    rows.forEach((r, i) => { const k = `${r.points}|${est(r)}|${r.exacts}`; if (k !== prev) { rank = i + 1; prev = k; } r.rank = rank; });
 
     const du = '<span class="du"><span class="sr-only">, </span>du</span>';
     const sub = `${plural(rows.length, 'Tipper', 'Tipper')} · ${finishedCount ? `nach ${plural(finishedCount, 'Spiel', 'Spielen')}` : 'noch kein Ergebnis'}`;
@@ -618,7 +732,7 @@
     } else if (rest.length) {
       html += `<ol class="board-list">${rest.map((r) => {
         const me = r.player_id === meId;
-        return `<li${me ? ' class="me" id="me" tabindex="-1"' : ''}><span class="rank">${finishedCount ? r.rank : '–'}</span><div><div class="pname">${esc(r.name)}${me ? ` ${du}` : ''}</div><div class="pstats">${finishedCount ? `${r.hits} Treffer · ${r.exacts} exakt · ${r.tipped} gewertet` : 'noch nichts gewertet'}</div></div><div class="ppoints">${r.points}<small>Pkt</small></div></li>`;
+        return `<li${me ? ' class="me" id="me" tabindex="-1"' : ''}><span class="rank">${finishedCount ? r.rank : '–'}</span><div><div class="pname">${esc(r.name)}${me ? ` ${du}` : ''}</div><div class="pstats">${finishedCount ? `${r.hits} Treffer · ${r.exacts} exakt · ${r.tipped} gewertet${r.bonus ? ` · ${r.bonus} Sonder` : ''}` : 'noch nichts gewertet'}</div></div><div class="ppoints">${r.points}<small>Pkt</small></div></li>`;
       }).join('')}</ol>`;
     }
 
@@ -773,7 +887,7 @@
     loadBotLog();
   }
 
-  const BOT_KIND = { neu: 'Neu', update: 'Update', ergebnis: 'Ergebnis', korrektur: 'Korrektur', konflikt: 'Konflikt', fehler: 'Fehler' };
+  const BOT_KIND = { neu: 'Neu', update: 'Update', ergebnis: 'Ergebnis', korrektur: 'Korrektur', konflikt: 'Konflikt', fehler: 'Fehler', sonder: 'Sondertipp' };
 
   async function loadBotLog() {
     if (!document.getElementById('botlog')) return;
@@ -807,7 +921,7 @@
   if ('ResizeObserver' in window) new ResizeObserver(syncSticky).observe(topbar);
   window.addEventListener('resize', syncSticky);
 
-  const VIEWS = { tippen: renderTippen, ergebnisse: renderErgebnisse, rangliste: renderRangliste, admin: renderAdmin };
+  const VIEWS = { tippen: renderTippen, ergebnisse: renderErgebnisse, rangliste: renderRangliste, admin: renderAdmin, sondertipps: renderBonus };
 
   function renderFrame() {
     document.getElementById('brandTitle').textContent = CFG.title || 'WM-Tippspiel';
@@ -841,7 +955,8 @@
     view.removeAttribute('aria-busy');
     if (!state.session) return renderAuth();
     const v = currentView();
-    for (const a of tabs.querySelectorAll('a')) a.setAttribute('aria-current', a.dataset.tab === v ? 'page' : 'false');
+    const tab = v === 'sondertipps' ? 'tippen' : v;
+    for (const a of tabs.querySelectorAll('a')) a.setAttribute('aria-current', a.dataset.tab === tab ? 'page' : 'false');
     view.className = 'view';
     VIEWS[v]();
     syncSticky();
@@ -958,6 +1073,22 @@
       return;
     }
 
+    if (a === 'bq-open') {
+      const q = b.dataset.q;
+      state.bonusOpen = state.bonusOpen === q ? null : q;
+      state.bonusSearch = '';
+      renderBonus();
+      const sec = view.querySelector(`#bq-${q}`);
+      (state.bonusOpen ? sec?.querySelector('[data-action="bq-search"], .bq-opt') : sec?.querySelector('[data-action="bq-open"]'))?.focus();
+      return;
+    }
+    if (a === 'bq-pick') {
+      const q = b.dataset.q; const v = b.dataset.v;
+      if (state.myBonus[q]?.answer === v) { state.bonusOpen = null; renderBonus(); view.querySelector(`#bq-${q} [data-action="bq-open"]`)?.focus(); return; }
+      return saveBonus(q, v);
+    }
+    if (a === 'bq-clear') return saveBonus(b.dataset.q, null);
+
     if (a === 'pick') {
       const m = state.matches.find((x) => x.id === id);
       if (!m) return;
@@ -1001,6 +1132,16 @@
     }
   });
 
+  // Spielersuche in den Sondertipps: nur die Liste neu zeichnen, damit der Fokus im Feld bleibt.
+  view.addEventListener('input', (ev) => {
+    const inp = ev.target.closest('[data-action="bq-search"]');
+    if (!inp) return;
+    state.bonusSearch = inp.value;
+    const q = state.bonus?.questions.find((x) => x.id === inp.dataset.q);
+    const box = view.querySelector(`[data-list="${inp.dataset.q}"]`);
+    if (q && box) box.innerHTML = bonusList(q);
+  });
+
   view.addEventListener('change', (ev) => {
     if (ev.target.matches('[data-action="admin-day"]')) {
       state.adminDay = ev.target.value;
@@ -1035,6 +1176,12 @@
     const f = ev.target;
     const fd = Object.fromEntries(new FormData(f));
     const btn = f.querySelector('[type="submit"]');
+
+    if (f.classList.contains('bq-num')) {
+      const v = String(fd.n || '').trim();
+      if (v && !/^[0-9]{1,6}$/.test(v)) { toast('Bitte nur eine ganze Zahl eingeben.', true); f.querySelector('input')?.focus(); return; }
+      return saveBonus(f.dataset.q, v || null);
+    }
 
     if (f.id === 'codeForm') {
       const code = (fd.code || '').trim();

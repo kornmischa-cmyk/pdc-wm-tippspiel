@@ -73,6 +73,45 @@ create table if not exists public.tips (
   primary key (player_id, match_id)
 );
 
+-- Sondertipps: Fragen vor WM-Beginn (Weltmeister, Neun-Darter, …).
+create table if not exists public.bonus_questions (
+  id     text primary key,
+  sort   int  not null,
+  title  text not null,
+  hint   text,
+  kind   text not null check (kind in ('player', 'player_or_none', 'german', 'number')),
+  points int  not null
+);
+
+create table if not exists public.bonus_tips (
+  player_id   bigint not null references public.players(id) on delete cascade,
+  question_id text   not null references public.bonus_questions(id) on delete cascade,
+  answer      text   not null,
+  updated_at  timestamptz not null default now(),
+  primary key (player_id, question_id)
+);
+
+-- Auflösung: richtige Antworten (bei Gleichstand mehrere, „keiner“ möglich)
+-- oder die Zahl bei der Schätzfrage. Trägt die Automatik ein.
+create table if not exists public.bonus_answers (
+  question_id text primary key references public.bonus_questions(id) on delete cascade,
+  answers     text[] not null default '{}',
+  number      int,
+  updated_at  timestamptz not null default now()
+);
+
+insert into public.bonus_questions (id, sort, title, hint, kind, points) values
+  ('weltmeister',       10, 'Wer wird Weltmeister?', null, 'player', 15),
+  ('neun_darter',       20, 'Wer wirft den ersten Neun-Darter?', 'Oder wirft keiner einen?', 'player_or_none', 10),
+  ('meiste_180',        30, 'Wer wirft die meisten 180er?', 'Bei Gleichstand zählen alle.', 'player', 8),
+  ('hoechster_average', 40, 'Wer spielt den höchsten Average in einem Match?', null, 'player', 8),
+  ('check_170',         50, 'Wer checkt die 170?', 'Richtig, wenn dein Spieler mindestens einmal 170 checkt. Oder checkt keiner?', 'player_or_none', 6),
+  ('check_150',         60, 'Wer checkt die 150?', 'Richtig, wenn dein Spieler mindestens einmal 150 checkt. Oder checkt keiner?', 'player_or_none', 4),
+  ('bester_deutscher',  70, 'Welcher Deutsche kommt am weitesten?', 'Bei Gleichstand zählen alle.', 'german', 5),
+  ('anzahl_180',        80, 'Wie viele 180er gibt es im ganzen Turnier?', 'Der nächste Tipp gewinnt. Entscheidet auch bei Punktgleichheit in der Rangliste.', 'number', 5)
+on conflict (id) do update set sort = excluded.sort, title = excluded.title, hint = excluded.hint,
+  kind = excluded.kind, points = excluded.points;
+
 -- Mannschaftscode (nur als Hash). Genau eine Zeile.
 create table if not exists public.team_config (
   id         int primary key default 1 check (id = 1),
@@ -89,6 +128,10 @@ alter table public.matches enable row level security;
 alter table public.players enable row level security;
 alter table public.tips    enable row level security;
 alter table public.team_config enable row level security;
+alter table public.bonus_questions enable row level security;
+alter table public.bonus_tips enable row level security;
+alter table public.bonus_answers enable row level security;
+revoke all on public.bonus_questions, public.bonus_tips, public.bonus_answers from anon, authenticated;
 
 revoke all on public.rounds, public.matches, public.players, public.tips, public.team_config from anon, authenticated;
 grant select on public.rounds, public.matches to anon, authenticated;
@@ -223,6 +266,7 @@ drop function if exists public.register_player(text, text);
 drop function if exists public.login(text, text);
 drop function if exists public.get_public_tips();
 drop function if exists public.leaderboard();
+drop function if exists public.leaderboard(text);  -- Rückgabe um Sondertipps erweitert
 
 create or replace function public.list_players(p_code text)
 returns table (id bigint, name text) language plpgsql stable security definer
@@ -344,22 +388,192 @@ begin
   order by st.match_id, lower(p.name);
 end $$;
 
+-- Punkte = Spiele + Sondertipps. Bei Gleichstand entscheidet zuerst die
+-- Schätzfrage (Abstand zur Zahl der 180er), dann die Zahl exakter Tipps.
 create or replace function public.leaderboard(p_code text)
-returns table (player_id bigint, name text, points int, hits int, exacts int, tipped int)
+returns table (player_id bigint, name text, points int, hits int, exacts int, tipped int, bonus int, est_diff int)
 language plpgsql stable security definer
 set search_path = public, extensions as $$
 begin
   perform public._require_team(p_code);
   return query
+  with g as (
+    select st.player_id,
+           sum(st.points)::int                             as pts,
+           (count(*) filter (where st.hit))::int           as hits,
+           (count(*) filter (where st.exact))::int         as exacts,
+           (count(*) filter (where st.finished))::int      as tipped
+    from public._scored_tips() st group by st.player_id
+  ), b as (
+    select bs.player_id, sum(bs.points)::int as bonus,
+           min(bs.diff) filter (where bs.question_id = 'anzahl_180') as est_diff
+    from public._bonus_scores() bs group by bs.player_id
+  )
   select p.id, p.name,
-         coalesce(sum(st.points), 0)::int,
-         (count(*) filter (where st.hit))::int,
-         (count(*) filter (where st.exact))::int,
-         (count(st.player_id) filter (where st.finished))::int
+         (coalesce(g.pts, 0) + coalesce(b.bonus, 0))::int,
+         coalesce(g.hits, 0), coalesce(g.exacts, 0), coalesce(g.tipped, 0),
+         coalesce(b.bonus, 0), b.est_diff
   from public.players p
-  left join public._scored_tips() st on st.player_id = p.id
-  group by p.id, p.name
-  order by 3 desc, 5 desc, lower(p.name);
+  left join g on g.player_id = p.id
+  left join b on b.player_id = p.id
+  order by 3 desc, 8 asc nulls last, 5 desc, lower(p.name);
+end $$;
+
+-- ---------------------------------------------------------------------
+-- Sondertipps
+-- ---------------------------------------------------------------------
+
+-- Tippschluss: Beginn des ersten Spiels, spätestens 11.12.2026, 20:00 Uhr.
+create or replace function public._bonus_deadline()
+returns timestamptz language sql stable security definer
+set search_path = public as $$
+  select least(timestamptz '2026-12-11 20:00:00 Europe/Berlin',
+               coalesce((select min(starts_at) from public.matches), 'infinity'))
+$$;
+
+create or replace function public._bonus_locked()
+returns boolean language sql stable security definer
+set search_path = public as $$
+  select now() >= public._bonus_deadline()
+      or exists (select 1 from public.matches where sets1 is not null)
+$$;
+
+-- Wertung je Tipp. Schätzfrage: der kleinste Abstand gewinnt (Gleichstand: alle).
+create or replace function public._bonus_scores()
+returns table (player_id bigint, question_id text, answer text, correct boolean, points int, diff int)
+language sql stable security definer
+set search_path = public as $$
+  with s as (
+    select t.player_id, t.question_id, t.answer, q.kind, q.points as qp, a.answers, a.number,
+           case when q.kind = 'number' and a.number is not null and t.answer ~ '^[0-9]{1,6}$'
+                then abs(t.answer::int - a.number) end as d
+    from public.bonus_tips t
+    join public.bonus_questions q on q.id = t.question_id
+    left join public.bonus_answers a on a.question_id = t.question_id
+  ), c as (
+    select s.*,
+           case when s.kind = 'number'
+                then s.d is not null and s.d = min(s.d) over (partition by s.question_id)
+                else s.answer = any(coalesce(s.answers, '{}')) end as ok
+    from s
+  )
+  select c.player_id, c.question_id, c.answer, c.ok, case when c.ok then c.qp else 0 end, c.d
+  from c
+$$;
+
+-- Fragen, Auflösung, Tippschluss; Tipps aller erst nach dem Tippschluss.
+create or replace function public.get_bonus(p_code text)
+returns jsonb language plpgsql stable security definer
+set search_path = public, extensions as $$
+declare v_locked boolean := public._bonus_locked();
+begin
+  perform public._require_team(p_code);
+  return jsonb_build_object(
+    'deadline', public._bonus_deadline(),
+    'locked', v_locked,
+    'questions', coalesce((
+      select jsonb_agg(jsonb_build_object('id', q.id, 'title', q.title, 'hint', q.hint, 'kind', q.kind,
+               'points', q.points, 'answers', coalesce(a.answers, '{}'), 'number', a.number) order by q.sort)
+      from public.bonus_questions q left join public.bonus_answers a on a.question_id = q.id), '[]'::jsonb),
+    'tips', case when v_locked then coalesce((
+      select jsonb_agg(jsonb_build_object('player_id', bs.player_id, 'name', p.name, 'question_id', bs.question_id,
+               'answer', bs.answer, 'correct', bs.correct, 'points', bs.points) order by lower(p.name))
+      from public._bonus_scores() bs join public.players p on p.id = bs.player_id), '[]'::jsonb)
+      else '[]'::jsonb end
+  );
+end $$;
+
+create or replace function public.get_my_bonus(p_player bigint, p_pin text)
+returns jsonb language plpgsql security definer
+set search_path = public, extensions as $$
+declare s text := public._auth(p_player, p_pin);
+begin
+  if s <> 'ok' then return jsonb_build_object('ok', false, 'error', s); end if;
+  return jsonb_build_object('ok', true, 'tips', coalesce((
+    select jsonb_agg(jsonb_build_object('question_id', bs.question_id, 'answer', bs.answer,
+             'correct', bs.correct, 'points', bs.points))
+    from public._bonus_scores() bs where bs.player_id = p_player), '[]'::jsonb));
+end $$;
+
+-- Leere Antwort löscht den Tipp.
+create or replace function public.save_bonus_tip(p_player bigint, p_pin text, p_question text, p_answer text)
+returns jsonb language plpgsql security definer
+set search_path = public, extensions as $$
+declare s text := public._auth(p_player, p_pin); q public.bonus_questions; v text := btrim(coalesce(p_answer, ''));
+begin
+  if s <> 'ok' then return jsonb_build_object('ok', false, 'error', s); end if;
+  select * into q from public.bonus_questions where id = p_question;
+  if not found then return jsonb_build_object('ok', false, 'error', 'bonus_unknown'); end if;
+  if public._bonus_locked() then return jsonb_build_object('ok', false, 'error', 'bonus_locked'); end if;
+
+  if v = '' then
+    delete from public.bonus_tips where player_id = p_player and question_id = p_question;
+    return jsonb_build_object('ok', true);
+  end if;
+
+  if q.kind = 'number' then
+    if v !~ '^[0-9]{1,6}$' then return jsonb_build_object('ok', false, 'error', 'bonus_invalid'); end if;
+    v := (v::int)::text;
+  elsif not (q.kind = 'player_or_none' and v = 'keiner') and not exists (
+      select 1 from public.matches m where m.round_id = 1 and (m.player1 = v or m.player2 = v)) then
+    return jsonb_build_object('ok', false, 'error', 'bonus_invalid');
+  end if;
+
+  insert into public.bonus_tips (player_id, question_id, answer) values (p_player, p_question, v)
+  on conflict (player_id, question_id) do update set answer = excluded.answer, updated_at = now();
+  return jsonb_build_object('ok', true);
+end $$;
+
+-- Auflösung aus data/wm.json („bonus“). Antworten werden nur ergänzt (z. B. weitere
+-- 170er-Checker); Entfernen oder eine andere Zahl nur mit "force": true.
+create or replace function public._bot_bonus(p_bonus jsonb, inout conflicts jsonb, inout errors jsonb, inout n_upd int)
+language plpgsql security definer
+set search_path = public, extensions as $$
+declare k text; v jsonb; q public.bonus_questions; a public.bonus_answers;
+        arr text[]; num int; frc boolean;
+begin
+  if jsonb_typeof(p_bonus) <> 'object' then return; end if;
+  for k, v in select key, value from jsonb_each(p_bonus) loop
+    begin
+      select * into q from public.bonus_questions where id = k;
+      if not found then
+        errors := errors || jsonb_build_object('bonus', k, 'error', 'unbekannte Frage');
+        continue;
+      end if;
+      frc := coalesce((case when jsonb_typeof(v) = 'object' then v->>'force' end)::boolean, false);
+      if jsonb_typeof(v) = 'object' then v := coalesce(v->'answers', v->'number', 'null'::jsonb); end if;
+      select * into a from public.bonus_answers where question_id = k;
+
+      if q.kind = 'number' then
+        if jsonb_typeof(v) <> 'number' then continue; end if;
+        num := (v #>> '{}')::int;
+        if a.number is null or (a.number <> num and frc) then
+          insert into public.bonus_answers (question_id, number) values (k, num)
+          on conflict (question_id) do update set number = excluded.number, updated_at = now();
+          insert into public.bot_log (kind, label, detail) values ('sonder', q.title, num::text);
+          n_upd := n_upd + 1;
+        elsif a.number <> num then
+          conflicts := conflicts || jsonb_build_object('bonus', k, 'db', a.number, 'file', num);
+          insert into public.bot_log (kind, label, detail) values ('konflikt', q.title, 'Datenbank ' || a.number || ', Datei ' || num || ' – nicht überschrieben');
+        end if;
+      else
+        if jsonb_typeof(v) <> 'array' then continue; end if;
+        arr := array(select distinct btrim(x) from jsonb_array_elements_text(v) x where btrim(x) <> '' order by 1);
+        if a.question_id is null or (frc and arr is distinct from a.answers) or (a.answers <@ arr and not arr <@ a.answers) then
+          insert into public.bonus_answers (question_id, answers) values (k, arr)
+          on conflict (question_id) do update set answers = excluded.answers, updated_at = now();
+          insert into public.bot_log (kind, label, detail) values ('sonder', q.title, array_to_string(arr, ', '));
+          n_upd := n_upd + 1;
+        elsif not (a.answers <@ arr) then
+          conflicts := conflicts || jsonb_build_object('bonus', k, 'db', to_jsonb(a.answers), 'file', to_jsonb(arr));
+          insert into public.bot_log (kind, label, detail) values ('konflikt', q.title, 'Datenbank ' || array_to_string(a.answers, ', ') || ', Datei ' || array_to_string(arr, ', ') || ' – nicht überschrieben');
+        end if;
+      end if;
+    exception when others then
+      errors := errors || jsonb_build_object('bonus', k, 'error', sqlerrm);
+      insert into public.bot_log (kind, label, detail) values ('fehler', 'Sondertipp ' || k, sqlerrm);
+    end;
+  end loop;
 end $$;
 
 -- ---------------------------------------------------------------------
@@ -694,6 +908,9 @@ begin
     end;
   end loop;
 
+  select x.conflicts, x.errors, x.n_upd into conflicts, errors, n_upd
+  from public._bot_bonus(p_data->'bonus', conflicts, errors, n_upd) x;
+
   return jsonb_build_object('ok', true, 'created', n_new, 'updated', n_upd, 'results', n_res,
                             'conflicts', conflicts, 'errors', errors);
 end $$;
@@ -725,6 +942,9 @@ grant execute on function
   public.get_my_tips(bigint, text),
   public.get_public_tips(text),
   public.leaderboard(text),
+  public.get_bonus(text),
+  public.get_my_bonus(bigint, text),
+  public.save_bonus_tip(bigint, text, text, text),
   public.admin_save_match(bigint, text, int, int, text, text, text),
   public.admin_import(bigint, text, jsonb),
   public.admin_set_result(bigint, text, bigint, int, int),

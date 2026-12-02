@@ -30,7 +30,12 @@ Diese Datei steuert die geplante Claude-Aufgabe. Sie liegt im Repo, damit Anpass
      - **Sicherung:** Hat ein Spiel ohne `starts_at` laut Spielplan oder Live-Ticker schon begonnen oder ist vorbei, trägst du sofort die Beginnzeit ein (notfalls die Session-Startzeit). Das sperrt die Tipps. Auf das Ergebnis wartest du dafür nicht.
      - Für jedes Spiel mit `starts_at` in der Vergangenheit und ohne Ergebnis suchst du das Ergebnis (Regel 2). Spiele späterer Runden legst du mit `round` und `pos` an und ergänzt nur `starts_at`. Die Spieler setzt die Datenbank automatisch aus den Siegern. Gib `player1`/`player2` trotzdem an, wenn sie feststehen. Prüfe dabei, dass sie zum Baum passen. Passen sie nicht, nichts schreiben und melden.
      - Ein Walkover oder eine Aufgabe vor Matchbeginn wird mit dem Sieger auf voller Satzzahl und 0 für den Gegner eingetragen. Das erwähnst du im Bericht.
-   - **Phase C: das Finale hat ein Ergebnis.** Melde „WM abgeschlossen“ und empfiehl, die geplanten Aufgaben zu deaktivieren. Danach nichts mehr ändern.
+   - **Phase C: das Finale hat ein Ergebnis.** Löse zuerst alle Sondertipps auf (siehe unten, „nach dem Finale“). Melde dann „WM abgeschlossen“ mit der Auflösung der Sondertipps und empfiehl, die geplanten Aufgaben zu deaktivieren. Danach nichts mehr ändern.
+   - **Sondertipps auflösen (Feld `bonus`, ab Phase B).** Für Ergebnisse gilt Regel 2 (PDC allein reicht, sonst zwei übereinstimmende Quellen). Namen exakt wie in `matches`. Bei Gleichstand stehen alle Gleichplatzierten in der Liste.
+     - **Sofort, sobald es passiert:** `neun_darter` = Spieler des ersten Neun-Darters im Turnier (genau ein Name). `check_170` bzw. `check_150` = jeder Spieler, der im Turnier mindestens einmal 170 bzw. 150 gecheckt hat; neue Namen hängst du an, keiner fliegt raus.
+     - **Nach dem Finale:** `weltmeister` = Sieger des Finales. `meiste_180` = Spieler mit den meisten 180ern im ganzen Turnier. `hoechster_average` = Spieler mit dem höchsten 3-Dart-Average in einem einzelnen Match. `bester_deutscher` = Spieler mit Flagge `de` unter `spieler`, die am weitesten gekommen sind (gleiche Runde verloren = Gleichstand, alle). `anzahl_180` = Gesamtzahl der 180er im Turnier als Zahl. Hat es keinen Neun-Darter, keine 170 oder keine 150 gegeben, trägst du dort `["keiner"]` ein, und zwar erst nach dem Finale.
+     - Nichts schätzen. Eine eingetragene Antwort änderst oder entfernst du nie; stellt sie sich als falsch heraus, meldest du das Mischa (die Datenbank würde es ohnehin als Konflikt ablehnen).
+     - Neue Auflösungen nennst du in der Tageszusammenfassung.
    - **In jeder Phase: Nationalitäten pflegen.** Für jeden Spielernamen in `matches`, der unter `spieler` noch fehlt, ergänzt du den Flaggen-Code (siehe „Format“). **Maßgeblich ist die Flagge auf der sport1-Spielplanseite** (https://www.sport1.de/daten/darts-sport/pdc-darts-wm/spielplan); deren Kürzel übersetzt du so: `en` → `gb-eng`, `s1` → `gb-sct`, `wl` → `gb-wls`, `i1` → `gb-nir`, alle anderen sind ISO-Codes wie `nl` oder `de`. Widersprechen andere Quellen, gilt sport1. Nur wenn sport1 einen Spieler ohne Flagge führt, nimmst du eine andere eindeutige Quelle (PDC, Wikipedia, dartsdatabase, Qualifikationsberichte); England, Schottland, Wales und Nordirland getrennt. Der Code muss als Datei `flags/<code>.svg` im Repo existieren. Findest du keine eindeutige Angabe, lässt du den Spieler weg. Bestehende Einträge änderst du nicht, außer sie weichen von sport1 ab: dann übernimmst du sport1 und nennst den Fall in der nächsten Tageszusammenfassung.
 3. Gibt es Änderungen: Setze `aktualisiert` auf den aktuellen Zeitstempel und ergänze genutzte Quellen-URLs in `quellen` (die letzten 20 genügen). Prüfe die Datei mit `jq empty data/wm.json` und committe auf `main`, z. B. „Ergebnisse 1. Runde: 6 Spiele“ oder „Spielplan 2. Runde“. Danach pushen.
 4. Warte auf den Lauf der GitHub Action (`gh run list` / `gh run watch`) und lies das Ergebnis.
@@ -49,6 +54,7 @@ Diese Datei steuert die geplante Claude-Aufgabe. Sie liegt im Repo, damit Anpass
   "quellen": ["https://…"],
   "rounds": [{"id": 1, "best_of": 5}],
   "spieler": {"Luke Littler": "gb-eng", "Gian van Veen": "nl"},
+  "bonus": {"check_170": ["Luke Littler"], "neun_darter": ["Gian van Veen"], "anzahl_180": 1000},
   "matches": [
     {"round": 1, "pos": 1, "player1": "…", "player2": "…", "starts_at": "2026-12-11 20:00", "sets1": 3, "sets2": 1},
     {"round": 2, "pos": 1, "starts_at": "2026-12-19 14:00"}
@@ -57,6 +63,7 @@ Diese Datei steuert die geplante Claude-Aufgabe. Sie liegt im Repo, damit Anpass
 ```
 - `round`: 1 = 1. Runde, 2 = 2. Runde, 3 = 3. Runde, 4 = Achtelfinale, 5 = Viertelfinale, 6 = Halbfinale, 7 = Finale. Bei 128 Spielern hat Runde 1 64 Spiele, Runde 2 32 und so weiter.
 - Ein Ergebnis ist gültig, wenn eine Seite genau die nötige Satzzahl hat und die andere weniger. Nötig sind (Best of + 1) / 2 Sätze.
+- `bonus`: Auflösung der Sondertipps. Schlüssel: `weltmeister`, `neun_darter`, `meiste_180`, `hoechster_average`, `check_170`, `check_150`, `bester_deutscher` (je eine Liste von Namen, ggf. `["keiner"]`) und `anzahl_180` (Zahl). Nur Fragen eintragen, die aufgelöst sind; das Beispiel oben zeigt nur das Format.
 - `spieler`: Spielername exakt wie in `matches` → Flaggen-Code in Kleinbuchstaben. Länder nach ISO 3166-1 (z. B. `nl`, `de`, `be`, `at`, `pl`, `ie`, `us`, `au`, `jp`, `hk`, `mo`), dazu `gb-eng`, `gb-sct`, `gb-wls`, `gb-nir`. Die App zeigt damit Flaggen; die Datenbank braucht das Feld nicht.
 - Einträge nie löschen, nur ergänzen.
 
