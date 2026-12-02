@@ -69,7 +69,7 @@ Am einfachsten mit dem Code im Link, dann muss ihn niemand abtippen:
 Im Normalfall läuft alles automatisch: Die geplante Claude-Aufgabe sucht Spielplan und Ergebnisse im Web und schreibt sie nach `data/wm.json`. Die GitHub Action überträgt sie nach Supabase. Die Regeln dafür stehen in `automation/aufgabe.md`:
 - Paarungen kommen in die App, sobald der Turnierbaum feststeht, auch ohne Beginnzeit. Ohne Beginnzeit sind sie tippbar, bis die Zeit nachgetragen ist (dann gilt sie als Tippschluss) oder ein Ergebnis vorliegt. Paarungen mit erst einem bekannten Spieler stehen unter „Kommende Paarungen“.
 - Ein Ergebnis wird eingetragen, wenn es auf pdc.tv steht oder zwei andere Quellen übereinstimmen.
-- **Sondertipps** (Weltmeister, erster Neun-Darter, meiste 180er, höchster Average, 170er- und 150er-Checker, bester Deutscher, Schätzfrage 180er gesamt) sind bis zum ersten Spiel tippbar. Die Automatik löst sie über das Feld `bonus` in `data/wm.json` auf; die Punkte fließen in die Rangliste, die Schätzfrage entscheidet bei Punktgleichheit.
+- **Sondertipps** (Weltmeister, erster Neun-Darter, meiste 180er, höchster Average, 170er- und 150er-Checker, bester Deutscher, Schätzfragen zur Zahl der 180er, 170er-Checkouts und Neun-Darter) sind bis zum ersten Spiel tippbar. Die Automatik löst sie über das Feld `bonus` in `data/wm.json` auf; die Punkte fließen in die Rangliste, die Schätzfrage entscheidet bei Punktgleichheit.
 - Bestehende Ergebnisse werden nie still überschrieben. Ein Widerspruch erscheint als **Konflikt** im Protokoll und lässt die Action rot werden. GitHub schickt dir dann eine Mail.
 - Einen Konflikt löst du, indem du entweder das Ergebnis im Admin-Bereich korrigierst oder in `data/wm.json` beim betroffenen Spiel `"force": true` ergänzt.
 

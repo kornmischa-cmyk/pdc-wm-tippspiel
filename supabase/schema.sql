@@ -103,9 +103,11 @@ create table if not exists public.bonus_answers (
 insert into public.bonus_questions (id, sort, title, hint, kind, points) values
   ('weltmeister',       10, 'Wer wird Weltmeister?', null, 'player', 15),
   ('neun_darter',       20, 'Wer wirft den ersten Neun-Darter?', 'Oder wirft keiner einen?', 'player_or_none', 10),
+  ('anzahl_neun_darter', 25, 'Wie viele Neun-Darter gibt es im ganzen Turnier?', 'Der nächste Tipp gewinnt, bei Gleichstand alle.', 'number', 5),
   ('meiste_180',        30, 'Wer wirft die meisten 180er?', 'Bei Gleichstand zählen alle.', 'player', 8),
   ('hoechster_average', 40, 'Wer spielt den höchsten Average in einem Match?', null, 'player', 8),
   ('check_170',         50, 'Wer checkt die 170?', 'Richtig, wenn dein Spieler mindestens einmal 170 checkt. Oder checkt keiner?', 'player_or_none', 6),
+  ('anzahl_170',        55, 'Wie viele 170er-Checkouts gibt es im ganzen Turnier?', 'Der nächste Tipp gewinnt, bei Gleichstand alle.', 'number', 5),
   ('check_150',         60, 'Wer checkt die 150?', 'Richtig, wenn dein Spieler mindestens einmal 150 checkt. Oder checkt keiner?', 'player_or_none', 4),
   ('bester_deutscher',  70, 'Welcher Deutsche kommt am weitesten?', 'Bei Gleichstand zählen alle.', 'german', 5),
   ('anzahl_180',        80, 'Wie viele 180er gibt es im ganzen Turnier?', 'Der nächste Tipp gewinnt. Entscheidet auch bei Punktgleichheit in der Rangliste.', 'number', 5)
