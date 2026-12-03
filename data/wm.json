@@ -1,8 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-02T01:37:25+01:00",
+  "aktualisiert": "2026-12-03T10:31:02+01:00",
   "quellen": [
-    "https://dartspuls.com/darts-wm/turnierbaum/",
     "https://en.wikipedia.org/wiki/2026_Grand_Slam_of_Darts",
     "https://en.wikipedia.org/wiki/2026_Hungarian_Darts_Trophy",
     "https://en.wikipedia.org/wiki/2026_PDC_Challenge_Tour",
@@ -20,7 +19,9 @@
     "https://www.squawka.com/nl/?p=46001",
     "https://www.skysports.com/darts/news/13618783/world-darts-championship-2027-schedule-and-dates-for-luke-littler-michael-van-gerwen-beau-greaves-matches-confirmed",
     "https://www.espn.com/darts/story/_/id/50135614/world-darts-championship-2026-2027-results-schedule",
-    "https://www.alexandrapalace.com/blog/all-you-need-to-know-world-darts-championship/"
+    "https://www.alexandrapalace.com/blog/all-you-need-to-know-world-darts-championship/",
+    "https://pouletips.nl/wk-darts/speler/dawid-herberg/",
+    "https://dartsnews.com/pdc/the-thumb-back-at-ally-pally-krzysztof-kciuk-seals-polish-pdc-world-darts-championship-qualifier"
   ],
   "rounds": [
     {
@@ -605,6 +606,7 @@
     "Raymond Smith": "au",
     "José Marques": "pt",
     "Stef Kosters": "nl",
-    "Rudie van Staden": "za"
+    "Rudie van Staden": "za",
+    "Dawid Herberg": "pl"
   }
 }
