@@ -566,11 +566,18 @@
     const rows = [...tips].sort((a, b) => (m.finished ? (b.points - a.points) : 0) || a.name.localeCompare(b.name, 'de'));
     const tipped = new Set(tips.map((t) => t.player_id));
     const missing = state.players.filter((p) => !tipped.has(p.id)).sort((a, b) => a.name.localeCompare(b.name, 'de'));
-    const li = (id, name, label, pts) => `<li class="${id === state.session?.id ? 'me' : ''}"><span class="n">${esc(name)}</span><span class="t">${esc(label)}</span>${pts}</li>`;
+    // Der Tipp steht auf der Seite des getippten Spielers, das Ergebnis in derselben
+    // Reihenfolge wie oben (links:rechts), damit man nicht umdenken muss.
+    const mirrored = (t) => {
+      const score = t.loser_sets == null ? '' : t.pick === 1 ? `${m.ft}:${t.loser_sets}` : `${t.loser_sets}:${m.ft}`;
+      const side = (s) => (t.pick === s ? `<span class="w">${esc(shortName(pName(m, s)))}</span>` : '');
+      return `<span class="t mirror"><span class="sr-only">${esc(tipLabel(m, t))}</span><span class="l" aria-hidden="true">${side(1)}</span><span class="c" aria-hidden="true">${score}</span><span class="r" aria-hidden="true">${side(2)}</span></span>`;
+    };
+    const li = (id, name, cell, pts) => `<li class="${id === state.session?.id ? 'me' : ''}"><span class="n">${esc(name)}</span>${cell}${pts}</li>`;
     const list = [
-      ...rows.map((t) => li(t.player_id, t.name, tipLabel(m, t),
+      ...rows.map((t) => li(t.player_id, t.name, mirrored(t),
         m.finished ? `<span class="pts ${t.exact ? 'exact' : t.points > 0 ? 'plus' : ''}">${ptsText(t.points)}</span>` : '')),
-      ...missing.map((p) => li(p.id, p.name, 'kein Tipp', ''))
+      ...missing.map((p) => li(p.id, p.name, '<span class="t">kein Tipp</span>', ''))
     ].join('');
 
     const short1 = shortName(pName(m, 1)); const short2 = shortName(pName(m, 2));

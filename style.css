@@ -664,3 +664,13 @@ body.app { margin: 0; min-height: 100vh; min-height: 100dvh; --tb-h: 61px }
 .bq details.reveal { margin-top: 12px }
 .bq details.reveal > summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; font: 600 0.9375rem/1 var(--ft); color: var(--creme); text-decoration: underline; text-underline-offset: 3px }
 .bq details.reveal .tiplist { margin-top: 6px; border-radius: var(--r-s) }
+
+/* Tippliste im Ergebnis: Tipp auf der Seite des getippten Spielers, Satzstand links:rechts wie oben */
+.tiplist .t.mirror { display: grid; grid-template-columns: minmax(0, 1fr) 2.3em minmax(0, 1fr); align-items: center; column-gap: 5px; flex: 1 }
+.result .tiplist li:has(.mirror) .n { flex-basis: 28% }
+.result .tiplist li:has(.mirror) { gap: 8px }
+.result .tiplist .pts { min-width: 40px; padding: 3px 7px }
+.tiplist .mirror .l { text-align: right; min-width: 0 }
+.tiplist .mirror .r { text-align: left; min-width: 0 }
+.tiplist .mirror .w { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--creme); font-weight: 600; font-size: 0.875rem }
+.tiplist .mirror .c { text-align: center; font-variant-numeric: tabular-nums; color: var(--creme) }
