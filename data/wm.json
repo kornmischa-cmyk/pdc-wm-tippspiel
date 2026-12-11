@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-11T07:02:40+01:00",
+  "aktualisiert": "2026-12-11T21:26:34+01:00",
   "quellen": [
-    "https://en.wikipedia.org/wiki/2026_Grand_Slam_of_Darts",
-    "https://en.wikipedia.org/wiki/2026_Hungarian_Darts_Trophy",
     "https://en.wikipedia.org/wiki/2026_PDC_Challenge_Tour",
     "https://en.wikipedia.org/wiki/2026_PDC_World_Cup_of_Darts",
     "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
@@ -21,7 +19,9 @@
     "https://www.espn.com/darts/story/_/id/50135614/world-darts-championship-2026-2027-results-schedule",
     "https://www.alexandrapalace.com/blog/all-you-need-to-know-world-darts-championship/",
     "https://pouletips.nl/wk-darts/speler/dawid-herberg/",
-    "https://dartsnews.com/pdc/the-thumb-back-at-ally-pally-krzysztof-kciuk-seals-polish-pdc-world-darts-championship-qualifier"
+    "https://dartsnews.com/pdc/the-thumb-back-at-ally-pally-krzysztof-kciuk-seals-polish-pdc-world-darts-championship-qualifier",
+    "https://www.flashscore.co.za/news/pdc-world-championship-day-one-live-updates-december-11/E1LShsuq/",
+    "https://sports.yahoo.com/general/articles/2027-pdc-darts-world-championship-200600139.html"
   ],
   "rounds": [
     {
@@ -52,7 +52,9 @@
       "player1": "Joe Cullen",
       "player2": "Tommy Morris",
       "starts_at": "2026-12-11 20:00",
-      "ca": "2026-12-11 20:15"
+      "ca": "2026-12-11 20:15",
+      "sets1": 3,
+      "sets2": 1
     },
     {
       "round": 1,
