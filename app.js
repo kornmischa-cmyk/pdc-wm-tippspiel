@@ -84,6 +84,7 @@
     rounds: {},
     matches: [],
     countries: {},         // Spielername (normalisiert) → Flaggen-Code, aus data/wm.json
+    expected: {},          // "runde-pos" → voraussichtlicher Matchbeginn (sport1), nur zur Anzeige
     bonus: null,           // Sondertipps: { deadline, locked, questions, tips }
     myBonus: {},           // question_id → { answer, correct, points }
     bonusOpen: null,       // Frage, deren Spielerauswahl gerade offen ist
@@ -166,8 +167,11 @@
     const start = m.starts_at ? new Date(m.starts_at) : null;
     const ft = (r.best_of + 1) / 2;
     const finished = m.sets1 != null && m.sets2 != null;
+    const ca = state.expected[`${m.round_id}-${m.pos}`] || null;
     return {
       ...m, round: r, start, ft, finished,
+      // Voraussichtlicher Beginn zur Anzeige; nur wenn er nach dem Tippschluss liegt.
+      ca: ca && start && ca.getTime() > start.getTime() ? ca : null,
       started: !!start && start.getTime() <= Date.now(),
       // Tippbar, sobald beide Spieler feststehen; die Beginnzeit kann nachkommen.
       ready: !!(m.player1 && m.player2),
@@ -178,15 +182,23 @@
   // Nationalitäten stehen in data/wm.json („spieler“), gepflegt von der Automatik.
   // Fehlt die Datei oder ein Eintrag, gibt es einfach keine Flagge.
   const normName = (n) => String(n || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
-  async function loadCountries() {
+  // Aus data/wm.json: Flaggen („spieler“) und der voraussichtliche Matchbeginn („ca“).
+  // Der Tippschluss bleibt starts_at aus der Datenbank (Beginn der Session).
+  async function loadFileData() {
     try {
       const res = await fetch('data/wm.json', { cache: 'no-cache' });
-      if (!res.ok) return state.countries;
-      const map = (await res.json()).spieler || {};
-      return Object.fromEntries(Object.entries(map)
+      if (!res.ok) return null;
+      const d = await res.json();
+      const countries = Object.fromEntries(Object.entries(d.spieler || {})
         .filter(([, c]) => /^[a-z]{2}(-[a-z]{3})?$/.test(String(c)))
         .map(([n, c]) => [normName(n), c]));
-    } catch { return state.countries; }
+      const expected = {};
+      for (const m of d.matches || []) {
+        const t = /^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})$/.exec(String(m.ca || ''));
+        if (t) expected[`${m.round}-${m.pos}`] = new Date(`${t[1]}T${t[2]}:00+01:00`);
+      }
+      return { countries, expected };
+    } catch { return null; }
   }
   function flag(name) {
     const c = name && state.countries[normName(name)];
@@ -194,16 +206,16 @@
   }
 
   async function loadAll() {
-    const [r, m, board, pub, players, countries, bonus] = await Promise.all([
+    const [r, m, board, pub, players, file, bonus] = await Promise.all([
       db.from('rounds').select('*'),
       db.from('matches').select('*'),
       rpc('leaderboard', team()),
       rpc('get_public_tips', team()),
       rpc('list_players', team()),
-      loadCountries(),
+      loadFileData(),
       rpc('get_bonus', team()).catch(() => null)
     ]);
-    state.countries = countries;
+    if (file) { state.countries = file.countries; state.expected = file.expected; }
     state.bonus = bonus;
     if (r.error) throw new Error(r.error.message);
     if (m.error) throw new Error(m.error.message);
@@ -228,8 +240,9 @@
 
   // Mit Beginnzeit nach Zeit, ohne Beginnzeit dahinter nach Runde und Baumposition.
   function byStart(a, b) {
-    return (a.start ? a.start.getTime() : Infinity) - (b.start ? b.start.getTime() : Infinity) ||
-      a.round_id - b.round_id || a.pos - b.pos;
+    const t = (m) => (m.start ? m.start.getTime() : Infinity);
+    const c = (m) => (m.ca || m.start ? (m.ca || m.start).getTime() : Infinity);
+    return t(a) - t(b) || c(a) - c(b) || a.round_id - b.round_id || a.pos - b.pos;
   }
   const refreshStatus = () => { state.matches = state.matches.map(enrich); };
   const openMatches = () => state.matches.filter((m) => m.ready && !m.started && !m.finished);
@@ -254,16 +267,20 @@
   }
 
   // Tippschluss-Hinweis: > 24 Std keiner · bis 24 Std Text · < 3 Std Umriss · < 60 Min kräftig
+  // Mit abweichendem voraussichtlichem Beginn steht die Uhrzeit des Tippschlusses dabei.
   function deadline(m) {
     if (!m.start) return '';
+    const at = m.ca ? ` · ${fmtTime.format(m.start)}` : '';
     const min = (m.start.getTime() - Date.now()) / 60000;
-    if (min > 24 * 60) return '';
-    if (min < 60) return `<span class="deadline now">${ICON.clock}Tippschluss in ${Math.max(1, Math.round(min))} Min</span>`;
+    if (min > 24 * 60) return m.ca ? `<span class="deadline">Tippschluss ${fmtTime.format(m.start)}</span>` : '';
+    if (min < 60) return `<span class="deadline now">${ICON.clock}Tippschluss in ${Math.max(1, Math.round(min))} Min${at}</span>`;
     const h = Math.round(min / 60);
     return min < 180
-      ? `<span class="deadline soon">${ICON.clock}Tippschluss in ${h} Std</span>`
-      : `<span class="deadline">Tippschluss in ${h} Std</span>`;
+      ? `<span class="deadline soon">${ICON.clock}Tippschluss in ${h} Std${at}</span>`
+      : `<span class="deadline">Tippschluss in ${h} Std${at}</span>`;
   }
+  // Angezeigte Uhrzeit eines Spiels: voraussichtlicher Beginn („ca.“), sonst starts_at.
+  const shownTime = (m) => (m.ca ? `ca. ${fmtTime.format(m.ca)}` : m.start ? fmtTime.format(m.start) : 'Beginn folgt');
 
   const PARTICLES = new Set(['van', 'von', 'de', 'den', 'der', 'da', 'di', 'du', 'le', 'la', 'mac', 'mc']);
   // „Michael van Gerwen“ → „van Gerwen“, „Dimitri Van den Bergh“ → „Van den Bergh“
@@ -331,12 +348,12 @@
     const bonus = locked ? '' : `<span class="bonus"><span aria-hidden="true">exakt +${2 * mult}</span><span class="sr-only">Exaktes Ergebnis bringt ${2 * mult} Zusatzpunkte</span></span>`;
     const groupLabel = t ? `Exaktes Ergebnis für ${winner}` : 'Exaktes Ergebnis, erst Sieger wählen';
 
-    const when = m.start ? fmtTime.format(m.start) : 'Beginn folgt';
+    const when = shownTime(m);
     const meta = `<div class="meta"><span class="time${m.start ? '' : ' tbd'}">${when}</span><span>${esc(m.round.name)}</span><span>Best of ${m.round.best_of}</span>${mult > 1 ? '<span class="badge x2">Punkte ×2</span>' : ''}${locked ? `<span class="deadline locked">${ICON.lock}Tippschluss</span>` : deadline(m)}</div>`;
 
     const errBlock = err ? `<div class="card-error" role="alert" tabindex="-1">${ICON.warn}<div><p>${esc(err)}</p><a href="#ergebnisse">Tipps der anderen ansehen</a></div></div>` : '';
 
-    return `<article class="${cls}" data-card="${m.id}" aria-label="${esc(`${pName(m, 1)} gegen ${pName(m, 2)}, ${m.start ? fmtTime.format(m.start) : 'Beginn folgt'}`)}">${meta}<div class="pick">${side(1)}<span class="vs">vs</span>${side(2)}</div><div class="exact" role="group" aria-label="${esc(groupLabel)}"><span class="label">${label}</span>${bonus}${scores}<span class="saving"${phase === 'saving' ? '' : ' hidden'}>speichert …</span><span class="saved"${phase === 'saved' ? '' : ' hidden'}>gespeichert</span></div>${errBlock}</article>`;
+    return `<article class="${cls}" data-card="${m.id}" aria-label="${esc(`${pName(m, 1)} gegen ${pName(m, 2)}, ${shownTime(m)}${m.ca ? `, Tippschluss ${fmtTime.format(m.start)}` : ''}`)}">${meta}<div class="pick">${side(1)}<span class="vs">vs</span>${side(2)}</div><div class="exact" role="group" aria-label="${esc(groupLabel)}"><span class="label">${label}</span>${bonus}${scores}<span class="saving"${phase === 'saving' ? '' : ' hidden'}>speichert …</span><span class="saved"${phase === 'saved' ? '' : ' hidden'}>gespeichert</span></div>${errBlock}</article>`;
   }
 
   // Bezug der Statusleiste: der nächste Spieltag mit offenen Spielen.
@@ -366,7 +383,7 @@
   function upcomingCard(m) {
     const a = slotLabel(m, 1), b = slotLabel(m, 2);
     const slot = (x) => `<span class="slot${x.open ? ' tbd' : ''}">${x.open ? '' : flag(x.text)}${esc(x.text)}</span>`;
-    const when = m.start ? `${fmtDay.format(m.start)}, ${fmtTime.format(m.start)}` : 'Beginn folgt';
+    const when = m.start ? `${fmtDay.format(m.start)}, ${shownTime(m)}` : 'Beginn folgt';
     return `<article class="match upcoming" aria-label="${esc(`${a.text} gegen ${b.text}, ${when}`)}"><div class="meta"><span>${esc(when)}</span><span>Best of ${m.round.best_of}</span></div><div class="pick">${slot(a)}<span class="vs">vs</span>${slot(b)}</div></article>`;
   }
 
@@ -561,7 +578,7 @@
       ? `${short1} ${m.sets1}:${m.sets2} ${short2}, dein Tipp ${mine ? ptsText(mine.points) : 'fehlt'}`
       : `${short1} gegen ${short2}, läuft, dein Tipp ${tipLabel(m, mine)}`;
 
-    return `<details class="result${reveal ? ' reveal' : ''}" data-result="${m.id}"${isOpen ? ' open' : ''}><summary aria-label="${esc(summaryLabel)}"><div class="meta">${m.start ? `<span class="time">${fmtTime.format(m.start)}</span>` : ''}<span>${esc(m.round.name)}</span><span>Best of ${m.round.best_of}</span>${m.finished ? '' : '<span class="badge live">läuft</span>'}${mult > 1 ? '<span class="badge x2">×2<span class="sr-only"> Punkte doppelt</span></span>' : ''}</div><div class="scoreline"><span class="p${cls(1)}">${flag(m.player1)}${esc(pName(m, 1))}</span>${sets}<span class="p r${cls(2)}">${flag(m.player2)}${esc(pName(m, 2))}</span></div><div class="mytip"><span class="tip"><span class="k">Dein Tipp</span><b>${esc(tipLabel(m, mine))}</b>${calc ? `<span class="calc">${calc}</span>` : ''}</span>${big}${ICON.chev}</div></summary><ul class="tiplist">${list || '<li><span class="t">Noch keine Profile.</span></li>'}</ul></details>`;
+    return `<details class="result${reveal ? ' reveal' : ''}" data-result="${m.id}"${isOpen ? ' open' : ''}><summary aria-label="${esc(summaryLabel)}"><div class="meta">${m.start ? `<span class="time">${shownTime(m)}</span>` : ''}<span>${esc(m.round.name)}</span><span>Best of ${m.round.best_of}</span>${m.finished ? '' : '<span class="badge live">läuft</span>'}${mult > 1 ? '<span class="badge x2">×2<span class="sr-only"> Punkte doppelt</span></span>' : ''}</div><div class="scoreline"><span class="p${cls(1)}">${flag(m.player1)}${esc(pName(m, 1))}</span>${sets}<span class="p r${cls(2)}">${flag(m.player2)}${esc(pName(m, 2))}</span></div><div class="mytip"><span class="tip"><span class="k">Dein Tipp</span><b>${esc(tipLabel(m, mine))}</b>${calc ? `<span class="calc">${calc}</span>` : ''}</span>${big}${ICON.chev}</div></summary><ul class="tiplist">${list || '<li><span class="t">Noch keine Profile.</span></li>'}</ul></details>`;
   }
 
   function renderErgebnisse() {

@@ -16,6 +16,7 @@ Diese Datei steuert die geplante Claude-Aufgabe. Sie liegt im Repo, damit Anpass
 4. **Namen nicht umschreiben.** Steht ein Spieler schon in der Datei, übernimmst du exakt dessen Schreibweise.
 5. **Sätze aus Sicht von player1/player2.** `sets1` gehört zu `player1`, `sets2` zu `player2`. Vor dem Eintragen immer prüfen, dass die Reihenfolge nicht vertauscht ist.
 6. **Zeiten in deutscher Zeit** im Format `YYYY-MM-DD HH:MM`. Die PDC und britische Quellen nennen UK-Zeit, also +1 Stunde rechnen. **`starts_at` ist der Tippschluss und gleich der Startzeit der Session** (Nachmittags- oder Abendsession), für alle Matches dieser Session. Grund: Einzelne Match-Zeiten in Medien (z. B. sport1 im Stundentakt) sind Schätzungen; endet ein Match schnell, beginnt das nächste früher, und dann wäre während des laufenden Spiels noch tippbar. Die Session-Startzeit nimmst du aus dem offiziellen PDC-Spielplan. Findest du sie dort nicht, nimm die früheste genannte Zeit eines Matches dieser Session. Nur wenn die PDC selbst feste Startzeiten für einzelne Matches veröffentlicht, gilt die jeweilige Match-Zeit. Eine bereits eingetragene spätere Match-Zeit darfst du auf die Session-Startzeit vorziehen, nie nach hinten verschieben.
+   - **`ca` = voraussichtlicher Matchbeginn, nur zur Anzeige.** Für jedes Spiel mit `starts_at` trägst du zusätzlich `ca` ein (gleiches Format, deutsche Zeit), und zwar die Match-Zeit von der sport1-Spielplanseite (https://www.sport1.de/daten/darts-sport/pdc-darts-wm/spielplan). Die App zeigt „ca. 22:15“ und darunter den Tippschluss (`starts_at`). `ca` darf nie vor `starts_at` liegen; ändert sport1 die Zeit, passt du `ca` an. `ca` ist kein Ergebnis und darf aktualisiert werden.
 7. **Lieber nichts als etwas Falsches.** Im Zweifel nicht schreiben, sondern melden.
 
 ## Ablauf je Lauf
@@ -56,7 +57,7 @@ Diese Datei steuert die geplante Claude-Aufgabe. Sie liegt im Repo, damit Anpass
   "spieler": {"Luke Littler": "gb-eng", "Gian van Veen": "nl"},
   "bonus": {"check_170": ["Luke Littler"], "neun_darter": ["Gian van Veen"], "anzahl_180": 1000},
   "matches": [
-    {"round": 1, "pos": 1, "player1": "…", "player2": "…", "starts_at": "2026-12-11 20:00", "sets1": 3, "sets2": 1},
+    {"round": 1, "pos": 1, "player1": "…", "player2": "…", "starts_at": "2026-12-11 20:00", "ca": "2026-12-11 22:15", "sets1": 3, "sets2": 1},
     {"round": 2, "pos": 1, "starts_at": "2026-12-19 14:00"}
   ]
 }
