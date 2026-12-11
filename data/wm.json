@@ -1,27 +1,27 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-11T22:26:25+01:00",
+  "aktualisiert": "2026-12-11T23:26:36+01:00",
   "quellen": [
+    "https://dave.sport/news/luke-littler-beats-christian-kist/",
     "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship",
     "https://en.wikipedia.org/wiki/Henry_Coates",
     "https://en.wikipedia.org/wiki/List_of_players_with_a_2026_PDC_Tour_Card",
+    "https://kicker.de/starkes-comeback-hopp-entscheidet-erstrunden-krimi-bei-der-darts-wm-fuer-sich-1280270/artikel",
+    "https://pouletips.nl/wk-darts/speler/dawid-herberg/",
+    "https://sports.yahoo.com/general/articles/2027-pdc-darts-world-championship-200600139.html",
+    "https://www.alexandrapalace.com/blog/all-you-need-to-know-world-darts-championship/",
+    "https://www.beloud.com/news/152002703",
     "https://www.darts1.de/dart-wm/dart-wm-auslosung.php",
     "https://www.dartsdatabase.co.uk/player-profile-live.php?pid=77896",
+    "https://www.espn.com/darts/story/_/id/50135614/world-darts-championship-2026-2027-results-schedule",
+    "https://www.flashscore.co.za/news/pdc-world-championship-day-one-live-updates-december-11/E1LShsuq/",
     "https://www.freebets.com/news/world-darts-championship-2027-draw-luke-littler-route-key-dates/",
     "https://www.pdc-europe.tv/news/auslosung-der-darts-wm-2027-die-erstrundenpartien-stehen-fest",
-    "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/11/darts-wm-2027-auslosung-heute-live-im-gratis-stream-und-ticker-uebertragung-bei-sport1",
-    "https://www.sport1.de/daten/darts-sport/pdc-darts-wm/spielplan",
-    "https://club.betcity.nl/wk-darts/stef-kosters",
-    "https://www.squawka.com/nl/?p=46001",
     "https://www.skysports.com/darts/news/13618783/world-darts-championship-2027-schedule-and-dates-for-luke-littler-michael-van-gerwen-beau-greaves-matches-confirmed",
-    "https://www.espn.com/darts/story/_/id/50135614/world-darts-championship-2026-2027-results-schedule",
-    "https://www.alexandrapalace.com/blog/all-you-need-to-know-world-darts-championship/",
-    "https://pouletips.nl/wk-darts/speler/dawid-herberg/",
-    "https://dartsnews.com/pdc/the-thumb-back-at-ally-pally-krzysztof-kciuk-seals-polish-pdc-world-darts-championship-qualifier",
-    "https://www.flashscore.co.za/news/pdc-world-championship-day-one-live-updates-december-11/E1LShsuq/",
-    "https://sports.yahoo.com/general/articles/2027-pdc-darts-world-championship-200600139.html",
-    "https://kicker.de/starkes-comeback-hopp-entscheidet-erstrunden-krimi-bei-der-darts-wm-fuer-sich-1280270/artikel",
-    "https://www.beloud.com/news/152002703"
+    "https://www.skysports.com/darts/news/13622805/world-darts-championship-2027-luke-littler-opens-title-defence-with-dominant-win-over-christian-kist",
+    "https://www.sport1.de/daten/darts-sport/pdc-darts-wm/spielplan",
+    "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/11/darts-wm-2027-auslosung-heute-live-im-gratis-stream-und-ticker-uebertragung-bei-sport1",
+    "https://www.squawka.com/nl/?p=46001"
   ],
   "rounds": [
     {
@@ -36,7 +36,9 @@
       "player1": "Luke Littler",
       "player2": "Christian Kist",
       "starts_at": "2026-12-11 20:00",
-      "ca": "2026-12-11 22:15"
+      "ca": "2026-12-11 22:15",
+      "sets1": 3,
+      "sets2": 0
     },
     {
       "round": 1,
