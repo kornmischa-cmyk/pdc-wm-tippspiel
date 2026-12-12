@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-12T00:35:00+01:00",
+  "aktualisiert": "2026-12-12T16:05:00+01:00",
   "quellen": [
-    "https://en.wikipedia.org/wiki/List_of_players_with_a_2026_PDC_Tour_Card",
-    "https://kicker.de/starkes-comeback-hopp-entscheidet-erstrunden-krimi-bei-der-darts-wm-fuer-sich-1280270/artikel",
     "https://pouletips.nl/wk-darts/speler/dawid-herberg/",
     "https://sports.yahoo.com/general/articles/2027-pdc-darts-world-championship-200600139.html",
     "https://www.alexandrapalace.com/blog/all-you-need-to-know-world-darts-championship/",
@@ -21,7 +19,9 @@
     "https://www.squawka.com/nl/?p=46001",
     "https://www.flashscoreusa.com/game/darts/de-graaf-jeffrey-QihQLWNE/fidler-david-GAeycedM/",
     "https://www.suedostschweiz.ch/sportradar/darts-wm-2027-spielplan-und-ergebnisse-nach-dem-ersten-abend-2246379",
-    "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/12/darts-wm-2027-luke-littler-meistert-auftakthuerde"
+    "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/12/darts-wm-2027-luke-littler-meistert-auftakthuerde",
+    "https://dartsactueel.nl/jeffrey-de-zwaan-kansloos-onderuit-tegen-degelijke-scott-williams",
+    "https://www.flashscore.de/news/pdc-world-darts-championship-darts-wm-2027-live-tracker-tag-2/U5eg8chI/"
   ],
   "rounds": [
     {
@@ -64,7 +64,9 @@
       "player1": "Scott Williams",
       "player2": "Jeffrey de Zwaan",
       "starts_at": "2026-12-12 13:30",
-      "ca": "2026-12-12 13:45"
+      "ca": "2026-12-12 13:45",
+      "sets1": 3,
+      "sets2": 0
     },
     {
       "round": 1,
@@ -680,5 +682,10 @@
     "Stef Kosters": "nl",
     "Rudie van Staden": "za",
     "Dawid Herberg": "pl"
+  },
+  "bonus": {
+    "check_170": [
+      "Scott Williams"
+    ]
   }
 }
