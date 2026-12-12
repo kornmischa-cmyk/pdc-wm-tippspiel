@@ -1,27 +1,27 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-12T23:26:31+01:00",
+  "aktualisiert": "2026-12-13T00:32:30+01:00",
   "quellen": [
+    "https://www.dartfreakz.nl/pdc2/pdc-wk-avond-2-zonneveld-overtuigend-door-kuivenhoven-verliest-nu-wade-tegen-greaves",
+    "https://www.dartsactueel.nl/jack-drayton-stunt-met-zege-op-cameron-menzies-callan-rydz-te-sterk-voor-16-jarige-debutant/",
+    "https://www.dartsactueel.nl/overtuigende-niels-zonneveld-rekent-simpel-af-met-gary-mawson/",
+    "https://www.dartsactueel.nl/wessel-nijman-wint-nederlands-onderonsje-van-jamai-van-den-herik/",
+    "https://www.espn.co.uk/darts/story/_/id/50760868/world-darts-championship-2027-live-updates-beau-greaves-james-wade",
+    "https://www.expressandstar.com/uk-sports/beau-greaves-stuns-james-wade-at-alexandra-palace-9502583",
+    "https://www.flashscore.co.uk/news/world-darts-championship-live-day-two-scores-highlights-updates/Cx3Q20in/",
+    "https://www.flashscore.de/news/pdc-world-darts-championship-darts-wm-2027-live-tracker-tag-2/U5eg8chI/",
+    "https://www.flashscoreusa.com/game/darts/de-graaf-jeffrey-QihQLWNE/fidler-david-GAeycedM/",
     "https://www.skysports.com/darts/news/13618783/world-darts-championship-2027-schedule-and-dates-for-luke-littler-michael-van-gerwen-beau-greaves-matches-confirmed",
     "https://www.skysports.com/darts/news/13622805/world-darts-championship-2027-luke-littler-opens-title-defence-with-dominant-win-over-christian-kist",
+    "https://www.sport.de/darts/pdc-weltmeisterschaft/ma12664868/gabriel-clemens_mal-cuming/liveticker/",
     "https://www.sport1.de/daten/darts-sport/pdc-darts-wm/spielplan",
     "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/11/darts-wm-2027-auslosung-heute-live-im-gratis-stream-und-ticker-uebertragung-bei-sport1",
-    "https://www.squawka.com/nl/?p=46001",
-    "https://www.flashscoreusa.com/game/darts/de-graaf-jeffrey-QihQLWNE/fidler-david-GAeycedM/",
-    "https://www.suedostschweiz.ch/sportradar/darts-wm-2027-spielplan-und-ergebnisse-nach-dem-ersten-abend-2246379",
     "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/12/darts-wm-2027-luke-littler-meistert-auftakthuerde",
-    "https://dartsactueel.nl/jeffrey-de-zwaan-kansloos-onderuit-tegen-degelijke-scott-williams",
-    "https://www.flashscore.de/news/pdc-world-darts-championship-darts-wm-2027-live-tracker-tag-2/U5eg8chI/",
-    "https://ran.joyn.de/sports/darts/darts-wm/darts-wm2027-scott-williams-schlaegt-jeffrey-de-zwaan-jack-drayton-besiegt-cameron-menzies-231327",
-    "https://www.dartsactueel.nl/jack-drayton-stunt-met-zege-op-cameron-menzies-callan-rydz-te-sterk-voor-16-jarige-debutant/",
-    "https://www.dartsactueel.nl/wessel-nijman-wint-nederlands-onderonsje-van-jamai-van-den-herik/",
-    "https://www.vavel.com/en/more-sport/2026/12/12/1283465-wessel-nijman-vs-jamai-van-den-herik-live-set-by-set-score-180s-and-world-darts-championship-up.html",
-    "https://www.flashscore.co.uk/news/world-darts-championship-live-day-two-scores-highlights-updates/Cx3Q20in/",
-    "https://www.espn.co.uk/darts/story/_/id/50760868/world-darts-championship-2027-live-updates-beau-greaves-james-wade",
-    "https://www.dartsactueel.nl/overtuigende-niels-zonneveld-rekent-simpel-af-met-gary-mawson/",
-    "https://www.dartfreakz.nl/pdc2/pdc-wk-avond-2-zonneveld-overtuigend-door-kuivenhoven-verliest-nu-wade-tegen-greaves",
+    "https://www.squawka.com/nl/?p=46001",
+    "https://www.suedostschweiz.ch/sportradar/darts-wm-2027-spielplan-und-ergebnisse-nach-dem-ersten-abend-2246379",
     "https://www.vavel.com/en/more-sport/2026/12/12/1283419-james-wade-vs-beau-greaves-live-set-by-set-score-180s-and-world-darts-championship-updates.html",
-    "https://www.expressandstar.com/uk-sports/beau-greaves-stuns-james-wade-at-alexandra-palace-9502583"
+    "https://www.vavel.com/en/more-sport/2026/12/12/1283465-wessel-nijman-vs-jamai-van-den-herik-live-set-by-set-score-180s-and-world-darts-championship-up.html",
+    "https://www.vavel.com/en/more-sport/2026/12/12/1283468-gabriel-clemens-vs-mal-cuming-live-set-by-set-score-180s-and-world-darts-championship-updates.html"
   ],
   "rounds": [
     {
@@ -118,7 +118,9 @@
       "player1": "Gabriel Clemens",
       "player2": "Mal Cuming",
       "starts_at": "2026-12-12 20:00",
-      "ca": "2026-12-12 23:15"
+      "ca": "2026-12-12 23:15",
+      "sets1": 3,
+      "sets2": 2
     },
     {
       "round": 1,
