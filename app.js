@@ -100,7 +100,7 @@
     lockedErr: {},         // Karten mit abgelehntem Tipp (Tippschluss)
     savePhase: {},         // id -> 'saving' | 'saved'
     resultOpen: {},        // vom Nutzer auf- oder zugeklappte Ergebnisse
-    resultDay: null,       // gewählte Seite unter „Ergebnisse“ (Tag); null = neuester Tag
+    resultDay: null,       // gewählte Seite unter „Ergebnisse“ (Tag); null = neuester Tag (ganz links)
     dayAnim: null,         // 'prev' | 'next': Richtung des letzten Seitenwechsels
     adminDay: null,
     authMode: 'login',
@@ -648,9 +648,11 @@
     }
     const days = allDays();
     return [...pages.entries()]
-      .sort(([a], [b]) => (a === 'offen') - (b === 'offen') || a.localeCompare(b))
+      // Karteikarten: links (Index 0) der neueste Spieltag, nach rechts geht es zurück.
+      .sort(([a], [b]) => (a === 'offen') - (b === 'offen') || b.localeCompare(a))
       .map(([key, ms]) => {
-        ms.sort((a, b) => playTime(a) - playTime(b) || a.round_id - b.round_id || a.pos - b.pos);
+        // Auf der Seite: das zuletzt gespielte Spiel oben.
+        ms.sort((a, b) => playTime(b) - playTime(a) || b.round_id - a.round_id || b.pos - a.pos);
         const rounds = [...new Map(ms.map((m) => [m.round_id, m.round.name])).entries()].sort(([a], [b]) => a - b).map(([, n]) => n);
         const n = days.indexOf(key) + 1;
         return {
@@ -664,7 +666,7 @@
 
   function currentPage(pages) {
     const i = state.resultDay ? pages.findIndex((p) => p.key === state.resultDay) : -1;
-    return i >= 0 ? i : pages.length - 1;
+    return i >= 0 ? i : 0;
   }
 
   const CHEV_L = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
@@ -677,8 +679,8 @@
     const pts = p.matches.reduce((sum, m) => sum + (state.publicTips.find((t) => t.match_id === m.id && t.player_id === state.session?.id)?.points || 0), 0);
     const meta = `${plural(p.matches.length, 'Spiel', 'Spiele')}${mine.length ? ` · du <b>${ptsText(pts)}</b>` : ''}`;
     const btn = (dir, target, icon) => target
-      ? `<button type="button" class="dn-btn" data-action="day-${dir}" aria-label="${dir === 'prev' ? 'Vorheriger' : 'Nächster'} Spieltag: ${esc(target.kicker)}">${icon}</button>`
-      : `<button type="button" class="dn-btn" aria-disabled="true" aria-label="${dir === 'prev' ? 'Kein früherer Spieltag' : 'Kein späterer Spieltag'}">${icon}</button>`;
+      ? `<button type="button" class="dn-btn" data-action="day-${dir}" aria-label="${dir === 'prev' ? 'Neuerer' : 'Älterer'} Spieltag: ${esc(target.kicker)}">${icon}</button>`
+      : `<button type="button" class="dn-btn" aria-disabled="true" aria-label="${dir === 'prev' ? 'Kein neuerer Spieltag' : 'Kein älterer Spieltag'}">${icon}</button>`;
     return `<div class="daynav" role="group" aria-label="Spieltag wählen">${btn('prev', prev, CHEV_L)}<div class="dn-label"><span class="dn-kicker">${esc(p.kicker)}</span><span class="dn-title">${esc(p.title)}</span><span class="dn-meta">${meta}<span class="sr-only">, Seite ${i + 1} von ${pages.length}</span></span></div>${btn('next', next, CHEV_R)}<div class="dn-pips" aria-hidden="true">${pages.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div></div>`;
   }
 
@@ -693,9 +695,9 @@
     const i = currentPage(pages);
     const p = pages[i];
     const byMatch = tipsByMatch();
-    const isLatest = i === pages.length - 1;
+    const isLatest = i === 0;
     // Aufgeklappt beim Betreten: auf dem neuesten Tag das zuletzt ausgewertete Spiel.
-    const newest = isLatest ? p.matches[p.matches.length - 1].id : null;
+    const newest = isLatest ? p.matches[0].id : null;
     const anim = state.dayAnim ? ` slide-${state.dayAnim}` : '';
     state.dayAnim = null;
     let html = `${title}${dayNav(pages, i)}<h2 class="sr-only">${esc(p.title)}, ${esc(p.dateLong)}</h2><div class="stack day-page${anim}">`;
@@ -710,9 +712,9 @@
     const pages = resultPages();
     if (!pages.length) return;
     const i = currentPage(pages);
-    const j = step === 'latest' ? pages.length - 1 : i + step;
+    const j = step === 'latest' ? 0 : i + step;
     if (j < 0 || j >= pages.length || j === i) return;
-    state.resultDay = j === pages.length - 1 ? null : pages[j].key;
+    state.resultDay = j === 0 ? null : pages[j].key;
     state.dayAnim = j < i ? 'prev' : 'next';
     renderErgebnisse(); syncSticky();
     window.scrollTo(0, 0);
