@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-12T17:26:00+01:00",
+  "aktualisiert": "2026-12-12T21:56:13+01:00",
   "quellen": [
-    "https://www.darts1.de/dart-wm/dart-wm-auslosung.php",
-    "https://www.dartsdatabase.co.uk/player-profile-live.php?pid=77896",
     "https://www.espn.com/darts/story/_/id/50135614/world-darts-championship-2026-2027-results-schedule",
     "https://www.flashscore.co.za/news/pdc-world-championship-day-one-live-updates-december-11/E1LShsuq/",
     "https://www.freebets.com/news/world-darts-championship-2027-draw-luke-littler-route-key-dates/",
@@ -21,7 +19,9 @@
     "https://ran.joyn.de/sports/darts/darts-wm/darts-wm2027-scott-williams-schlaegt-jeffrey-de-zwaan-jack-drayton-besiegt-cameron-menzies-231327",
     "https://www.dartsactueel.nl/jack-drayton-stunt-met-zege-op-cameron-menzies-callan-rydz-te-sterk-voor-16-jarige-debutant/",
     "https://www.dartsactueel.nl/wessel-nijman-wint-nederlands-onderonsje-van-jamai-van-den-herik/",
-    "https://www.vavel.com/en/more-sport/2026/12/12/1283465-wessel-nijman-vs-jamai-van-den-herik-live-set-by-set-score-180s-and-world-darts-championship-up.html"
+    "https://www.vavel.com/en/more-sport/2026/12/12/1283465-wessel-nijman-vs-jamai-van-den-herik-live-set-by-set-score-180s-and-world-darts-championship-up.html",
+    "https://www.flashscore.co.uk/news/world-darts-championship-live-day-two-scores-highlights-updates/Cx3Q20in/",
+    "https://www.espn.co.uk/darts/story/_/id/50760868/world-darts-championship-2027-live-updates-beau-greaves-james-wade"
   ],
   "rounds": [
     {
@@ -46,7 +46,9 @@
       "player1": "Maik Kuivenhoven",
       "player2": "Adam Sevada",
       "starts_at": "2026-12-12 20:00",
-      "ca": "2026-12-12 20:15"
+      "ca": "2026-12-12 20:15",
+      "sets1": 2,
+      "sets2": 3
     },
     {
       "round": 1,
