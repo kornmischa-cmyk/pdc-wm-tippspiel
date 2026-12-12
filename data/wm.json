@@ -1,8 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-12T16:35:00+01:00",
+  "aktualisiert": "2026-12-12T17:26:00+01:00",
   "quellen": [
-    "https://www.beloud.com/news/152002703",
     "https://www.darts1.de/dart-wm/dart-wm-auslosung.php",
     "https://www.dartsdatabase.co.uk/player-profile-live.php?pid=77896",
     "https://www.espn.com/darts/story/_/id/50135614/world-darts-championship-2026-2027-results-schedule",
@@ -21,7 +20,8 @@
     "https://www.flashscore.de/news/pdc-world-darts-championship-darts-wm-2027-live-tracker-tag-2/U5eg8chI/",
     "https://ran.joyn.de/sports/darts/darts-wm/darts-wm2027-scott-williams-schlaegt-jeffrey-de-zwaan-jack-drayton-besiegt-cameron-menzies-231327",
     "https://www.dartsactueel.nl/jack-drayton-stunt-met-zege-op-cameron-menzies-callan-rydz-te-sterk-voor-16-jarige-debutant/",
-    "https://www.flashscore.de/news/pdc-world-darts-championship-darts-wm-2027-live-tracker-tag-2/U5eg8chI/"
+    "https://www.dartsactueel.nl/wessel-nijman-wint-nederlands-onderonsje-van-jamai-van-den-herik/",
+    "https://www.vavel.com/en/more-sport/2026/12/12/1283465-wessel-nijman-vs-jamai-van-den-herik-live-set-by-set-score-180s-and-world-darts-championship-up.html"
   ],
   "rounds": [
     {
@@ -528,7 +528,9 @@
       "player1": "Wessel Nijman",
       "player2": "Jamai van den Herik",
       "starts_at": "2026-12-12 13:30",
-      "ca": "2026-12-12 16:45"
+      "ca": "2026-12-12 16:45",
+      "sets1": 3,
+      "sets2": 2
     },
     {
       "round": 1,
