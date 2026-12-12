@@ -100,6 +100,8 @@
     lockedErr: {},         // Karten mit abgelehntem Tipp (Tippschluss)
     savePhase: {},         // id -> 'saving' | 'saved'
     resultOpen: {},        // vom Nutzer auf- oder zugeklappte Ergebnisse
+    resultDay: null,       // gewählte Seite unter „Ergebnisse“ (Tag); null = neuester Tag
+    dayAnim: null,         // 'prev' | 'next': Richtung des letzten Seitenwechsels
     adminDay: null,
     authMode: 'login',
     hit: null,             // Button, der beim nächsten Rendern der Karte „einschlägt“
@@ -351,7 +353,7 @@
     const when = shownTime(m);
     const meta = `<div class="meta"><span class="time${m.start ? '' : ' tbd'}">${when}</span><span>${esc(m.round.name)}</span><span>Best of ${m.round.best_of}</span>${mult > 1 ? '<span class="badge x2">Punkte ×2</span>' : ''}${locked ? `<span class="deadline locked">${ICON.lock}Tippschluss</span>` : deadline(m)}</div>`;
 
-    const errBlock = err ? `<div class="card-error" role="alert" tabindex="-1">${ICON.warn}<div><p>${esc(err)}</p><a href="#ergebnisse">Tipps der anderen ansehen</a></div></div>` : '';
+    const errBlock = err ? `<div class="card-error" role="alert" tabindex="-1">${ICON.warn}<div><p>${esc(err)}</p><a href="#live">Tipps der anderen ansehen</a></div></div>` : '';
 
     return `<article class="${cls}" data-card="${m.id}" aria-label="${esc(`${pName(m, 1)} gegen ${pName(m, 2)}, ${shownTime(m)}${m.ca ? `, Tippschluss ${fmtTime.format(m.start)}` : ''}`)}">${meta}<div class="pick">${side(1)}<span class="vs">vs</span>${side(2)}</div><div class="exact" role="group" aria-label="${esc(groupLabel)}"><span class="label">${label}</span>${bonus}${scores}<span class="saving"${phase === 'saving' ? '' : ' hidden'}>speichert …</span><span class="saved"${phase === 'saved' ? '' : ' hidden'}>gespeichert</span></div>${errBlock}</article>`;
   }
@@ -583,36 +585,141 @@
     const short1 = shortName(pName(m, 1)); const short2 = shortName(pName(m, 2));
     const summaryLabel = m.finished
       ? `${short1} ${m.sets1}:${m.sets2} ${short2}, dein Tipp ${mine ? ptsText(mine.points) : 'fehlt'}`
-      : `${short1} gegen ${short2}, läuft, dein Tipp ${tipLabel(m, mine)}`;
+      : `${short1} gegen ${short2}, ${isRunning(m) ? 'läuft' : 'folgt'}, dein Tipp ${tipLabel(m, mine)}`;
 
-    return `<details class="result${reveal ? ' reveal' : ''}" data-result="${m.id}"${isOpen ? ' open' : ''}><summary aria-label="${esc(summaryLabel)}"><div class="meta">${m.start ? `<span class="time">${shownTime(m)}</span>` : ''}<span>${esc(m.round.name)}</span><span>Best of ${m.round.best_of}</span>${m.finished ? '' : '<span class="badge live">läuft</span>'}${mult > 1 ? '<span class="badge x2">×2<span class="sr-only"> Punkte doppelt</span></span>' : ''}</div><div class="scoreline"><span class="p${cls(1)}">${flag(m.player1)}${esc(pName(m, 1))}</span>${sets}<span class="p r${cls(2)}">${flag(m.player2)}${esc(pName(m, 2))}</span></div><div class="mytip"><span class="tip"><span class="k">Dein Tipp</span><b>${esc(tipLabel(m, mine))}</b>${calc ? `<span class="calc">${calc}</span>` : ''}</span>${big}${ICON.chev}</div></summary><ul class="tiplist">${list || '<li><span class="t">Noch keine Profile.</span></li>'}</ul></details>`;
+    return `<details class="result${reveal ? ' reveal' : ''}" data-result="${m.id}"${isOpen ? ' open' : ''}><summary aria-label="${esc(summaryLabel)}"><div class="meta">${m.start ? `<span class="time">${shownTime(m)}</span>` : ''}<span>${esc(m.round.name)}</span><span>Best of ${m.round.best_of}</span>${m.finished ? '' : isRunning(m) ? '<span class="badge live">läuft</span>' : '<span class="badge next">folgt</span>'}${mult > 1 ? '<span class="badge x2">×2<span class="sr-only"> Punkte doppelt</span></span>' : ''}</div><div class="scoreline"><span class="p${cls(1)}">${flag(m.player1)}${esc(pName(m, 1))}</span>${sets}<span class="p r${cls(2)}">${flag(m.player2)}${esc(pName(m, 2))}</span></div><div class="mytip"><span class="tip"><span class="k">Dein Tipp</span><b>${esc(tipLabel(m, mine))}</b>${calc ? `<span class="calc">${calc}</span>` : ''}</span>${big}${ICON.chev}</div></summary><ul class="tiplist">${list || '<li><span class="t">Noch keine Profile.</span></li>'}</ul></details>`;
   }
 
-  function renderErgebnisse() {
-    // Laufende Spiele oben (in Spielreihenfolge), darunter die beendeten: zuletzt gespielt zuerst
-    // (voraussichtlicher Beginn „ca.“, sonst Tippschluss; Sessions haben denselben Tippschluss).
-    const t = (m) => (m.ca || m.start)?.getTime() || 0;
-    const list = state.matches.filter((m) => m.started || m.finished)
-      .sort((a, b) => (a.finished - b.finished) ||
-        (a.finished ? t(b) - t(a) || b.pos - a.pos : t(a) - t(b) || a.pos - b.pos));
-    const title = '<h1 class="page">Ergebnisse</h1>';
-    if (!list.length) {
-      view.innerHTML = `${title}<div class="empty">${ICON.timer}<h2>Noch nichts gespielt</h2><p>Sobald ein Spiel beginnt, siehst du hier alle Tipps und später das Ergebnis.</p></div>`;
-      return;
-    }
+  // Tipps je Spiel aus den öffentlichen Tipps (erst ab Tippschluss sichtbar).
+  function tipsByMatch() {
     const byMatch = new Map();
     for (const t of state.publicTips) {
       if (!byMatch.has(t.match_id)) byMatch.set(t.match_id, []);
       byMatch.get(t.match_id).push(t);
     }
-    const newest = list.find((m) => m.finished)?.id;
-    let html = title;
+    return byMatch;
+  }
+  // Voraussichtlicher Beginn („ca.“), sonst Tippschluss. Sessions haben denselben Tippschluss.
+  const playTime = (m) => (m.ca || m.start)?.getTime() || 0;
+  // Läuft vermutlich gerade (statt nur „Tippschluss vorbei, wartet in der Session“).
+  const isRunning = (m) => !m.finished && playTime(m) <= Date.now();
+  const liveMatches = () => state.matches.filter((m) => m.started && !m.finished)
+    .sort((a, b) => playTime(a) - playTime(b) || a.round_id - b.round_id || a.pos - b.pos);
+
+  // ------------------------------------------------------------------
+  // Live: Tippschluss vorbei, Ergebnis steht noch aus
+  // ------------------------------------------------------------------
+
+  function renderLive() {
+    const list = liveMatches();
+    const title = '<h1 class="page">Live</h1>';
+    if (!list.length) {
+      const next = openMatches().find((m) => m.start);
+      const when = next ? `<p>Nächster Tippschluss: <b>${esc(fmtDay.format(next.start))}, ${fmtTime.format(next.start)} Uhr</b></p>` : '';
+      view.innerHTML = `${title}<div class="empty">${ICON.timer}<h2>Gerade läuft nichts</h2><p>Ab dem Tippschluss siehst du hier, wie alle getippt haben.</p>${when}<a class="btn" href="#${next ? 'tippen' : 'ergebnisse'}">${next ? 'Zum Tippen' : 'Zu den Ergebnissen'}</a></div>`;
+      return;
+    }
+    const byMatch = tipsByMatch();
+    // Aufgeklappt: das Spiel, das gerade dran ist (letztes mit erreichtem Beginn).
+    const current = [...list].reverse().find(isRunning)?.id ?? list[0].id;
+    let html = `${title}<p class="page-sub">Tipps sind gesperrt. Das Ergebnis folgt etwa eine Stunde nach Matchende unter „Ergebnisse“.</p>`;
     for (const [, ms] of groupByDay(list)) {
       html += `<h2 class="day"><span>${ms[0].start ? esc(fmtDay.format(ms[0].start)) : 'Ohne Termin'}</span></h2><div class="stack">`;
-      html += ms.map((m) => resultBlock(m, byMatch.get(m.id) || [], state.resultOpen[m.id] ?? m.id === newest, state.enter && m.id === newest && state.resultOpen[m.id] !== false)).join('');
+      html += ms.map((m) => resultBlock(m, byMatch.get(m.id) || [], state.resultOpen[m.id] ?? m.id === current, state.enter && m.id === current && state.resultOpen[m.id] !== false)).join('');
       html += '</div>';
     }
     view.innerHTML = html;
+  }
+
+  // ------------------------------------------------------------------
+  // Ergebnisse: ausgewertete Spiele, eine Seite pro Spieltag
+  // ------------------------------------------------------------------
+
+  // Alle Spieltage der WM (Tage mit angesetzten Spielen) für die Nummerierung „Tag 3“.
+  const allDays = () => [...new Set(state.matches.filter((m) => m.start).map((m) => dayKey(m.start)))].sort();
+
+  // Seiten: nur Tage, an denen schon etwas ausgewertet ist, in zeitlicher Reihenfolge.
+  function resultPages() {
+    const pages = new Map();
+    for (const m of state.matches.filter((x) => x.finished)) {
+      const k = m.start ? dayKey(m.start) : 'offen';
+      if (!pages.has(k)) pages.set(k, []);
+      pages.get(k).push(m);
+    }
+    const days = allDays();
+    return [...pages.entries()]
+      .sort(([a], [b]) => (a === 'offen') - (b === 'offen') || a.localeCompare(b))
+      .map(([key, ms]) => {
+        ms.sort((a, b) => playTime(a) - playTime(b) || a.round_id - b.round_id || a.pos - b.pos);
+        const rounds = [...new Map(ms.map((m) => [m.round_id, m.round.name])).entries()].sort(([a], [b]) => a - b).map(([, n]) => n);
+        const n = days.indexOf(key) + 1;
+        return {
+          key, matches: ms,
+          title: rounds.length > 2 ? `${rounds[0]} bis ${rounds[rounds.length - 1]}` : rounds.join(' & '),
+          kicker: key === 'offen' ? 'Ohne Termin' : `${n ? `Tag ${n} · ` : ''}${fmtDay.format(ms[0].start)}`,
+          dateLong: key === 'offen' ? 'ohne Termin' : fmtDayLong.format(ms[0].start)
+        };
+      });
+  }
+
+  function currentPage(pages) {
+    const i = state.resultDay ? pages.findIndex((p) => p.key === state.resultDay) : -1;
+    return i >= 0 ? i : pages.length - 1;
+  }
+
+  const CHEV_L = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+  const CHEV_R = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+
+  function dayNav(pages, i) {
+    const p = pages[i];
+    const prev = pages[i - 1]; const next = pages[i + 1];
+    const mine = p.matches.map((m) => state.myTips[m.id]).filter(Boolean);
+    const pts = p.matches.reduce((sum, m) => sum + (state.publicTips.find((t) => t.match_id === m.id && t.player_id === state.session?.id)?.points || 0), 0);
+    const meta = `${plural(p.matches.length, 'Spiel', 'Spiele')}${mine.length ? ` · du <b>${ptsText(pts)}</b>` : ''}`;
+    const btn = (dir, target, icon) => target
+      ? `<button type="button" class="dn-btn" data-action="day-${dir}" aria-label="${dir === 'prev' ? 'Vorheriger' : 'Nächster'} Spieltag: ${esc(target.kicker)}">${icon}</button>`
+      : `<button type="button" class="dn-btn" aria-disabled="true" aria-label="${dir === 'prev' ? 'Kein früherer Spieltag' : 'Kein späterer Spieltag'}">${icon}</button>`;
+    return `<div class="daynav" role="group" aria-label="Spieltag wählen">${btn('prev', prev, CHEV_L)}<div class="dn-label"><span class="dn-kicker">${esc(p.kicker)}</span><span class="dn-title">${esc(p.title)}</span><span class="dn-meta">${meta}<span class="sr-only">, Seite ${i + 1} von ${pages.length}</span></span></div>${btn('next', next, CHEV_R)}<div class="dn-pips" aria-hidden="true">${pages.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div></div>`;
+  }
+
+  function renderErgebnisse() {
+    const pages = resultPages();
+    const title = '<h1 class="sr-only">Ergebnisse</h1>';
+    if (!pages.length) {
+      const live = liveMatches().length;
+      view.innerHTML = `<h1 class="page">Ergebnisse</h1><div class="empty">${ICON.timer}<h2>Noch nichts ausgewertet</h2><p>Sobald ein Spiel ein Ergebnis hat, steht es hier, eine Seite pro Spieltag.</p>${live ? '<a class="btn" href="#live">Zu den laufenden Spielen</a>' : ''}</div>`;
+      return;
+    }
+    const i = currentPage(pages);
+    const p = pages[i];
+    const byMatch = tipsByMatch();
+    const isLatest = i === pages.length - 1;
+    // Aufgeklappt beim Betreten: auf dem neuesten Tag das zuletzt ausgewertete Spiel.
+    const newest = isLatest ? p.matches[p.matches.length - 1].id : null;
+    const anim = state.dayAnim ? ` slide-${state.dayAnim}` : '';
+    state.dayAnim = null;
+    let html = `${title}${dayNav(pages, i)}<h2 class="sr-only">${esc(p.title)}, ${esc(p.dateLong)}</h2><div class="stack day-page${anim}">`;
+    html += p.matches.map((m) => resultBlock(m, byMatch.get(m.id) || [], state.resultOpen[m.id] ?? m.id === newest, state.enter && m.id === newest && state.resultOpen[m.id] !== false)).join('');
+    html += '</div>';
+    if (!isLatest) html += `<div class="day-foot"><button type="button" class="btn-text" data-action="day-latest">Zum neuesten Spieltag</button></div>`;
+    view.innerHTML = html;
+  }
+
+  // Seitenwechsel: Pfeile, Wischen oder „Zum neuesten Spieltag“.
+  function goDay(step, focusSel) {
+    const pages = resultPages();
+    if (!pages.length) return;
+    const i = currentPage(pages);
+    const j = step === 'latest' ? pages.length - 1 : i + step;
+    if (j < 0 || j >= pages.length || j === i) return;
+    state.resultDay = j === pages.length - 1 ? null : pages[j].key;
+    state.dayAnim = j < i ? 'prev' : 'next';
+    renderErgebnisse(); syncSticky();
+    window.scrollTo(0, 0);
+    const keep = focusSel && view.querySelector(focusSel);
+    (keep && keep.getAttribute('aria-disabled') !== 'true' ? keep : view.querySelector('.dn-btn:not([aria-disabled])'))?.focus({ preventScroll: true });
+    const p = pages[j];
+    announce(`${p.kicker}, ${p.title}, ${plural(p.matches.length, 'Spiel', 'Spiele')}`);
   }
 
   // ------------------------------------------------------------------
@@ -949,7 +1056,7 @@
   if ('ResizeObserver' in window) new ResizeObserver(syncSticky).observe(topbar);
   window.addEventListener('resize', syncSticky);
 
-  const VIEWS = { tippen: renderTippen, ergebnisse: renderErgebnisse, rangliste: renderRangliste, admin: renderAdmin, sondertipps: renderBonus };
+  const VIEWS = { tippen: renderTippen, live: renderLive, ergebnisse: renderErgebnisse, rangliste: renderRangliste, admin: renderAdmin, sondertipps: renderBonus };
 
   function renderFrame() {
     document.getElementById('brandTitle').textContent = CFG.title || 'WM-Tippspiel';
@@ -985,9 +1092,19 @@
     const v = currentView();
     const tab = v;
     for (const a of tabs.querySelectorAll('a')) a.setAttribute('aria-current', a.dataset.tab === tab ? 'page' : 'false');
+    liveIndicator();
     view.className = 'view';
     VIEWS[v]();
     syncSticky();
+  }
+
+  // Punkt am Live-Tab, solange Spiele laufen oder auf ihr Ergebnis warten.
+  function liveIndicator() {
+    const n = liveMatches().length;
+    const a = tabs.querySelector('[data-tab="live"]');
+    if (!a) return;
+    a.classList.toggle('has-live', n > 0);
+    a.querySelector('.sr-only').textContent = n ? `, ${plural(n, 'Spiel', 'Spiele')} ohne Ergebnis` : '';
   }
 
   function setBusy(on) {
@@ -1086,6 +1203,9 @@
       view.querySelector(`.chip[data-f="${state.filter}"]`)?.focus();
       return;
     }
+    if (a === 'day-prev') return goDay(-1, '[data-action="day-prev"]');
+    if (a === 'day-next') return goDay(1, '[data-action="day-next"]');
+    if (a === 'day-latest') return goDay('latest');
     if (a === 'retry') {
       b.disabled = true;
       const ok = await reload();
@@ -1178,6 +1298,21 @@
     }
   });
 
+  // Wischen auf der Ergebnis-Seite blättert zwischen den Spieltagen.
+  let swipe = null;
+  view.addEventListener('touchstart', (ev) => {
+    swipe = currentView() === 'ergebnisse' && ev.touches.length === 1
+      ? { x: ev.touches[0].clientX, y: ev.touches[0].clientY, t: Date.now() } : null;
+  }, { passive: true });
+  view.addEventListener('touchend', (ev) => {
+    if (!swipe) return;
+    const dx = ev.changedTouches[0].clientX - swipe.x;
+    const dy = ev.changedTouches[0].clientY - swipe.y;
+    const fast = Date.now() - swipe.t < 600;
+    swipe = null;
+    if (fast && Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(dy)) goDay(dx < 0 ? 1 : -1);
+  }, { passive: true });
+
   // Auf- und Zuklappen der Ergebnisse merken; beim Öffnen fährt die Tippliste herein.
   view.addEventListener('click', (ev) => {
     const sum = ev.target.closest('details[data-result] > summary');
@@ -1193,7 +1328,7 @@
     if (!b) return;
     if (b.dataset.action === 'logout') {
       if (!confirm('Abmelden? Zum Wiederkommen brauchst du deine PIN.')) return;
-      writeSession(null); state.myTips = {}; state.resultOpen = {};
+      writeSession(null); state.myTips = {}; state.resultOpen = {}; state.resultDay = null;
       who.innerHTML = ''; location.hash = ''; route();
     }
     if (b.dataset.action === 'refresh') reload();

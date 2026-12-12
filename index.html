@@ -15,7 +15,7 @@
   <!-- Alles kommt von dieser Adresse: keine Schriften oder Skripte von Drittanbietern. -->
   <link rel="preload" href="fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="fonts/fonts.css">
-  <link rel="stylesheet" href="style.css?v=1797083910">
+  <link rel="stylesheet" href="style.css?v=1797200000">
 </head>
 <body class="app">
   <header class="topbar">
@@ -40,6 +40,10 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" class="fill"/></svg>
       <span>Tippen</span>
     </a>
+    <a href="#live" data-tab="live">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.2" class="fill"/><path d="M8.2 8.2a5.4 5.4 0 0 0 0 7.6M15.8 8.2a5.4 5.4 0 0 1 0 7.6M5.3 5.3a9.5 9.5 0 0 0 0 13.4M18.7 5.3a9.5 9.5 0 0 1 0 13.4"/></svg>
+      <span>Live<span class="sr-only"></span></span>
+    </a>
     <a href="#ergebnisse" data-tab="ergebnisse">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 10h8M8 14h5"/></svg>
       <span>Ergebnisse</span>
@@ -60,7 +64,7 @@
   <script src="config.js"></script>
   <!-- supabase-js 2.119.0 liegt im Repo: feste Version und kein CDN, das IP-Adressen sieht. -->
   <script src="vendor/supabase-js-2.119.0.js"></script>
-  <script src="app.js?v=1797083910"></script>
+  <script src="app.js?v=1797200000"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
