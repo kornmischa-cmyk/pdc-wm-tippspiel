@@ -1,10 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-12T16:05:00+01:00",
+  "aktualisiert": "2026-12-12T16:35:00+01:00",
   "quellen": [
-    "https://pouletips.nl/wk-darts/speler/dawid-herberg/",
-    "https://sports.yahoo.com/general/articles/2027-pdc-darts-world-championship-200600139.html",
-    "https://www.alexandrapalace.com/blog/all-you-need-to-know-world-darts-championship/",
     "https://www.beloud.com/news/152002703",
     "https://www.darts1.de/dart-wm/dart-wm-auslosung.php",
     "https://www.dartsdatabase.co.uk/player-profile-live.php?pid=77896",
@@ -21,6 +18,9 @@
     "https://www.suedostschweiz.ch/sportradar/darts-wm-2027-spielplan-und-ergebnisse-nach-dem-ersten-abend-2246379",
     "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/12/darts-wm-2027-luke-littler-meistert-auftakthuerde",
     "https://dartsactueel.nl/jeffrey-de-zwaan-kansloos-onderuit-tegen-degelijke-scott-williams",
+    "https://www.flashscore.de/news/pdc-world-darts-championship-darts-wm-2027-live-tracker-tag-2/U5eg8chI/",
+    "https://ran.joyn.de/sports/darts/darts-wm/darts-wm2027-scott-williams-schlaegt-jeffrey-de-zwaan-jack-drayton-besiegt-cameron-menzies-231327",
+    "https://www.dartsactueel.nl/jack-drayton-stunt-met-zege-op-cameron-menzies-callan-rydz-te-sterk-voor-16-jarige-debutant/",
     "https://www.flashscore.de/news/pdc-world-darts-championship-darts-wm-2027-live-tracker-tag-2/U5eg8chI/"
   ],
   "rounds": [
@@ -122,7 +122,9 @@
       "player1": "Cameron Menzies",
       "player2": "Jack Drayton",
       "starts_at": "2026-12-12 13:30",
-      "ca": "2026-12-12 14:45"
+      "ca": "2026-12-12 14:45",
+      "sets1": 0,
+      "sets2": 3
     },
     {
       "round": 1,
@@ -148,7 +150,9 @@
       "player1": "Callan Rydz",
       "player2": "Kaya Baysal",
       "starts_at": "2026-12-12 13:30",
-      "ca": "2026-12-12 15:45"
+      "ca": "2026-12-12 15:45",
+      "sets1": 3,
+      "sets2": 0
     },
     {
       "round": 1,
