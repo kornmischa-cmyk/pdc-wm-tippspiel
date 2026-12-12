@@ -589,8 +589,12 @@
   }
 
   function renderErgebnisse() {
+    // Laufende Spiele oben (in Spielreihenfolge), darunter die beendeten: zuletzt gespielt zuerst
+    // (voraussichtlicher Beginn „ca.“, sonst Tippschluss; Sessions haben denselben Tippschluss).
+    const t = (m) => (m.ca || m.start)?.getTime() || 0;
     const list = state.matches.filter((m) => m.started || m.finished)
-      .sort((a, b) => (b.start?.getTime() || 0) - (a.start?.getTime() || 0));
+      .sort((a, b) => (a.finished - b.finished) ||
+        (a.finished ? t(b) - t(a) || b.pos - a.pos : t(a) - t(b) || a.pos - b.pos));
     const title = '<h1 class="page">Ergebnisse</h1>';
     if (!list.length) {
       view.innerHTML = `${title}<div class="empty">${ICON.timer}<h2>Noch nichts gespielt</h2><p>Sobald ein Spiel beginnt, siehst du hier alle Tipps und später das Ergebnis.</p></div>`;
