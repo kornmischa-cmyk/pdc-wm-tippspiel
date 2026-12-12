@@ -688,12 +688,12 @@
   function renderBonus() {
     const b = state.bonus;
     if (!b) {
-      view.innerHTML = `<div class="empty">${ICON.timer}<h2>Sondertipps kommen gleich</h2><p>Die Sondertipps sind noch nicht freigeschaltet.</p><a class="btn" href="#tippen">Zurück zum Tippen</a></div>`;
+      view.innerHTML = `<a class="back-link" href="#tippen">Zurück zum Tippen</a><div class="empty">${ICON.timer}<h2>Sondertipps kommen gleich</h2><p>Die Sondertipps sind noch nicht freigeschaltet.</p><a class="btn" href="#tippen">Zurück zum Tippen</a></div>`;
       return;
     }
     const done = b.questions.filter((q) => state.myBonus[q.id]).length;
     const sub = b.locked ? `Gesperrt seit ${esc(bonusWhen())}` : `${done} von ${b.questions.length} getippt · tippbar bis ${esc(bonusWhen())}`;
-    view.innerHTML = `<div class="rank-head"><h1>Sondertipps</h1><p class="sub">${sub}</p></div>`
+    view.innerHTML = `<a class="back-link" href="#tippen">Zurück zum Tippen</a><div class="rank-head"><h1>Sondertipps</h1><p class="sub">${sub}</p></div>`
       + `<p class="bq-intro">${b.locked ? 'Die Punkte kommen dazu, sobald eine Frage aufgelöst ist.' : 'Einmal vor WM-Beginn tippen. Die Punkte zählen zur Rangliste; die Tipps der anderen siehst du ab WM-Beginn.'}</p>`
       + `<div class="bq-stack">${b.questions.map(bonusQuestion).join('')}</div>`;
   }
@@ -979,7 +979,7 @@
     view.removeAttribute('aria-busy');
     if (!state.session) return renderAuth();
     const v = currentView();
-    const tab = v === 'sondertipps' ? 'tippen' : v;
+    const tab = v;
     for (const a of tabs.querySelectorAll('a')) a.setAttribute('aria-current', a.dataset.tab === tab ? 'page' : 'false');
     view.className = 'view';
     VIEWS[v]();
