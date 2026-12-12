@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-12T21:56:13+01:00",
+  "aktualisiert": "2026-12-12T22:26:41+01:00",
   "quellen": [
-    "https://www.espn.com/darts/story/_/id/50135614/world-darts-championship-2026-2027-results-schedule",
-    "https://www.flashscore.co.za/news/pdc-world-championship-day-one-live-updates-december-11/E1LShsuq/",
     "https://www.freebets.com/news/world-darts-championship-2027-draw-luke-littler-route-key-dates/",
     "https://www.pdc-europe.tv/news/auslosung-der-darts-wm-2027-die-erstrundenpartien-stehen-fest",
     "https://www.skysports.com/darts/news/13618783/world-darts-championship-2027-schedule-and-dates-for-luke-littler-michael-van-gerwen-beau-greaves-matches-confirmed",
@@ -21,7 +19,9 @@
     "https://www.dartsactueel.nl/wessel-nijman-wint-nederlands-onderonsje-van-jamai-van-den-herik/",
     "https://www.vavel.com/en/more-sport/2026/12/12/1283465-wessel-nijman-vs-jamai-van-den-herik-live-set-by-set-score-180s-and-world-darts-championship-up.html",
     "https://www.flashscore.co.uk/news/world-darts-championship-live-day-two-scores-highlights-updates/Cx3Q20in/",
-    "https://www.espn.co.uk/darts/story/_/id/50760868/world-darts-championship-2027-live-updates-beau-greaves-james-wade"
+    "https://www.espn.co.uk/darts/story/_/id/50760868/world-darts-championship-2027-live-updates-beau-greaves-james-wade",
+    "https://www.dartsactueel.nl/overtuigende-niels-zonneveld-rekent-simpel-af-met-gary-mawson/",
+    "https://www.dartfreakz.nl/pdc2/pdc-wk-avond-2-zonneveld-overtuigend-door-kuivenhoven-verliest-nu-wade-tegen-greaves"
   ],
   "rounds": [
     {
@@ -386,7 +386,9 @@
       "player1": "Niels Zonneveld",
       "player2": "Gary Mawson",
       "starts_at": "2026-12-12 20:00",
-      "ca": "2026-12-12 21:45"
+      "ca": "2026-12-12 21:45",
+      "sets1": 3,
+      "sets2": 0
     },
     {
       "round": 1,
