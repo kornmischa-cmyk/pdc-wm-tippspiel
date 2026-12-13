@@ -1,10 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-13T22:26:00+01:00",
+  "aktualisiert": "2026-12-13T22:56:00+01:00",
   "quellen": [
-    "https://www.sport.de/darts/pdc-weltmeisterschaft/ma12664868/gabriel-clemens_mal-cuming/liveticker/",
-    "https://www.sport1.de/daten/darts-sport/pdc-darts-wm/spielplan",
-    "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/11/darts-wm-2027-auslosung-heute-live-im-gratis-stream-und-ticker-uebertragung-bei-sport1",
     "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/12/darts-wm-2027-luke-littler-meistert-auftakthuerde",
     "https://www.squawka.com/nl/?p=46001",
     "https://www.suedostschweiz.ch/sportradar/darts-wm-2027-spielplan-und-ergebnisse-nach-dem-ersten-abend-2246379",
@@ -21,7 +18,10 @@
     "https://nos.nl/liveblog/2643623-derde-avond-wk-met-van-veen-en-van-der-velde-razma-en-nebrida-openen-sessie",
     "https://www.flashscore.co.uk/news/darts-pdc-world-championship-dekker-dumps-out-dobey-as-gilding-progresses-at-world-darts-championship/KGT8Fv3B/",
     "https://www.flashscore.de/news/darts-pdc-weltmeisterschaft-darts-wm-wenig-ungefahrdet-in-die-2-runde-nebrida-uberkommt-razma/dQ6ZXk6m/",
-    "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/12/darts-wm-auch-wenig-in-runde-zwei"
+    "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/12/darts-wm-auch-wenig-in-runde-zwei",
+    "https://nos.nl/liveblog/2643623-van-veen-boekt-overtuigende-zege-in-eerste-ronde-zo-meteen-van-der-velde-tegen-anderson",
+    "https://www.dartfreakz.nl/pdc2/pdc-wk-avond-3-van-veen-geeft-krueger-dartsles-nu-van-der-velde-tegen-anderson",
+    "https://www.flashscore.com/match/darts/krueger-frederick-Y9pT7rkm/van-veen-gian-jgT1AT29/"
   ],
   "rounds": [
     {
@@ -318,7 +318,9 @@
       "player1": "Gian van Veen",
       "player2": "Fred Krueger",
       "starts_at": "2026-12-13 20:00",
-      "ca": "2026-12-13 22:15"
+      "ca": "2026-12-13 22:15",
+      "sets1": 3,
+      "sets2": 0
     },
     {
       "round": 1,
