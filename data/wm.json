@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-13T15:56:25+01:00",
+  "aktualisiert": "2026-12-13T16:56:48+01:00",
   "quellen": [
-    "https://www.dartsactueel.nl/overtuigende-niels-zonneveld-rekent-simpel-af-met-gary-mawson/",
-    "https://www.dartsactueel.nl/wessel-nijman-wint-nederlands-onderonsje-van-jamai-van-den-herik/",
     "https://www.espn.co.uk/darts/story/_/id/50760868/world-darts-championship-2027-live-updates-beau-greaves-james-wade",
     "https://www.expressandstar.com/uk-sports/beau-greaves-stuns-james-wade-at-alexandra-palace-9502583",
     "https://www.flashscore.co.uk/news/world-darts-championship-live-day-two-scores-highlights-updates/Cx3Q20in/",
@@ -21,7 +19,9 @@
     "https://www.vavel.com/en/more-sport/2026/12/12/1283465-wessel-nijman-vs-jamai-van-den-herik-live-set-by-set-score-180s-and-world-darts-championship-up.html",
     "https://www.vavel.com/en/more-sport/2026/12/12/1283468-gabriel-clemens-vs-mal-cuming-live-set-by-set-score-180s-and-world-darts-championship-updates.html",
     "https://www.flashscore.com/match/darts/weng-cheng-kam-nV3K0wcc/white-ian-dfSLOM9A/",
-    "https://dave.sport/news/ian-white-beats-kam-weng-cheng/"
+    "https://dave.sport/news/ian-white-beats-kam-weng-cheng/",
+    "https://dave.sport/news/connor-scutt-beats-carl-wilson/",
+    "https://www.flashscore.com/match/darts/scuut-connor-Gn5sph7C/wilson-carl-ObgfKh5o/"
   ],
   "rounds": [
     {
@@ -102,7 +102,9 @@
       "player1": "Connor Scutt",
       "player2": "Carl Wilson",
       "starts_at": "2026-12-13 13:30",
-      "ca": "2026-12-13 14:45"
+      "ca": "2026-12-13 14:45",
+      "sets1": 3,
+      "sets2": 1
     },
     {
       "round": 1,
