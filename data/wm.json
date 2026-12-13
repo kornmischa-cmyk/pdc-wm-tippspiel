@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-13T00:32:30+01:00",
+  "aktualisiert": "2026-12-13T15:56:25+01:00",
   "quellen": [
-    "https://www.dartfreakz.nl/pdc2/pdc-wk-avond-2-zonneveld-overtuigend-door-kuivenhoven-verliest-nu-wade-tegen-greaves",
-    "https://www.dartsactueel.nl/jack-drayton-stunt-met-zege-op-cameron-menzies-callan-rydz-te-sterk-voor-16-jarige-debutant/",
     "https://www.dartsactueel.nl/overtuigende-niels-zonneveld-rekent-simpel-af-met-gary-mawson/",
     "https://www.dartsactueel.nl/wessel-nijman-wint-nederlands-onderonsje-van-jamai-van-den-herik/",
     "https://www.espn.co.uk/darts/story/_/id/50760868/world-darts-championship-2027-live-updates-beau-greaves-james-wade",
@@ -21,7 +19,9 @@
     "https://www.suedostschweiz.ch/sportradar/darts-wm-2027-spielplan-und-ergebnisse-nach-dem-ersten-abend-2246379",
     "https://www.vavel.com/en/more-sport/2026/12/12/1283419-james-wade-vs-beau-greaves-live-set-by-set-score-180s-and-world-darts-championship-updates.html",
     "https://www.vavel.com/en/more-sport/2026/12/12/1283465-wessel-nijman-vs-jamai-van-den-herik-live-set-by-set-score-180s-and-world-darts-championship-up.html",
-    "https://www.vavel.com/en/more-sport/2026/12/12/1283468-gabriel-clemens-vs-mal-cuming-live-set-by-set-score-180s-and-world-darts-championship-updates.html"
+    "https://www.vavel.com/en/more-sport/2026/12/12/1283468-gabriel-clemens-vs-mal-cuming-live-set-by-set-score-180s-and-world-darts-championship-updates.html",
+    "https://www.flashscore.com/match/darts/weng-cheng-kam-nV3K0wcc/white-ian-dfSLOM9A/",
+    "https://dave.sport/news/ian-white-beats-kam-weng-cheng/"
   ],
   "rounds": [
     {
@@ -84,7 +84,9 @@
       "player1": "Ian White",
       "player2": "Kam Weng Cheng",
       "starts_at": "2026-12-13 13:30",
-      "ca": "2026-12-13 13:45"
+      "ca": "2026-12-13 13:45",
+      "sets1": 3,
+      "sets2": 0
     },
     {
       "round": 1,
