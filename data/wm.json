@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-15T21:26:48+01:00",
+  "aktualisiert": "2026-12-15T22:56:19+01:00",
   "quellen": [
-    "https://www.vavel.com/en/more-sport/2026/12/13/1283665-gary-anderson-vs-jurjen-van-der-velde-live-set-by-set-score-180s-and-world-darts-championship-u.html",
-    "https://nos.nl/liveblog/2643856-pijnlijke-nederlaag-huybrechts-tegen-muramatsu-later-twee-wereldkampioenen-in-actie",
     "https://www.dartfreakz.nl/pdc2/kim-huybrechts-verrassend-onderuit-op-wk-darts-japanner-muramatsu-wint-acht-legs-op-rij",
     "https://www.flashscore.co.uk/news/world-darts-championship-live-day-4-scores-highlights-updates/p6NQRZTq/",
     "https://news.bet365.com/en-gb/article/rob-cross-derek-coulson-match-stats-averages-and-180s/2026121419224711488",
@@ -21,7 +19,9 @@
     "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
     "https://dartsnews.com/pdc/live-world-darts-championship-justin-hood-returns-to-ally-pally-as-touted-tom-sykes-also-in-action",
     "https://nos.nl/liveblog/2644007-17-jarige-self-boekt-verrassende-zege-op-reyes-later-vanavond-clayton-in-actie",
-    "https://www.spox.com/darts/news/darts-wm-2027-kompletter-spielplan-und-turnierbaum-alle-paarungen-ergebnisse-sowie-termine-bei-der-weltmeisterschaft-im-ueberblick/bltaf6cbe0d1225cd44"
+    "https://www.spox.com/darts/news/darts-wm-2027-kompletter-spielplan-und-turnierbaum-alle-paarungen-ergebnisse-sowie-termine-bei-der-weltmeisterschaft-im-ueberblick/bltaf6cbe0d1225cd44",
+    "https://www.sportbible.com/darts/wayne-mardle-criticised-manby-vs-hurrell-world-darts-championship-670291-20261215",
+    "https://www.yorkshireeveningpost.co.uk/sport/other-sport/west-yorkshires-charlie-manby-wins-world-darts-championship-thriller-9508883"
   ],
   "rounds": [
     {
@@ -230,7 +230,9 @@
       "player1": "James Hurrell",
       "player2": "Charlie Manby",
       "starts_at": "2026-12-15 20:00",
-      "ca": "2026-12-15 21:15"
+      "ca": "2026-12-15 21:15",
+      "sets1": 2,
+      "sets2": 3
     },
     {
       "round": 1,
