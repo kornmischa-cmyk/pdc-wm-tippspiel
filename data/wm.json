@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-14T23:56:00+01:00",
+  "aktualisiert": "2026-12-15T14:56:24+01:00",
   "quellen": [
-    "https://www.dartn.de/news/dart-wm-2027-dekker-schockt-dobey-in-der-verlaengerung/",
-    "https://www.flashscoreusa.com/game/darts/nebrida-paolo-A39ZkQkl/razma-madars-lOQ21egl/",
     "https://nos.nl/liveblog/2643623-derde-avond-wk-met-van-veen-en-van-der-velde-razma-en-nebrida-openen-sessie",
     "https://www.flashscore.co.uk/news/darts-pdc-world-championship-dekker-dumps-out-dobey-as-gilding-progresses-at-world-darts-championship/KGT8Fv3B/",
     "https://www.flashscore.de/news/darts-pdc-weltmeisterschaft-darts-wm-wenig-ungefahrdet-in-die-2-runde-nebrida-uberkommt-razma/dQ6ZXk6m/",
@@ -21,7 +19,9 @@
     "https://sport.orf.at/stories/3166312",
     "https://de.headtopics.com/news/darts-wm-ross-smith-und-rob-cross-erreicht-zweite-runde-90742231",
     "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/12/darts-wm-2027-belgische-horror-serie-setzt-sich-fort",
-    "https://www.dartn.de/news/dart-wm-2027-ross-smith-besiegt-rodriguez-michael-smith-baerenstark/"
+    "https://www.dartn.de/news/dart-wm-2027-ross-smith-besiegt-rodriguez-michael-smith-baerenstark/",
+    "https://www.dartn.de/Dart-WM/",
+    "https://www.flashscoreusa.com/game/darts/hood-justin-MRZVHFYR/larsson-daniel-40zsPsC5/"
   ],
   "rounds": [
     {
@@ -364,7 +364,9 @@
       "player1": "Justin Hood",
       "player2": "Daniel Larsson",
       "starts_at": "2026-12-15 13:30",
-      "ca": "2026-12-15 13:45"
+      "ca": "2026-12-15 13:45",
+      "sets1": 3,
+      "sets2": 1
     },
     {
       "round": 1,
