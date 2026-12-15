@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-15T23:56:21+01:00",
+  "aktualisiert": "2026-12-16T00:56:20+01:00",
   "quellen": [
-    "https://news.bet365.com/en-gb/article/rob-cross-derek-coulson-match-stats-averages-and-180s/2026121419224711488",
-    "https://www.vavel.com/en/more-sport/2026/12/14/1283777-rob-cross-vs-derek-coulson-live-set-by-set-score-180s-and-world-darts-championship-updates.html",
     "https://sport.orf.at/stories/3166312",
     "https://de.headtopics.com/news/darts-wm-ross-smith-und-rob-cross-erreicht-zweite-runde-90742231",
     "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/12/darts-wm-2027-belgische-horror-serie-setzt-sich-fort",
@@ -21,7 +19,9 @@
     "https://www.sportbible.com/darts/wayne-mardle-criticised-manby-vs-hurrell-world-darts-championship-670291-20261215",
     "https://www.yorkshireeveningpost.co.uk/sport/other-sport/west-yorkshires-charlie-manby-wins-world-darts-championship-thriller-9508883",
     "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/12/darts-wm-2027-krachendes-aus-fuer-mitfavorit-clayton",
-    "https://www.flashscore.com/match/darts/clayton-jonny-tx0y2xRD/hunt-joe-bX9hv4f5/"
+    "https://www.flashscore.com/match/darts/clayton-jonny-tx0y2xRD/hunt-joe-bX9hv4f5/",
+    "https://www.dartn.de/news/dart-wm-2027-clayton-scheitert-an-hunt-heta-mueht-sich-weiter/",
+    "https://www.flashscore.co.uk/news/darts-pdc-world-championship-clayton-dumped-out-of-world-championship-first-round-while-17-year-old-self-stars/4GLjT5gT/"
   ],
   "rounds": [
     {
@@ -594,7 +594,9 @@
       "player1": "Damon Heta",
       "player2": "Anton Östlund",
       "starts_at": "2026-12-15 20:00",
-      "ca": "2026-12-15 23:15"
+      "ca": "2026-12-15 23:15",
+      "sets1": 3,
+      "sets2": 2
     },
     {
       "round": 1,
@@ -738,7 +740,8 @@
   "bonus": {
     "check_170": [
       "Scott Williams",
-      "Chris Dobey"
+      "Chris Dobey",
+      "Jonny Clayton"
     ]
   }
 }
