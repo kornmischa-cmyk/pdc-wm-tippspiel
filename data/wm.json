@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-15T15:56:02+01:00",
+  "aktualisiert": "2026-12-15T16:26:08+01:00",
   "quellen": [
-    "https://www.flashscore.de/news/darts-pdc-weltmeisterschaft-darts-wm-wenig-ungefahrdet-in-die-2-runde-nebrida-uberkommt-razma/dQ6ZXk6m/",
-    "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/12/darts-wm-auch-wenig-in-runde-zwei",
     "https://nos.nl/liveblog/2643623-van-veen-boekt-overtuigende-zege-in-eerste-ronde-zo-meteen-van-der-velde-tegen-anderson",
     "https://www.dartfreakz.nl/pdc2/pdc-wk-avond-3-van-veen-geeft-krueger-dartsles-nu-van-der-velde-tegen-anderson",
     "https://www.flashscore.com/match/darts/krueger-frederick-Y9pT7rkm/van-veen-gian-jgT1AT29/",
@@ -21,7 +19,9 @@
     "https://www.dartn.de/Dart-WM/",
     "https://www.flashscoreusa.com/game/darts/hood-justin-MRZVHFYR/larsson-daniel-40zsPsC5/",
     "https://www.flashscore.com/news/pdc-world-darts-championship-day-five-live-updates-december-14/O0zXNPko/",
-    "https://www.sofascore.com/darts/match/borbely-andras-daryl-gurney/wnJscjEd"
+    "https://www.sofascore.com/darts/match/borbely-andras-daryl-gurney/wnJscjEd",
+    "https://nos.nl/liveblog/2644007-merkx-verliest-eerste-set-tegen-soutar-gurney-en-smaakmaker-hood-naar-tweede-ronde",
+    "https://flashscore.de/news/pdc-world-darts-championship-darts-wm-2027-live-tracker-tag-5/OMcyNMGr"
   ],
   "rounds": [
     {
@@ -476,7 +476,9 @@
       "player1": "Alan Soutar",
       "player2": "Alexander Merkx",
       "starts_at": "2026-12-15 13:30",
-      "ca": "2026-12-15 15:45"
+      "ca": "2026-12-15 15:45",
+      "sets1": 3,
+      "sets2": 0
     },
     {
       "round": 1,
