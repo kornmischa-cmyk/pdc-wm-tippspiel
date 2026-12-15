@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-15T14:56:24+01:00",
+  "aktualisiert": "2026-12-15T15:56:02+01:00",
   "quellen": [
-    "https://nos.nl/liveblog/2643623-derde-avond-wk-met-van-veen-en-van-der-velde-razma-en-nebrida-openen-sessie",
-    "https://www.flashscore.co.uk/news/darts-pdc-world-championship-dekker-dumps-out-dobey-as-gilding-progresses-at-world-darts-championship/KGT8Fv3B/",
     "https://www.flashscore.de/news/darts-pdc-weltmeisterschaft-darts-wm-wenig-ungefahrdet-in-die-2-runde-nebrida-uberkommt-razma/dQ6ZXk6m/",
     "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/12/darts-wm-auch-wenig-in-runde-zwei",
     "https://nos.nl/liveblog/2643623-van-veen-boekt-overtuigende-zege-in-eerste-ronde-zo-meteen-van-der-velde-tegen-anderson",
@@ -21,7 +19,9 @@
     "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/12/darts-wm-2027-belgische-horror-serie-setzt-sich-fort",
     "https://www.dartn.de/news/dart-wm-2027-ross-smith-besiegt-rodriguez-michael-smith-baerenstark/",
     "https://www.dartn.de/Dart-WM/",
-    "https://www.flashscoreusa.com/game/darts/hood-justin-MRZVHFYR/larsson-daniel-40zsPsC5/"
+    "https://www.flashscoreusa.com/game/darts/hood-justin-MRZVHFYR/larsson-daniel-40zsPsC5/",
+    "https://www.flashscore.com/news/pdc-world-darts-championship-day-five-live-updates-december-14/O0zXNPko/",
+    "https://www.sofascore.com/darts/match/borbely-andras-daryl-gurney/wnJscjEd"
   ],
   "rounds": [
     {
@@ -340,7 +340,9 @@
       "player1": "Daryl Gurney",
       "player2": "András Borbély",
       "starts_at": "2026-12-15 13:30",
-      "ca": "2026-12-15 14:45"
+      "ca": "2026-12-15 14:45",
+      "sets1": 3,
+      "sets2": 0
     },
     {
       "round": 1,
