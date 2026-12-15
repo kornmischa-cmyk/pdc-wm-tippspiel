@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-15T16:26:08+01:00",
+  "aktualisiert": "2026-12-15T17:56:11+01:00",
   "quellen": [
-    "https://nos.nl/liveblog/2643623-van-veen-boekt-overtuigende-zege-in-eerste-ronde-zo-meteen-van-der-velde-tegen-anderson",
-    "https://www.dartfreakz.nl/pdc2/pdc-wk-avond-3-van-veen-geeft-krueger-dartsles-nu-van-der-velde-tegen-anderson",
     "https://www.flashscore.com/match/darts/krueger-frederick-Y9pT7rkm/van-veen-gian-jgT1AT29/",
     "https://dartfreakz.nl/pdc2/pdc-wk-avond-3-van-veen-geeft-krueger-dartsles-van-der-velde-geen-partij-voor-anderson",
     "https://www.vavel.com/en/more-sport/2026/12/13/1283665-gary-anderson-vs-jurjen-van-der-velde-live-set-by-set-score-180s-and-world-darts-championship-u.html",
@@ -21,7 +19,9 @@
     "https://www.flashscore.com/news/pdc-world-darts-championship-day-five-live-updates-december-14/O0zXNPko/",
     "https://www.sofascore.com/darts/match/borbely-andras-daryl-gurney/wnJscjEd",
     "https://nos.nl/liveblog/2644007-merkx-verliest-eerste-set-tegen-soutar-gurney-en-smaakmaker-hood-naar-tweede-ronde",
-    "https://flashscore.de/news/pdc-world-darts-championship-darts-wm-2027-live-tracker-tag-5/OMcyNMGr"
+    "https://flashscore.de/news/pdc-world-darts-championship-darts-wm-2027-live-tracker-tag-5/OMcyNMGr",
+    "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
+    "https://dartsnews.com/pdc/live-world-darts-championship-justin-hood-returns-to-ally-pally-as-touted-tom-sykes-also-in-action"
   ],
   "rounds": [
     {
@@ -502,7 +502,9 @@
       "player1": "Ryan Searle",
       "player2": "Tom Sykes",
       "starts_at": "2026-12-15 13:30",
-      "ca": "2026-12-15 16:45"
+      "ca": "2026-12-15 16:45",
+      "sets1": 3,
+      "sets2": 2
     },
     {
       "round": 1,
