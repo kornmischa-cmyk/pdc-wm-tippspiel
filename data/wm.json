@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-16T21:26:08+01:00",
+  "aktualisiert": "2026-12-16T22:26:40+01:00",
   "quellen": [
-    "https://www.spox.com/darts/news/darts-wm-2027-kompletter-spielplan-und-turnierbaum-alle-paarungen-ergebnisse-sowie-termine-bei-der-weltmeisterschaft-im-ueberblick/bltaf6cbe0d1225cd44",
-    "https://www.sportbible.com/darts/wayne-mardle-criticised-manby-vs-hurrell-world-darts-championship-670291-20261215",
     "https://www.yorkshireeveningpost.co.uk/sport/other-sport/west-yorkshires-charlie-manby-wins-world-darts-championship-thriller-9508883",
     "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/12/darts-wm-2027-krachendes-aus-fuer-mitfavorit-clayton",
     "https://www.flashscore.com/match/darts/clayton-jonny-tx0y2xRD/hunt-joe-bX9hv4f5/",
@@ -13,7 +11,6 @@
     "https://www.polsatsport.pl/wiadomosc/2026-12-16/wielkie-rozczarowanie-podczas-mistrzostw-swiata-polak-poza-turniejem/",
     "https://laczynasdart.pl/niespodzianka-ktorej-nie-chcielismy-bialecki-za-burta-ms",
     "https://flashscore.com/news/pdc-world-darts-championship-day-six-live-updates-december-16/bHNW6NYj",
-    "https://live-darts.com/pdc-darts-news/pdc-world-championship/pdc-world-championship-2027-schedule-of-play",
     "https://flashscoreusa.com/news/pdc-world-darts-championship-day-six-live-updates-december-16/bHNW6NYj",
     "https://sportowefakty.wp.pl/dart/1289619/niespodzianki-nie-bylo-na-ms-zostal-juz-tylko-ratajski",
     "https://laczynasdart.pl/pierwsze-koty-za-ploty-herberg-zadebiutowal-w-mistrzostwach-swiata",
@@ -21,7 +18,10 @@
     "https://dartsworld.com/2026/12/gawlas-sends-rock-packing-at-the-palace/",
     "https://www.flashscore.com/match/darts/munyua-david-QyeMobK5/sedlacek-karel-MgQ7sJG9/",
     "https://dartscores.co.uk/",
-    "https://africa.espn.com/darts/story/_/id/50799484/world-darts-championship-live-first-round-updates-luke-humphries"
+    "https://africa.espn.com/darts/story/_/id/50799484/world-darts-championship-live-first-round-updates-luke-humphries",
+    "https://live-darts.com/pdc-darts-news/pdc-world-championship/pdc-world-championship-2027-schedule-of-play",
+    "https://www.dartsactueel.nl/raymond-van-barneveld-wint-na-drie-jaar-weer-op-wk-gemma-hayter-wordt-verslagen/",
+    "https://dartscores.co.uk/live"
   ],
   "rounds": [
     {
@@ -476,7 +476,9 @@
       "player1": "Raymond van Barneveld",
       "player2": "Gemma Hayter",
       "starts_at": "2026-12-16 20:00",
-      "ca": "2026-12-16 21:15"
+      "ca": "2026-12-16 21:15",
+      "sets1": 3,
+      "sets2": 1
     },
     {
       "round": 1,
