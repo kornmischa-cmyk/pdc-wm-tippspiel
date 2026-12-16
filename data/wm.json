@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-16T22:56:27+01:00",
+  "aktualisiert": "2026-12-17T00:26:18+01:00",
   "quellen": [
-    "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/12/darts-wm-2027-krachendes-aus-fuer-mitfavorit-clayton",
-    "https://www.flashscore.com/match/darts/clayton-jonny-tx0y2xRD/hunt-joe-bX9hv4f5/",
     "https://www.dartn.de/news/dart-wm-2027-clayton-scheitert-an-hunt-heta-mueht-sich-weiter/",
     "https://www.flashscore.co.uk/news/darts-pdc-world-championship-clayton-dumped-out-of-world-championship-first-round-while-17-year-old-self-stars/4GLjT5gT/",
     "https://www.sofascore.com/de/darts/match/sebastian-bialecki-perez/FLpsyPad",
@@ -21,7 +19,9 @@
     "https://live-darts.com/pdc-darts-news/pdc-world-championship/pdc-world-championship-2027-schedule-of-play",
     "https://www.dartsactueel.nl/raymond-van-barneveld-wint-na-drie-jaar-weer-op-wk-gemma-hayter-wordt-verslagen/",
     "https://dartscores.co.uk/live",
-    "https://dartsnieuws.com/pdc/wk-darts-2027-uitslagen-speelschema-format-loting-en-programma-per-dag"
+    "https://dartsnieuws.com/pdc/wk-darts-2027-uitslagen-speelschema-format-loting-en-programma-per-dag",
+    "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/12/darts-wm-springer-nach-krimi-erstmals-in-runde-zwei",
+    "https://www.dartn.de/news/dart-wm-2027-niko-springer-siegt-in-der-verlaengerung/"
   ],
   "rounds": [
     {
@@ -506,7 +506,9 @@
       "player1": "Niko Springer",
       "player2": "Tom Bissell",
       "starts_at": "2026-12-16 20:00",
-      "ca": "2026-12-16 23:15"
+      "ca": "2026-12-16 23:15",
+      "sets1": 3,
+      "sets2": 2
     },
     {
       "round": 1,
