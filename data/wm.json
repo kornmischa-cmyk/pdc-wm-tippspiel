@@ -1,10 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-16T15:26:44+01:00",
+  "aktualisiert": "2026-12-16T16:26:18+01:00",
   "quellen": [
-    "https://www.flashscoreusa.com/game/darts/hood-justin-MRZVHFYR/larsson-daniel-40zsPsC5/",
-    "https://www.flashscore.com/news/pdc-world-darts-championship-day-five-live-updates-december-14/O0zXNPko/",
-    "https://www.sofascore.com/darts/match/borbely-andras-daryl-gurney/wnJscjEd",
     "https://nos.nl/liveblog/2644007-merkx-verliest-eerste-set-tegen-soutar-gurney-en-smaakmaker-hood-naar-tweede-ronde",
     "https://flashscore.de/news/pdc-world-darts-championship-darts-wm-2027-live-tracker-tag-5/OMcyNMGr",
     "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
@@ -21,7 +18,10 @@
     "https://www.polsatsport.pl/wiadomosc/2026-12-16/wielkie-rozczarowanie-podczas-mistrzostw-swiata-polak-poza-turniejem/",
     "https://laczynasdart.pl/niespodzianka-ktorej-nie-chcielismy-bialecki-za-burta-ms",
     "https://flashscore.com/news/pdc-world-darts-championship-day-six-live-updates-december-16/bHNW6NYj",
-    "https://live-darts.com/pdc-darts-news/pdc-world-championship/pdc-world-championship-2027-schedule-of-play"
+    "https://live-darts.com/pdc-darts-news/pdc-world-championship/pdc-world-championship-2027-schedule-of-play",
+    "https://flashscoreusa.com/news/pdc-world-darts-championship-day-six-live-updates-december-16/bHNW6NYj",
+    "https://sportowefakty.wp.pl/dart/1289619/niespodzianki-nie-bylo-na-ms-zostal-juz-tylko-ratajski",
+    "https://laczynasdart.pl/pierwsze-koty-za-ploty-herberg-zadebiutowal-w-mistrzostwach-swiata"
   ],
   "rounds": [
     {
@@ -96,7 +96,9 @@
       "player1": "Kevin Doets",
       "player2": "Dawid Herberg",
       "starts_at": "2026-12-16 13:30",
-      "ca": "2026-12-16 15:45"
+      "ca": "2026-12-16 15:45",
+      "sets1": 3,
+      "sets2": 0
     },
     {
       "round": 1,
