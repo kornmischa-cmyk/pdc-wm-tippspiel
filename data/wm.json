@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-16T16:26:18+01:00",
+  "aktualisiert": "2026-12-16T17:32:30+01:00",
   "quellen": [
-    "https://nos.nl/liveblog/2644007-merkx-verliest-eerste-set-tegen-soutar-gurney-en-smaakmaker-hood-naar-tweede-ronde",
-    "https://flashscore.de/news/pdc-world-darts-championship-darts-wm-2027-live-tracker-tag-5/OMcyNMGr",
     "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
     "https://dartsnews.com/pdc/live-world-darts-championship-justin-hood-returns-to-ally-pally-as-touted-tom-sykes-also-in-action",
     "https://nos.nl/liveblog/2644007-17-jarige-self-boekt-verrassende-zege-op-reyes-later-vanavond-clayton-in-actie",
@@ -21,7 +19,9 @@
     "https://live-darts.com/pdc-darts-news/pdc-world-championship/pdc-world-championship-2027-schedule-of-play",
     "https://flashscoreusa.com/news/pdc-world-darts-championship-day-six-live-updates-december-16/bHNW6NYj",
     "https://sportowefakty.wp.pl/dart/1289619/niespodzianki-nie-bylo-na-ms-zostal-juz-tylko-ratajski",
-    "https://laczynasdart.pl/pierwsze-koty-za-ploty-herberg-zadebiutowal-w-mistrzostwach-swiata"
+    "https://laczynasdart.pl/pierwsze-koty-za-ploty-herberg-zadebiutowal-w-mistrzostwach-swiata",
+    "https://dartsnews.de/pdc/pdc-darts-wm-2027-ergebnisse-spielplan-format-und-auslosung",
+    "https://dartsworld.com/2026/12/gawlas-sends-rock-packing-at-the-palace/"
   ],
   "rounds": [
     {
@@ -224,7 +224,9 @@
       "player1": "Josh Rock",
       "player2": "Adam Gawlas",
       "starts_at": "2026-12-16 13:30",
-      "ca": "2026-12-16 16:45"
+      "ca": "2026-12-16 16:45",
+      "sets1": 1,
+      "sets2": 3
     },
     {
       "round": 1,
