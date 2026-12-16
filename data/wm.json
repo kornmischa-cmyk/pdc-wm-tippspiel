@@ -1,10 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-16T00:56:20+01:00",
+  "aktualisiert": "2026-12-16T14:57:11+01:00",
   "quellen": [
-    "https://sport.orf.at/stories/3166312",
-    "https://de.headtopics.com/news/darts-wm-ross-smith-und-rob-cross-erreicht-zweite-runde-90742231",
-    "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/12/darts-wm-2027-belgische-horror-serie-setzt-sich-fort",
     "https://www.dartn.de/news/dart-wm-2027-ross-smith-besiegt-rodriguez-michael-smith-baerenstark/",
     "https://www.dartn.de/Dart-WM/",
     "https://www.flashscoreusa.com/game/darts/hood-justin-MRZVHFYR/larsson-daniel-40zsPsC5/",
@@ -21,7 +18,10 @@
     "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/12/darts-wm-2027-krachendes-aus-fuer-mitfavorit-clayton",
     "https://www.flashscore.com/match/darts/clayton-jonny-tx0y2xRD/hunt-joe-bX9hv4f5/",
     "https://www.dartn.de/news/dart-wm-2027-clayton-scheitert-an-hunt-heta-mueht-sich-weiter/",
-    "https://www.flashscore.co.uk/news/darts-pdc-world-championship-clayton-dumped-out-of-world-championship-first-round-while-17-year-old-self-stars/4GLjT5gT/"
+    "https://www.flashscore.co.uk/news/darts-pdc-world-championship-clayton-dumped-out-of-world-championship-first-round-while-17-year-old-self-stars/4GLjT5gT/",
+    "https://www.sofascore.com/de/darts/match/sebastian-bialecki-perez/FLpsyPad",
+    "https://www.polsatsport.pl/wiadomosc/2026-12-16/wielkie-rozczarowanie-podczas-mistrzostw-swiata-polak-poza-turniejem/",
+    "https://laczynasdart.pl/niespodzianka-ktorej-nie-chcielismy-bialecki-za-burta-ms"
   ],
   "rounds": [
     {
@@ -320,7 +320,9 @@
       "player1": "Sebastian Bialecki",
       "player2": "Christian Perez",
       "starts_at": "2026-12-16 13:30",
-      "ca": "2026-12-16 13:45"
+      "ca": "2026-12-16 13:45",
+      "sets1": 1,
+      "sets2": 3
     },
     {
       "round": 1,
