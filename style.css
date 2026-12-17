@@ -712,3 +712,41 @@ body.app { margin: 0; min-height: 100vh; min-height: 100dvh; --tb-h: 61px }
   .day-page.slide-next, .day-page.slide-prev, .tabs a.has-live svg .fill { animation: none }
 }
 .app > .view .daynav { top: var(--tb-h) }
+
+/* Ergebnisse: Umschalter Spieltage | Turnierbaum */
+.result-mode { margin: 10px 0 14px }
+
+/* Turnierbaum */
+.bk-rounds { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 6px; scrollbar-width: none }
+.bk-rounds::-webkit-scrollbar { display: none }
+.bk-rounds .chip { flex: none; position: relative; border: 1px solid var(--line); background: var(--surface) }
+.bk-cur { position: absolute; top: 6px; right: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--green) }
+.bk-title { margin: 18px 0 2px; font: 600 1.5rem/1.1 var(--fd); letter-spacing: .02em; text-transform: uppercase }
+.bk-hint { margin: 0 0 6px; font: 400 0.875rem/1.4 var(--ft); color: var(--muted) }
+.bk-q { margin: 20px 0 8px; font: 600 0.8125rem/1.2 var(--ft); letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
+.bk-list { display: grid; gap: 10px }
+.bk-pair { position: relative; padding: 8px 12px 10px; border: 1px solid var(--line); border-left: 3px solid var(--edge); border-radius: var(--r-s); background: var(--surface) }
+.bk-when { display: block; margin-bottom: 2px; font: 500 0.75rem/1.3 var(--ft); color: var(--muted) }
+.bk-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 40px }
+.bk-row + .bk-row { border-top: 1px solid var(--line) }
+.bk-name { display: inline-flex; align-items: center; min-width: 0; min-height: 40px; padding: 0; border: 0; background: 0 0; color: var(--creme); font: 500 1rem/1.2 var(--ft); text-align: left; cursor: pointer }
+.bk-name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px }
+.bk-name.win { font-weight: 700 }
+.bk-name.out { color: var(--muted) }
+.bk-open { font: 500 0.875rem/1.2 var(--ft); color: var(--muted) }
+.bk-sets { flex: none; min-width: 1.2em; font: 600 1.125rem/1 var(--fd); text-align: right; font-variant-numeric: tabular-nums }
+.bk-row.out .bk-sets { color: var(--muted) }
+.bk-row.win .bk-sets { color: var(--green-text) }
+.bk-next { display: flex; gap: 8px; align-items: baseline; margin: 6px 0 0; padding-top: 6px; border-top: 1px dashed var(--line); font: 500 0.8125rem/1.35 var(--ft); color: var(--muted) }
+.bk-next .k, .bk-steps .k { flex: none; min-width: 2.6em; font-weight: 700; color: var(--creme) }
+.bk-path { margin: 14px 0 6px; padding: 14px 16px; border: 1.5px solid var(--creme); border-radius: var(--r-m); background: var(--light), var(--surface); box-shadow: var(--shadow) }
+.bk-path-head { display: flex; align-items: center; justify-content: space-between; gap: 10px }
+.bk-path-head h2 { margin: 0; font: 600 1.25rem/1.15 var(--fd); letter-spacing: .02em; text-transform: uppercase }
+.bk-path-head h2:focus { outline: none }
+.bk-path-sub { margin: 2px 0 8px; font: 400 0.875rem/1.3 var(--ft); color: var(--muted) }
+.bk-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 }
+.bk-steps li { display: flex; gap: 10px; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--line); font: 500 0.9375rem/1.35 var(--ft) }
+.bk-res.win { color: var(--green-text); font-weight: 600 }
+.bk-res.out { color: var(--red-text, #e5776f); font-weight: 600 }
+.bk-more summary { cursor: pointer; text-decoration: underline; text-underline-offset: 3px }
+.bk-more p { margin: 6px 0 0; color: var(--muted); font-size: 0.875rem }

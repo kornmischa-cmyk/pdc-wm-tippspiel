@@ -100,6 +100,9 @@
     lockedErr: {},         // Karten mit abgelehntem Tipp (Tippschluss)
     savePhase: {},         // id -> 'saving' | 'saved'
     resultOpen: {},        // vom Nutzer auf- oder zugeklappte Ergebnisse
+    resultMode: 'tage',    // „Ergebnisse“: 'tage' (Spieltage) oder 'baum' (Turnierbaum)
+    bracketRound: null,    // gewählte Runde im Baum; null = aktuelle Runde
+    bracketPlayer: null,   // Spieler, dessen Weg im Baum gezeigt wird
     resultDay: null,       // gewählte Seite unter „Ergebnisse“ (Tag); null = neuester Tag (ganz links)
     dayAnim: null,         // 'prev' | 'next': Richtung des letzten Seitenwechsels
     adminDay: null,
@@ -684,12 +687,140 @@
     return `<div class="daynav" role="group" aria-label="Spieltag wählen">${btn('prev', prev, CHEV_L)}<div class="dn-label"><span class="dn-kicker">${esc(p.kicker)}</span><span class="dn-title">${esc(p.title)}</span><span class="dn-meta">${meta}<span class="sr-only">, Seite ${i + 1} von ${pages.length}</span></span></div>${btn('next', next, CHEV_R)}<div class="dn-pips" aria-hidden="true">${pages.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div></div>`;
   }
 
+  const resultModeSeg = () => `<div class="seg result-mode" role="group" aria-label="Ansicht"><button type="button" data-action="result-mode" data-mode="tage" aria-pressed="${state.resultMode === 'tage'}">Spieltage</button><button type="button" data-action="result-mode" data-mode="baum" aria-pressed="${state.resultMode === 'baum'}">Turnierbaum</button></div>`;
+
+  // ------------------------------------------------------------------
+  // Turnierbaum: Runde r hat 64 / 2^(r-1) Spiele; Sieger aus pos 2p-1 und 2p treffen in pos p.
+  // ------------------------------------------------------------------
+
+  const ROUNDS = 7;
+  const roundSize = (r) => 64 >> (r - 1);
+  const roundName = (r) => state.rounds[r]?.name || `Runde ${r}`;
+  function roundShort(r) {
+    const n = roundName(r);
+    const m = /^(\d+)\. Runde/.exec(n);
+    if (m) return `${m[1]}. R`;
+    return { Achtelfinale: 'AF', Viertelfinale: 'VF', Halbfinale: 'HF', Finale: 'F' }[n] || n;
+  }
+  function bracketIndex() {
+    const idx = new Map();
+    for (const m of state.matches) idx.set(`${m.round_id}-${m.pos}`, m);
+    return idx;
+  }
+  const winnerOf = (m) => (m && m.finished ? (m.sets1 > m.sets2 ? m.player1 : m.player2) : null);
+
+  // Wer kann das Spiel (r, p) noch gewinnen? Ausgeschiedene fallen weg.
+  function candidates(idx, r, p, memo = new Map()) {
+    const k = `${r}-${p}`;
+    if (memo.has(k)) return memo.get(k);
+    const m = idx.get(k);
+    let out;
+    if (m && m.finished) out = [winnerOf(m)];
+    else if (r === 1) out = m ? [m.player1, m.player2].filter(Boolean) : [];
+    else out = [...candidates(idx, r - 1, 2 * p - 1, memo), ...candidates(idx, r - 1, 2 * p, memo)];
+    memo.set(k, out);
+    return out;
+  }
+  // Ein Platz im Spiel (r, p): Seite 1 kommt aus 2p-1, Seite 2 aus 2p der Vorrunde.
+  function sideOf(idx, r, p, side) {
+    const m = idx.get(`${r}-${p}`);
+    const name = m && (side === 1 ? m.player1 : m.player2);
+    if (name || r === 1) return { name: name || null, cands: name ? [name] : [] };
+    const c = candidates(idx, r - 1, 2 * p - (side === 1 ? 1 : 0));
+    return { name: c.length === 1 ? c[0] : null, cands: c };
+  }
+  function candText(c) {
+    if (!c.length) return 'offen';
+    if (c.length === 1) return c[0];
+    if (c.length === 2) return `Sieger ${shortName(c[0])}/${shortName(c[1])}`;
+    return `einer von ${c.length}`;
+  }
+  function currentRound(idx) {
+    for (let r = 1; r <= ROUNDS; r++) {
+      for (let p = 1; p <= roundSize(r); p++) if (!idx.get(`${r}-${p}`)?.finished) return r;
+    }
+    return ROUNDS;
+  }
+
+  function bracketPlayerBtn(name, cls = '') {
+    return `<button type="button" class="bk-name${cls}" data-action="bracket-player" data-name="${esc(name)}">${flag(name)}<span>${esc(name)}</span></button>`;
+  }
+
+  function bracketPair(idx, r, p) {
+    const m = idx.get(`${r}-${p}`);
+    const w = winnerOf(m);
+    const row = (side) => {
+      const s = sideOf(idx, r, p, side);
+      const sets = m && m.finished ? (side === 1 ? m.sets1 : m.sets2) : '';
+      const name = s.name;
+      const cls = w ? (name === w ? ' win' : ' out') : '';
+      const label = name ? bracketPlayerBtn(name, cls) : `<span class="bk-open">${esc(candText(s.cands))}</span>`;
+      return `<div class="bk-row${cls}">${label}<span class="bk-sets">${sets}</span></div>`;
+    };
+    let next = '';
+    if (r < ROUNDS) {
+      const np = Math.ceil(p / 2);
+      const other = sideOf(idx, r + 1, np, p % 2 === 1 ? 2 : 1);
+      const vs = other.name ? shortName(other.name) : candText(other.cands);
+      next = `<p class="bk-next"><span class="k">${esc(roundShort(r + 1))}</span>Sieger trifft auf ${esc(vs)}</p>`;
+    }
+    const when = m && !m.finished && m.start ? `<span class="bk-when">${esc(fmtDay.format(m.start))}, ${shownTime(m)}</span>` : '';
+    return `<div class="bk-pair">${when}${row(1)}${row(2)}${next}</div>`;
+  }
+
+  // Weg eines Spielers bis zum Finale: echte Ergebnisse, danach mögliche Gegner.
+  function bracketPath(idx, name) {
+    const first = [...idx.values()].find((m) => m.round_id === 1 && (m.player1 === name || m.player2 === name));
+    if (!first) return '';
+    let html = '';
+    for (let r = 1; r <= ROUNDS; r++) {
+      const p = Math.ceil(first.pos / 2 ** (r - 1));
+      const mySide = r === 1 ? (first.player1 === name ? 1 : 2) : (Math.ceil(first.pos / 2 ** (r - 2)) % 2 === 1 ? 1 : 2);
+      const m = idx.get(`${r}-${p}`);
+      const opp = sideOf(idx, r, p, mySide === 1 ? 2 : 1);
+      let what;
+      if (m && m.finished) {
+        const won = winnerOf(m) === name;
+        const my = mySide === 1 ? m.sets1 : m.sets2; const their = mySide === 1 ? m.sets2 : m.sets1;
+        what = `<span class="bk-res ${won ? 'win' : 'out'}">${won ? 'gewonnen' : 'ausgeschieden'} ${my}:${their}</span> gegen ${esc(opp.name || '')}`;
+        html += `<li><span class="k">${esc(roundShort(r))}</span><span>${what}</span></li>`;
+        if (!won) break;
+        continue;
+      }
+      if (opp.name) what = `gegen ${flag(opp.name)}${esc(opp.name)}${m && m.start ? ` <span class="bk-when">${esc(fmtDay.format(m.start))}</span>` : ''}`;
+      else if (opp.cands.length <= 2) what = `gegen ${esc(candText(opp.cands))}`;
+      else if (opp.cands.length <= 4) what = `gegen ${esc(opp.cands.slice(0, -1).join(', '))} oder ${esc(opp.cands[opp.cands.length - 1])}`;
+      else what = `<details class="bk-more"><summary>gegen einen von ${opp.cands.length}</summary><p>${opp.cands.slice().sort((a, b) => a.localeCompare(b, 'de')).map((n) => esc(n)).join(', ')}</p></details>`;
+      html += `<li><span class="k">${esc(roundShort(r))}</span><span>${what}</span></li>`;
+    }
+    return `<section class="bk-path" aria-labelledby="bkPathH"><div class="bk-path-head"><h2 id="bkPathH">${flag(name)}${esc(name)}</h2><button type="button" class="btn-text" data-action="bracket-player-close">Schließen</button></div><p class="bk-path-sub">Sein Weg bis zum Finale</p><ol class="bk-steps">${html}</ol></section>`;
+  }
+
+  function renderBracket() {
+    const idx = bracketIndex();
+    const cur = currentRound(idx);
+    const r = state.bracketRound || cur;
+    const chips = `<div class="bk-rounds" role="group" aria-label="Runde wählen">${Array.from({ length: ROUNDS }, (_, i) => i + 1).map((k) => `<button type="button" class="chip" data-action="bracket-round" data-r="${k}" aria-pressed="${k === r}" aria-label="${esc(roundName(k))}${k === cur ? ', aktuelle Runde' : ''}">${esc(roundShort(k))}${k === cur ? '<i class="bk-cur" aria-hidden="true"></i>' : ''}</button>`).join('')}</div>`;
+    const n = roundSize(r);
+    const per = n >= 8 ? n / 4 : n;
+    let body = '';
+    for (let q = 0; q < n / per; q++) {
+      if (n >= 8) body += `<h3 class="bk-q">Viertel ${q + 1} von 4</h3>`;
+      body += '<div class="bk-list">';
+      for (let p = q * per + 1; p <= (q + 1) * per; p++) body += bracketPair(idx, r, p);
+      body += '</div>';
+    }
+    const path = state.bracketPlayer ? bracketPath(idx, state.bracketPlayer) : '';
+    view.innerHTML = `<h1 class="sr-only">Ergebnisse</h1>${resultModeSeg()}${chips}${path}<h2 class="bk-title">${esc(roundName(r))}</h2><p class="bk-hint">Tippe auf einen Spieler, um seinen Weg bis zum Finale zu sehen.</p>${body}`;
+  }
+
   function renderErgebnisse() {
+    if (state.resultMode === 'baum') return renderBracket();
     const pages = resultPages();
-    const title = '<h1 class="sr-only">Ergebnisse</h1>';
+    const title = `<h1 class="sr-only">Ergebnisse</h1>${resultModeSeg()}`;
     if (!pages.length) {
       const live = liveMatches().length;
-      view.innerHTML = `<h1 class="page">Ergebnisse</h1><div class="empty">${ICON.timer}<h2>Noch nichts ausgewertet</h2><p>Sobald ein Spiel ein Ergebnis hat, steht es hier, eine Seite pro Spieltag.</p>${live ? '<a class="btn" href="#live">Zu den laufenden Spielen</a>' : ''}</div>`;
+      view.innerHTML = `<h1 class="page">Ergebnisse</h1>${resultModeSeg()}<div class="empty">${ICON.timer}<h2>Noch nichts ausgewertet</h2><p>Sobald ein Spiel ein Ergebnis hat, steht es hier, eine Seite pro Spieltag.</p>${live ? '<a class="btn" href="#live">Zu den laufenden Spielen</a>' : ''}</div>`;
       return;
     }
     const i = currentPage(pages);
@@ -1205,6 +1336,32 @@
       view.querySelector(`.chip[data-f="${state.filter}"]`)?.focus();
       return;
     }
+    if (a === 'result-mode') {
+      state.resultMode = b.dataset.mode;
+      renderErgebnisse(); syncSticky();
+      view.querySelector(`[data-action="result-mode"][data-mode="${state.resultMode}"]`)?.focus({ preventScroll: true });
+      return;
+    }
+    if (a === 'bracket-round') {
+      state.bracketRound = Number(b.dataset.r);
+      renderBracket(); syncSticky();
+      view.querySelector(`[data-action="bracket-round"][data-r="${state.bracketRound}"]`)?.focus({ preventScroll: true });
+      return;
+    }
+    if (a === 'bracket-player') {
+      state.bracketPlayer = b.dataset.name;
+      renderBracket(); syncSticky();
+      const sec = view.querySelector('.bk-path');
+      sec?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      sec?.querySelector('h2')?.setAttribute('tabindex', '-1');
+      sec?.querySelector('h2')?.focus({ preventScroll: true });
+      return;
+    }
+    if (a === 'bracket-player-close') {
+      state.bracketPlayer = null;
+      renderBracket(); syncSticky();
+      return;
+    }
     if (a === 'day-prev') return goDay(-1, '[data-action="day-prev"]');
     if (a === 'day-next') return goDay(1, '[data-action="day-next"]');
     if (a === 'day-latest') return goDay('latest');
@@ -1303,7 +1460,7 @@
   // Wischen auf der Ergebnis-Seite blättert zwischen den Spieltagen.
   let swipe = null;
   view.addEventListener('touchstart', (ev) => {
-    swipe = currentView() === 'ergebnisse' && ev.touches.length === 1
+    swipe = currentView() === 'ergebnisse' && state.resultMode === 'tage' && ev.touches.length === 1
       ? { x: ev.touches[0].clientX, y: ev.touches[0].clientY, t: Date.now() } : null;
   }, { passive: true });
   view.addEventListener('touchend', (ev) => {
