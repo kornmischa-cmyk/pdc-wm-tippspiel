@@ -1,7 +1,9 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-17T15:56:18+01:00",
+  "aktualisiert": "2026-12-17T16:56:14+01:00",
   "quellen": [
+    "https://nieuws.nl/sport/van-duijvenbode-in-tweede-ronde-wk-darts-tegen-van-barneveld",
+    "https://flashscoreusa.com/news/pdc-world-darts-championship-day-seven-live-updates-december-17/hMc4rkSP",
     "https://www.flashscore.com/match/darts/edhouse-ritchie-UZgDkZeQ/labanauskas-darius-xEYlNLtI/",
     "https://www.polsatsport.pl/wiadomosc/2026-12-16/wielkie-rozczarowanie-podczas-mistrzostw-swiata-polak-poza-turniejem/",
     "https://laczynasdart.pl/niespodzianka-ktorej-nie-chcielismy-bialecki-za-burta-ms",
@@ -19,9 +21,7 @@
     "https://dartscores.co.uk/live",
     "https://dartsnieuws.com/pdc/wk-darts-2027-uitslagen-speelschema-format-loting-en-programma-per-dag",
     "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/12/darts-wm-springer-nach-krimi-erstmals-in-runde-zwei",
-    "https://www.dartn.de/news/dart-wm-2027-niko-springer-siegt-in-der-verlaengerung/",
-    "https://dartsnews.com/pdc/pdc-world-darts-championship-2027-results-schedule-draw-and-format",
-    "https://sport.orf.at/stories/3166389"
+    "https://www.dartn.de/news/dart-wm-2027-niko-springer-siegt-in-der-verlaengerung/"
   ],
   "rounds": [
     {
@@ -218,7 +218,9 @@
       "player1": "Ritchie Edhouse",
       "player2": "Darius Labanauskas",
       "starts_at": "2026-12-17 13:30",
-      "ca": "2026-12-17 14:45", "sets1": 3, "sets2": 1
+      "ca": "2026-12-17 14:45",
+      "sets1": 3,
+      "sets2": 1
     },
     {
       "round": 1,
@@ -472,7 +474,9 @@
       "player1": "Dirk van Duijvenbode",
       "player2": "Rudie van Staden",
       "starts_at": "2026-12-17 13:30",
-      "ca": "2026-12-17 15:45"
+      "ca": "2026-12-17 15:45",
+      "sets1": 3,
+      "sets2": 1
     },
     {
       "round": 1,
