@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-17T00:26:18+01:00",
+  "aktualisiert": "2026-12-17T14:56:08+01:00",
   "quellen": [
-    "https://www.dartn.de/news/dart-wm-2027-clayton-scheitert-an-hunt-heta-mueht-sich-weiter/",
-    "https://www.flashscore.co.uk/news/darts-pdc-world-championship-clayton-dumped-out-of-world-championship-first-round-while-17-year-old-self-stars/4GLjT5gT/",
     "https://www.sofascore.com/de/darts/match/sebastian-bialecki-perez/FLpsyPad",
     "https://www.polsatsport.pl/wiadomosc/2026-12-16/wielkie-rozczarowanie-podczas-mistrzostw-swiata-polak-poza-turniejem/",
     "https://laczynasdart.pl/niespodzianka-ktorej-nie-chcielismy-bialecki-za-burta-ms",
@@ -21,7 +19,9 @@
     "https://dartscores.co.uk/live",
     "https://dartsnieuws.com/pdc/wk-darts-2027-uitslagen-speelschema-format-loting-en-programma-per-dag",
     "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/12/darts-wm-springer-nach-krimi-erstmals-in-runde-zwei",
-    "https://www.dartn.de/news/dart-wm-2027-niko-springer-siegt-in-der-verlaengerung/"
+    "https://www.dartn.de/news/dart-wm-2027-niko-springer-siegt-in-der-verlaengerung/",
+    "https://dartsnews.com/pdc/pdc-world-darts-championship-2027-results-schedule-draw-and-format",
+    "https://sport.orf.at/stories/3166389"
   ],
   "rounds": [
     {
@@ -366,7 +366,9 @@
       "player1": "Mensur Suljovic",
       "player2": "Stef Kosters",
       "starts_at": "2026-12-17 13:30",
-      "ca": "2026-12-17 13:45"
+      "ca": "2026-12-17 13:45",
+      "sets1": 3,
+      "sets2": 0
     },
     {
       "round": 1,
