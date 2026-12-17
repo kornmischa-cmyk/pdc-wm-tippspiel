@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-17T21:26:13+01:00",
+  "aktualisiert": "2026-12-17T22:26:18+01:00",
   "quellen": [
-    "https://laczynasdart.pl/niespodzianka-ktorej-nie-chcielismy-bialecki-za-burta-ms",
-    "https://flashscore.com/news/pdc-world-darts-championship-day-six-live-updates-december-16/bHNW6NYj",
     "https://flashscoreusa.com/news/pdc-world-darts-championship-day-six-live-updates-december-16/bHNW6NYj",
     "https://sportowefakty.wp.pl/dart/1289619/niespodzianki-nie-bylo-na-ms-zostal-juz-tylko-ratajski",
     "https://laczynasdart.pl/pierwsze-koty-za-ploty-herberg-zadebiutowal-w-mistrzostwach-swiata",
@@ -21,7 +19,9 @@
     "https://dartsworld.com/2026/12/bunting-sees-off-sakai-to-make-ally-pally-second-round/",
     "https://dartsnews.de/pdc/live-darts-wm-2027-mensur-suljovic-dirk-van-duijvenbode-und-stephen-bunting-bestreiten-ihre-auftaktspiele",
     "https://dartsnews.com/pdc/pdc-world-darts-championship-2027-results-schedule-draw-and-format",
-    "https://www.rhein-zeitung.de/erstmal-zum-pinkeln-deutscher-neuling-bei-darts-wm-raus_arid-4178510.html"
+    "https://www.rhein-zeitung.de/erstmal-zum-pinkeln-deutscher-neuling-bei-darts-wm-raus_arid-4178510.html",
+    "https://www.dartsactueel.nl/jermaine-wattimena-zonder-setverlies-langs-jesus-salate/",
+    "https://www.dartfreakz.nl/pdc2/jermaine-wattimena-eenvoudig-door-naar-tweede-ronde-pdc-wk-2027"
   ],
   "rounds": [
     {
@@ -250,7 +250,9 @@
       "player1": "Jermaine Wattimena",
       "player2": "Jesús Salate",
       "starts_at": "2026-12-17 20:00",
-      "ca": "2026-12-17 21:15"
+      "ca": "2026-12-17 21:15",
+      "sets1": 3,
+      "sets2": 0
     },
     {
       "round": 1,
