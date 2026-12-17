@@ -716,37 +716,48 @@ body.app { margin: 0; min-height: 100vh; min-height: 100dvh; --tb-h: 61px }
 /* Ergebnisse: Umschalter Spieltage | Turnierbaum */
 .result-mode { margin: 10px 0 14px }
 
-/* Turnierbaum */
-.bk-rounds { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 6px; scrollbar-width: none }
-.bk-rounds::-webkit-scrollbar { display: none }
-.bk-rounds .chip { flex: none; position: relative; border: 1px solid var(--line); background: var(--surface) }
-.bk-cur { position: absolute; top: 6px; right: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--green) }
-.bk-title { margin: 18px 0 2px; font: 600 1.5rem/1.1 var(--fd); letter-spacing: .02em; text-transform: uppercase }
-.bk-hint { margin: 0 0 6px; font: 400 0.875rem/1.4 var(--ft); color: var(--muted) }
-.bk-q { margin: 20px 0 8px; font: 600 0.8125rem/1.2 var(--ft); letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
-.bk-list { display: grid; gap: 10px }
-.bk-pair { position: relative; padding: 8px 12px 10px; border: 1px solid var(--line); border-left: 3px solid var(--edge); border-radius: var(--r-s); background: var(--surface) }
-.bk-when { display: block; margin-bottom: 2px; font: 500 0.75rem/1.3 var(--ft); color: var(--muted) }
-.bk-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 40px }
+/* Turnierbaum als Karte: frei verschiebbar und zoombar */
+html.bk-mode, html.bk-mode body { overflow: hidden; overscroll-behavior: none }
+html.bk-mode #foot { display: none }
+html.bk-mode .app > .view { padding-bottom: 0 }
+html.bk-mode .result-mode { margin-bottom: 10px }
+.bkmap { position: relative; width: 100vw; margin-left: calc(50% - 50vw); height: 60vh; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; border-top: 1px solid var(--line); background: radial-gradient(circle at 1px 1px, rgba(255,236,200,.06) 1px, transparent 1.5px) 0 0/22px 22px, var(--stage); cursor: grab }
+.bkmap.grabbing { cursor: grabbing }
+.bkmap:focus-visible { outline-offset: -3px }
+.bk-canvas { position: absolute; left: 0; top: 0; transform-origin: 0 0 }
+.bk-canvas.moving { will-change: transform }
+.bk-lines { position: absolute; left: 0; top: 0; overflow: visible }
+.bk-lines path { fill: none; stroke-width: 1.5; stroke-linejoin: round }
+.bk-lines .base { stroke: var(--line) }
+.bk-lines .done { stroke: var(--edge) }
+.bk-lines .on { stroke: var(--creme); stroke-width: 3 }
+.bk-box { position: absolute; box-sizing: border-box; width: 192px; height: 78px; padding: 0 10px; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--surface); transition: opacity var(--dur-fast) var(--ease-out) }
+.bk-box.live { border-color: var(--green); box-shadow: 0 0 0 1px var(--green) }
+.bk-box.on { border-color: var(--creme); box-shadow: 0 0 0 1.5px var(--creme) }
+.bkmap.sel .bk-box:not(.on) { opacity: .38 }
+.bk-meta { height: 18px; overflow: hidden; font: 500 0.6875rem/19px var(--ft); color: var(--muted); white-space: nowrap; text-overflow: ellipsis }
+.bk-live { color: var(--green-text); font-weight: 700; letter-spacing: .04em; text-transform: uppercase }
+.bk-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 30px }
 .bk-row + .bk-row { border-top: 1px solid var(--line) }
-.bk-name { display: inline-flex; align-items: center; min-width: 0; min-height: 40px; padding: 0; border: 0; background: 0 0; color: var(--creme); font: 500 1rem/1.2 var(--ft); text-align: left; cursor: pointer }
-.bk-name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px }
-.bk-name.win { font-weight: 700 }
-.bk-name.out { color: var(--muted) }
-.bk-open { font: 500 0.875rem/1.2 var(--ft); color: var(--muted) }
-.bk-sets { flex: none; min-width: 1.2em; font: 600 1.125rem/1 var(--fd); text-align: right; font-variant-numeric: tabular-nums }
-.bk-row.out .bk-sets { color: var(--muted) }
+.bk-name { display: flex; align-items: center; min-width: 0; height: 30px; padding: 0; border: 0; background: 0 0; color: var(--creme); font: 500 0.875rem/1 var(--ft); text-align: left; cursor: pointer }
+.bk-name span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.bk-row.win .bk-name { font-weight: 700 }
+.bk-row.out .bk-name { color: var(--muted) }
+.bk-row.me .bk-name span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px }
+.bk-open { overflow: hidden; font: 500 0.8125rem/1 var(--ft); color: var(--muted); white-space: nowrap; text-overflow: ellipsis }
+.bk-sets { flex: none; min-width: 1em; font: 600 1.0625rem/1 var(--fd); text-align: right; font-variant-numeric: tabular-nums }
 .bk-row.win .bk-sets { color: var(--green-text) }
-.bk-next { display: flex; gap: 8px; align-items: baseline; margin: 6px 0 0; padding-top: 6px; border-top: 1px dashed var(--line); font: 500 0.8125rem/1.35 var(--ft); color: var(--muted) }
-.bk-next .k, .bk-steps .k { flex: none; min-width: 2.6em; font-weight: 700; color: var(--creme) }
-.bk-path { margin: 14px 0 6px; padding: 14px 16px; border: 1.5px solid var(--creme); border-radius: var(--r-m); background: var(--light), var(--surface); box-shadow: var(--shadow) }
-.bk-path-head { display: flex; align-items: center; justify-content: space-between; gap: 10px }
-.bk-path-head h2 { margin: 0; font: 600 1.25rem/1.15 var(--fd); letter-spacing: .02em; text-transform: uppercase }
-.bk-path-head h2:focus { outline: none }
-.bk-path-sub { margin: 2px 0 8px; font: 400 0.875rem/1.3 var(--ft); color: var(--muted) }
-.bk-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 }
-.bk-steps li { display: flex; gap: 10px; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--line); font: 500 0.9375rem/1.35 var(--ft) }
-.bk-res.win { color: var(--green-text); font-weight: 600 }
-.bk-res.out { color: var(--red-text, #e5776f); font-weight: 600 }
-.bk-more summary { cursor: pointer; text-decoration: underline; text-underline-offset: 3px }
-.bk-more p { margin: 6px 0 0; color: var(--muted); font-size: 0.875rem }
+.bk-row.out .bk-sets { color: var(--muted) }
+.bk-heads { position: absolute; left: 0; right: 0; top: 0; z-index: 2; height: 40px; overflow: hidden; pointer-events: none; background: linear-gradient(180deg, var(--stage) 55%, transparent) }
+.bk-head { position: absolute; left: 0; top: 11px; white-space: nowrap; font: 600 0.75rem/1 var(--ft); letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
+.bk-head.cur { color: var(--creme) }
+.bk-head.cur::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 6px; vertical-align: 2px; border-radius: 50%; background: var(--green) }
+.bk-ctl { position: absolute; right: 12px; bottom: 12px; z-index: 3; display: grid; gap: 8px }
+.bk-ctl button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--surface-2); color: var(--creme); box-shadow: var(--shadow); cursor: pointer }
+.bk-ctl svg, .bk-pill svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.bk-sel { position: absolute; left: 12px; right: 68px; bottom: 12px; z-index: 3; display: flex; pointer-events: none }
+.bk-pill { display: inline-flex; align-items: center; gap: 6px; min-width: 0; min-height: 44px; padding: 0 4px 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); box-shadow: var(--shadow); font: 600 0.875rem/1.2 var(--ft); pointer-events: auto }
+.bk-pill span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.bk-pill button { display: grid; place-items: center; flex: none; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: 0 0; color: var(--creme); cursor: pointer }
+.bk-pill.hint { padding-right: 14px; color: var(--muted); font-weight: 500; pointer-events: none }
+.bk-heads.narrow .bk-head.cur::after { display: none }

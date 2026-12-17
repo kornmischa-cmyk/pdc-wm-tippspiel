@@ -101,8 +101,8 @@
     savePhase: {},         // id -> 'saving' | 'saved'
     resultOpen: {},        // vom Nutzer auf- oder zugeklappte Ergebnisse
     resultMode: 'tage',    // „Ergebnisse“: 'tage' (Spieltage) oder 'baum' (Turnierbaum)
-    bracketRound: null,    // gewählte Runde im Baum; null = aktuelle Runde
-    bracketPlayer: null,   // Spieler, dessen Weg im Baum gezeigt wird
+    bracketPlayer: null,   // Spieler, dessen Weg im Baum hervorgehoben ist
+    bracketView: null,     // Ausschnitt der Baum-Karte { s, x, y }, bleibt beim Nachladen erhalten
     resultDay: null,       // gewählte Seite unter „Ergebnisse“ (Tag); null = neuester Tag (ganz links)
     dayAnim: null,         // 'prev' | 'next': Richtung des letzten Seitenwechsels
     adminDay: null,
@@ -729,12 +729,6 @@
     const c = candidates(idx, r - 1, 2 * p - (side === 1 ? 1 : 0));
     return { name: c.length === 1 ? c[0] : null, cands: c };
   }
-  function candText(c) {
-    if (!c.length) return 'offen';
-    if (c.length === 1) return c[0];
-    if (c.length === 2) return `Sieger ${shortName(c[0])}/${shortName(c[1])}`;
-    return `einer von ${c.length}`;
-  }
   function currentRound(idx) {
     for (let r = 1; r <= ROUNDS; r++) {
       for (let p = 1; p <= roundSize(r); p++) if (!idx.get(`${r}-${p}`)?.finished) return r;
@@ -742,76 +736,328 @@
     return ROUNDS;
   }
 
-  function bracketPlayerBtn(name, cls = '') {
-    return `<button type="button" class="bk-name${cls}" data-action="bracket-player" data-name="${esc(name)}">${flag(name)}<span>${esc(name)}</span></button>`;
+  // Karte: feste Geometrie bei Maßstab 1. Runde 1 hat 64 Spiele untereinander,
+  // jedes spätere Spiel sitzt mittig zwischen seinen beiden Zubringern.
+  const BK = { w: 192, h: 78, meta: 18, row: 30, gap: 44, slot: 90, padX: 16, padTop: 48, padBottom: 24 };
+  BK.cw = 2 * BK.padX + ROUNDS * BK.w + (ROUNDS - 1) * BK.gap;
+  BK.ch = BK.padTop + roundSize(1) * BK.slot + BK.padBottom;
+  const bkX = (r) => BK.padX + (r - 1) * (BK.w + BK.gap);
+  const bkY = (r, p) => BK.padTop + (p - 0.5) * BK.slot * 2 ** (r - 1) - BK.h / 2;
+  const bkJoin = (r, p) => bkY(r, p) + BK.meta + BK.row;   // Linie trifft zwischen die beiden Namen
+
+  // Alle Spiele auf dem Weg eines Spielers – bis zum Finale oder bis zu seinem Aus.
+  function bracketRoute(idx, name) {
+    const first = [...idx.values()].find((m) => m.round_id === 1 && (m.player1 === name || m.player2 === name));
+    if (!first) return null;
+    const keys = new Set();
+    for (let r = 1; r <= ROUNDS; r++) {
+      const k = `${r}-${Math.ceil(first.pos / 2 ** (r - 1))}`;
+      keys.add(k);
+      const m = idx.get(k);
+      if (m && m.finished && winnerOf(m) !== name) break;
+    }
+    return keys;
   }
 
-  function bracketPair(idx, r, p) {
+  function bracketBox(idx, r, p, route, me) {
     const m = idx.get(`${r}-${p}`);
     const w = winnerOf(m);
+    const live = !!(m && m.started && !m.finished);
+    let meta = '';
+    if (live) meta = '<span class="bk-live">Läuft</span>';
+    else if (m && m.start && m.finished) meta = esc(fmtDay.format(m.start));
+    else if (m && m.start) meta = `${esc(fmtDay.format(m.start))} · ${esc(shownTime(m))}`;
     const row = (side) => {
-      const s = sideOf(idx, r, p, side);
+      const sd = sideOf(idx, r, p, side);
       const sets = m && m.finished ? (side === 1 ? m.sets1 : m.sets2) : '';
-      const name = s.name;
-      const cls = w ? (name === w ? ' win' : ' out') : '';
-      const label = name ? bracketPlayerBtn(name, cls) : `<span class="bk-open">${esc(candText(s.cands))}</span>`;
+      const cls = (w ? (sd.name === w ? ' win' : ' out') : '') + (sd.name && sd.name === me ? ' me' : '');
+      const label = sd.name
+        ? `<button type="button" class="bk-name" data-action="bracket-player" data-name="${esc(sd.name)}" aria-pressed="${sd.name === me}">${flag(sd.name)}<span>${esc(sd.name)}</span></button>`
+        : `<span class="bk-open">${sd.cands.length === 2 ? `${esc(shortName(sd.cands[0]))} / ${esc(shortName(sd.cands[1]))}` : 'offen'}</span>`;
       return `<div class="bk-row${cls}">${label}<span class="bk-sets">${sets}</span></div>`;
     };
-    let next = '';
-    if (r < ROUNDS) {
-      const np = Math.ceil(p / 2);
-      const other = sideOf(idx, r + 1, np, p % 2 === 1 ? 2 : 1);
-      const vs = other.name ? shortName(other.name) : candText(other.cands);
-      next = `<p class="bk-next"><span class="k">${esc(roundShort(r + 1))}</span>Sieger trifft auf ${esc(vs)}</p>`;
-    }
-    const when = m && !m.finished && m.start ? `<span class="bk-when">${esc(fmtDay.format(m.start))}, ${shownTime(m)}</span>` : '';
-    return `<div class="bk-pair">${when}${row(1)}${row(2)}${next}</div>`;
+    const on = route && route.has(`${r}-${p}`);
+    return `<div class="bk-box${on ? ' on' : ''}${live ? ' live' : ''}" role="group" aria-label="${esc(roundName(r))}, Spiel ${p}" data-k="${r}-${p}" style="left:${bkX(r)}px;top:${bkY(r, p)}px"><div class="bk-meta">${meta}</div>${row(1)}${row(2)}</div>`;
   }
 
-  // Weg eines Spielers bis zum Finale: echte Ergebnisse, danach mögliche Gegner.
-  function bracketPath(idx, name) {
-    const first = [...idx.values()].find((m) => m.round_id === 1 && (m.player1 === name || m.player2 === name));
-    if (!first) return '';
-    let html = '';
-    for (let r = 1; r <= ROUNDS; r++) {
-      const p = Math.ceil(first.pos / 2 ** (r - 1));
-      const mySide = r === 1 ? (first.player1 === name ? 1 : 2) : (Math.ceil(first.pos / 2 ** (r - 2)) % 2 === 1 ? 1 : 2);
-      const m = idx.get(`${r}-${p}`);
-      const opp = sideOf(idx, r, p, mySide === 1 ? 2 : 1);
-      let what;
-      if (m && m.finished) {
-        const won = winnerOf(m) === name;
-        const my = mySide === 1 ? m.sets1 : m.sets2; const their = mySide === 1 ? m.sets2 : m.sets1;
-        what = `<span class="bk-res ${won ? 'win' : 'out'}">${won ? 'gewonnen' : 'ausgeschieden'} ${my}:${their}</span> gegen ${esc(opp.name || '')}`;
-        html += `<li><span class="k">${esc(roundShort(r))}</span><span>${what}</span></li>`;
-        if (!won) break;
-        continue;
+  function bracketLines(idx, route) {
+    const d = { base: '', done: '', on: '' };
+    for (let r = 1; r < ROUNDS; r++) {
+      for (let p = 1; p <= roundSize(r); p++) {
+        const np = Math.ceil(p / 2);
+        const x1 = bkX(r) + BK.w; const x2 = bkX(r + 1); const xm = x1 + BK.gap / 2;
+        const seg = `M${x1} ${bkJoin(r, p)}H${xm}V${bkJoin(r + 1, np)}H${x2}`;
+        if (route && route.has(`${r}-${p}`) && route.has(`${r + 1}-${np}`)) d.on += seg;
+        else if (idx.get(`${r}-${p}`)?.finished) d.done += seg;
+        else d.base += seg;
       }
-      if (opp.name) what = `gegen ${flag(opp.name)}${esc(opp.name)}${m && m.start ? ` <span class="bk-when">${esc(fmtDay.format(m.start))}</span>` : ''}`;
-      else if (opp.cands.length <= 2) what = `gegen ${esc(candText(opp.cands))}`;
-      else if (opp.cands.length <= 4) what = `gegen ${esc(opp.cands.slice(0, -1).join(', '))} oder ${esc(opp.cands[opp.cands.length - 1])}`;
-      else what = `<details class="bk-more"><summary>gegen einen von ${opp.cands.length}</summary><p>${opp.cands.slice().sort((a, b) => a.localeCompare(b, 'de')).map((n) => esc(n)).join(', ')}</p></details>`;
-      html += `<li><span class="k">${esc(roundShort(r))}</span><span>${what}</span></li>`;
     }
-    return `<section class="bk-path" aria-labelledby="bkPathH"><div class="bk-path-head"><h2 id="bkPathH">${flag(name)}${esc(name)}</h2><button type="button" class="btn-text" data-action="bracket-player-close">Schließen</button></div><p class="bk-path-sub">Sein Weg bis zum Finale</p><ol class="bk-steps">${html}</ol></section>`;
+    return `<svg class="bk-lines" width="${BK.cw}" height="${BK.ch}" aria-hidden="true"><path class="base" d="${d.base}"/><path class="done" d="${d.done}"/><path class="on" d="${d.on}"/></svg>`;
   }
+
+  // Welches Spiel zeigt die Karte beim ersten Öffnen und bei „Aktuell“?
+  function bracketFocus(idx) {
+    const live = liveMatches()[0];
+    if (live) return [live.round_id, live.pos];
+    const r = currentRound(idx);
+    const open = state.matches.filter((m) => m.round_id === r && !m.finished)
+      .sort((a, b) => (a.start ? playTime(a) : Infinity) - (b.start ? playTime(b) : Infinity) || a.pos - b.pos);
+    if (open[0]) return [r, open[0].pos];
+    for (let p = 1; p <= roundSize(r); p++) if (!idx.get(`${r}-${p}`)?.finished) return [r, p];
+    return [r, 1];
+  }
+
+  const BK_ICON = {
+    plus: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+    minus: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>',
+    fit: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>',
+    here: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>',
+    close: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  };
 
   function renderBracket() {
     const idx = bracketIndex();
     const cur = currentRound(idx);
-    const r = state.bracketRound || cur;
-    const chips = `<div class="bk-rounds" role="group" aria-label="Runde wählen">${Array.from({ length: ROUNDS }, (_, i) => i + 1).map((k) => `<button type="button" class="chip" data-action="bracket-round" data-r="${k}" aria-pressed="${k === r}" aria-label="${esc(roundName(k))}${k === cur ? ', aktuelle Runde' : ''}">${esc(roundShort(k))}${k === cur ? '<i class="bk-cur" aria-hidden="true"></i>' : ''}</button>`).join('')}</div>`;
-    const n = roundSize(r);
-    const per = n >= 8 ? n / 4 : n;
-    let body = '';
-    for (let q = 0; q < n / per; q++) {
-      if (n >= 8) body += `<h3 class="bk-q">Viertel ${q + 1} von 4</h3>`;
-      body += '<div class="bk-list">';
-      for (let p = q * per + 1; p <= (q + 1) * per; p++) body += bracketPair(idx, r, p);
-      body += '</div>';
+    const me = state.bracketPlayer;
+    const route = me ? bracketRoute(idx, me) : null;
+    let boxes = '';
+    for (let r = 1; r <= ROUNDS; r++) for (let p = 1; p <= roundSize(r); p++) boxes += bracketBox(idx, r, p, route, me);
+    const heads = Array.from({ length: ROUNDS }, (_, i) => i + 1)
+      .map((r) => `<span class="bk-head${r === cur ? ' cur' : ''}" data-r="${r}" data-long="${esc(roundName(r))}" data-short="${esc(roundShort(r))}">${esc(roundName(r))}</span>`).join('');
+    const sel = me
+      ? `<div class="bk-pill">${flag(me)}<span>Weg von ${esc(me)}</span><button type="button" data-bk="clear" aria-label="Hervorhebung von ${esc(me)} aufheben">${BK_ICON.close}</button></div>`
+      : '<div class="bk-pill hint" aria-hidden="true"><span>Spieler antippen zeigt seinen Weg</span></div>';
+    view.innerHTML = `<h1 class="sr-only">Ergebnisse</h1>${resultModeSeg()}
+      <div class="bkmap${me ? ' sel' : ''}" role="region" aria-label="Turnierbaum" aria-describedby="bkHelp" tabindex="0">
+        <p class="sr-only" id="bkHelp">Karte mit allen Spielen von der 1. Runde bis zum Finale. Mit einem Finger verschieben, mit zwei Fingern zoomen, doppelt tippen zum Vergrößern. Tastatur: Pfeiltasten verschieben, Plus und Minus zoomen, Null zeigt den ganzen Baum. Einen Spieler antippen hebt seinen Weg hervor.</p>
+        <div class="bk-canvas">${bracketLines(idx, route)}${boxes}</div>
+        <div class="bk-heads" aria-hidden="true">${heads}</div>
+        <div class="bk-sel">${sel}</div>
+        <div class="bk-ctl" role="group" aria-label="Kartenansicht">
+          <button type="button" data-bk="in" aria-label="Vergrößern" title="Vergrößern">${BK_ICON.plus}</button>
+          <button type="button" data-bk="out" aria-label="Verkleinern" title="Verkleinern">${BK_ICON.minus}</button>
+          <button type="button" data-bk="fit" aria-label="Ganzen Baum zeigen" title="Ganzen Baum zeigen">${BK_ICON.fit}</button>
+          <button type="button" data-bk="here" aria-label="Zum aktuellen Spiel" title="Zum aktuellen Spiel">${BK_ICON.here}</button>
+        </div>
+      </div>`;
+    document.documentElement.classList.add('bk-mode');
+    initBracketMap(idx);
+  }
+
+  // Verschieben mit Schwung, Pinch- und Mausrad-Zoom – wie eine Karte.
+  let bkAbort = null;
+  function bracketTeardown() {
+    bkAbort?.abort(); bkAbort = null;
+    document.documentElement.classList.remove('bk-mode');
+  }
+  function initBracketMap(idx) {
+    bkAbort?.abort();
+    bkAbort = new AbortController();
+    const sig = { signal: bkAbort.signal };
+    const map = view.querySelector('.bkmap');
+    const cv = map.querySelector('.bk-canvas');
+    const headBar = map.querySelector('.bk-heads');
+    const heads = [...headBar.children];
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let vw = 0; let vh = 0; let raf = 0;
+    let { s, x, y } = state.bracketView || { s: 0, x: 0, y: 0 };
+
+    const minS = () => Math.max(0.06, Math.min(vw / BK.cw, vh / BK.ch));
+    const maxS = 1.8;
+    const lim = (v) => Math.min(maxS, Math.max(minS(), v));
+    function size() {
+      const top = map.getBoundingClientRect().top;
+      const bottom = tabs.hidden ? innerHeight : tabs.getBoundingClientRect().top;
+      map.style.height = `${Math.max(280, Math.floor(bottom - top))}px`;
+      vw = map.clientWidth; vh = map.clientHeight;
     }
-    const path = state.bracketPlayer ? bracketPath(idx, state.bracketPlayer) : '';
-    view.innerHTML = `<h1 class="sr-only">Ergebnisse</h1>${resultModeSeg()}${chips}${path}<h2 class="bk-title">${esc(roundName(r))}</h2><p class="bk-hint">Tippe auf einen Spieler, um seinen Weg bis zum Finale zu sehen.</p>${body}`;
+    function clamp() {
+      const w = BK.cw * s; const h = BK.ch * s;
+      x = w <= vw ? (vw - w) / 2 : Math.min(0, Math.max(vw - w, x));
+      y = h <= vh ? (vh - h) / 2 : Math.min(0, Math.max(vh - h, y));
+    }
+    function apply() {
+      cv.style.transform = `translate3d(${x}px,${y}px,0) scale(${s})`;
+      const narrow = (BK.w + BK.gap) * s < 120;
+      headBar.classList.toggle('narrow', narrow);
+      for (const hd of heads) {
+        const r = Number(hd.dataset.r);
+        hd.textContent = narrow ? hd.dataset.short : hd.dataset.long;
+        hd.style.transform = `translateX(${x + (bkX(r) + BK.w / 2) * s}px) translateX(-50%)`;
+      }
+      state.bracketView = { s, x, y };
+    }
+    function zoomAt(ns, px, py) {
+      ns = lim(ns);
+      const cx = (px - x) / s; const cy = (py - y) / s;
+      s = ns; x = px - cx * s; y = py - cy * s;
+      clamp(); apply();
+    }
+    // Sanfte Fahrt zu Maßstab ns, sodass Inhaltspunkt (cx, cy) in der Mitte landet.
+    function flyTo(ns, cx, cy) {
+      cancelAnimationFrame(raf);
+      const s0 = s; const x0 = x; const y0 = y;
+      ns = lim(ns);
+      s = ns; x = vw / 2 - cx * ns; y = vh / 2 - cy * ns; clamp();
+      const s1 = s; const x1 = x; const y1 = y;
+      if (reduce) { apply(); return; }
+      const t0 = performance.now();
+      const step = (t) => {
+        const k = Math.min(1, (t - t0) / 320); const e = 1 - (1 - k) ** 3;
+        s = s0 + (s1 - s0) * e; x = x0 + (x1 - x0) * e; y = y0 + (y1 - y0) * e;
+        apply();
+        if (k < 1) raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    }
+    const centerOf = () => [(vw / 2 - x) / s, (vh / 2 - y) / s];
+    function showMatch(r, p, ns = Math.max(s, Math.min(1, vw / (2 * BK.w + BK.gap + 40)))) {
+      // Vorrunde links mit im Bild lassen, damit die Linien lesbar bleiben.
+      const cx = r > 1 && vw / ns > 2 * BK.w + BK.gap ? bkX(r) - BK.gap / 2 : bkX(r) + BK.w / 2;
+      flyTo(ns, cx, bkY(r, p) + BK.h / 2);
+    }
+
+    size();
+    if (!s) {
+      s = Math.min(1, vw / (2 * BK.w + BK.gap + 40));
+      const [r, p] = bracketFocus(idx);
+      const left = r > 1 ? bkX(r - 1) : bkX(1);
+      x = 10 - left * s; y = vh / 2 - (bkY(r, p) + BK.h / 2) * s;
+    }
+    s = lim(s); clamp(); apply();
+
+    // Zeiger: ein Finger verschiebt, zwei Finger zoomen um ihre Mitte.
+    const pts = new Map();
+    let start = null; let last = null; let vel = { x: 0, y: 0 }; let moved = false; let pinch = null; let lastTap = null; let dragged = false;
+    const local = (cx, cy) => { const b = map.getBoundingClientRect(); return [cx - b.left, cy - b.top]; };
+    function beginPinch() {
+      const [a, b] = [...pts.values()];
+      const [mx, my] = local((a.x + b.x) / 2, (a.y + b.y) / 2);
+      pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, s, cx: (mx - x) / s, cy: (my - y) / s };
+    }
+    map.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (e.target.closest('.bk-ctl, .bk-sel')) return;
+      cancelAnimationFrame(raf);
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pts.size === 1) { moved = false; start = { x: e.clientX, y: e.clientY }; last = { x: e.clientX, y: e.clientY, t: e.timeStamp }; vel = { x: 0, y: 0 }; }
+      if (pts.size === 2) { beginPinch(); moved = true; }
+      cv.classList.add('moving');
+    }, sig);
+    window.addEventListener('pointermove', (e) => {
+      const pt = pts.get(e.pointerId);
+      if (!pt) return;
+      pt.x = e.clientX; pt.y = e.clientY;
+      if (pts.size >= 2 && pinch) {
+        const [a, b] = [...pts.values()];
+        const [mx, my] = local((a.x + b.x) / 2, (a.y + b.y) / 2);
+        s = lim(pinch.s * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d);
+        x = mx - pinch.cx * s; y = my - pinch.cy * s;
+        clamp(); apply();
+        return;
+      }
+      if (!moved && Math.hypot(e.clientX - start.x, e.clientY - start.y) < 8) return;
+      if (!moved) { moved = true; map.classList.add('grabbing'); }
+      const dt = Math.max(1, e.timeStamp - last.t);
+      const dx = e.clientX - last.x; const dy = e.clientY - last.y;
+      x += dx; y += dy; clamp(); apply();
+      vel = { x: 0.6 * dx / dt + 0.4 * vel.x, y: 0.6 * dy / dt + 0.4 * vel.y };
+      last = { x: e.clientX, y: e.clientY, t: e.timeStamp };
+    }, sig);
+    function release(e) {
+      if (!pts.delete(e.pointerId)) return;
+      if (pts.size === 1) {           // von zwei auf einen Finger: ohne Sprung weiter verschieben
+        pinch = null;
+        const [rest] = [...pts.values()];
+        last = { x: rest.x, y: rest.y, t: e.timeStamp }; vel = { x: 0, y: 0 };
+        return;
+      }
+      if (pts.size) return;
+      pinch = null;
+      map.classList.remove('grabbing');
+      if (moved) {
+        dragged = true; setTimeout(() => { dragged = false; }, 0);
+        if (e.timeStamp - last.t > 80) vel = { x: 0, y: 0 };
+        if (!reduce && Math.hypot(vel.x, vel.y) > 0.15) return fling();
+        cv.classList.remove('moving');
+        return;
+      }
+      cv.classList.remove('moving');
+      // Doppeltippen vergrößert an der Stelle (nicht auf Namen – die sind zum Antippen da).
+      if (e.target.closest?.('button')) { lastTap = null; return; }
+      const [px, py] = local(e.clientX, e.clientY);
+      if (lastTap && e.timeStamp - lastTap.t < 320 && Math.hypot(px - lastTap.x, py - lastTap.y) < 30) {
+        lastTap = null;
+        const ns = s >= maxS * 0.95 ? minS() : s * 2;
+        flyTo(ns, (px - x) / s, (py - y) / s);
+      } else lastTap = { t: e.timeStamp, x: px, y: py };
+    }
+    window.addEventListener('pointerup', release, sig);
+    window.addEventListener('pointercancel', release, sig);
+    function fling() {
+      let vx = vel.x; let vy = vel.y; let t0 = performance.now();
+      const step = (t) => {
+        const dt = Math.min(32, t - t0); t0 = t;
+        const ox = x + vx * dt; const oy = y + vy * dt;
+        x = ox; y = oy; clamp();
+        if (x !== ox) vx = 0;
+        if (y !== oy) vy = 0;
+        apply();
+        const f = 0.995 ** dt; vx *= f; vy *= f;
+        if (Math.hypot(vx, vy) > 0.02) raf = requestAnimationFrame(step);
+        else cv.classList.remove('moving');
+      };
+      raf = requestAnimationFrame(step);
+    }
+    // Nach einem Wisch über einen Namen kein versehentliches Antippen.
+    map.addEventListener('click', (e) => { if (dragged) { e.stopPropagation(); e.preventDefault(); } }, { capture: true, signal: bkAbort.signal });
+
+    map.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      cancelAnimationFrame(raf);
+      const k = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? vh : 1;
+      if (e.ctrlKey) { const [px, py] = local(e.clientX, e.clientY); zoomAt(s * Math.exp(-Math.max(-50, Math.min(50, e.deltaY * k)) * 0.006), px, py); return; }
+      x -= (e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX) * k;
+      y -= (e.shiftKey && !e.deltaX ? 0 : e.deltaY) * k;
+      clamp(); apply();
+    }, { passive: false, signal: bkAbort.signal });
+
+    map.addEventListener('keydown', (e) => {
+      if (e.target.closest('.bk-ctl, .bk-sel') || e.altKey || e.ctrlKey || e.metaKey) return;
+      const step = 90;
+      const pan = { ArrowLeft: [step, 0], ArrowRight: [-step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] }[e.key];
+      if (pan) { e.preventDefault(); x += pan[0]; y += pan[1]; clamp(); apply(); return; }
+      if (e.key === '+' || e.key === '=') { e.preventDefault(); flyTo(s * 1.5, ...centerOf()); }
+      else if (e.key === '-') { e.preventDefault(); flyTo(s / 1.5, ...centerOf()); }
+      else if (e.key === '0') { e.preventDefault(); flyTo(minS(), BK.cw / 2, BK.ch / 2); }
+    }, sig);
+
+    // Mit der Tastatur angesprungene Namen ins Bild holen.
+    map.addEventListener('focusin', (e) => {
+      const box = e.target.closest('.bk-box');
+      if (!box) return;
+      map.scrollTop = 0; map.scrollLeft = 0;   // Browser-Autoscroll im überlaufenden Rahmen zurücknehmen
+      const bx = parseFloat(box.style.left); const by = parseFloat(box.style.top);
+      const l = x + bx * s; const t = y + by * s;
+      if (l < 0 || t < 40 || l + BK.w * s > vw || t + BK.h * s > vh - 64) flyTo(Math.max(s, 0.8), bx + BK.w / 2, by + BK.h / 2);
+    }, sig);
+
+    map.querySelector('.bk-ctl').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-bk]');
+      if (!b) return;
+      const a = b.dataset.bk;
+      if (a === 'in') flyTo(s * 1.5, ...centerOf());
+      else if (a === 'out') flyTo(s / 1.5, ...centerOf());
+      else if (a === 'fit') flyTo(minS(), BK.cw / 2, BK.ch / 2);
+      else if (a === 'here') showMatch(...bracketFocus(idx));
+    }, sig);
+    map.querySelector('[data-bk="clear"]')?.addEventListener('click', () => {
+      state.bracketPlayer = null;
+      renderBracket();
+      view.querySelector('.bkmap')?.focus({ preventScroll: true });
+    }, sig);
+
+    window.addEventListener('resize', () => { size(); s = lim(s); clamp(); apply(); }, sig);
   }
 
   function renderErgebnisse() {
@@ -1227,6 +1473,7 @@
     for (const a of tabs.querySelectorAll('a')) a.setAttribute('aria-current', a.dataset.tab === tab ? 'page' : 'false');
     liveIndicator();
     view.className = 'view';
+    bracketTeardown();
     VIEWS[v]();
     syncSticky();
   }
@@ -1338,28 +1585,17 @@
     }
     if (a === 'result-mode') {
       state.resultMode = b.dataset.mode;
+      bracketTeardown();
       renderErgebnisse(); syncSticky();
       view.querySelector(`[data-action="result-mode"][data-mode="${state.resultMode}"]`)?.focus({ preventScroll: true });
       return;
     }
-    if (a === 'bracket-round') {
-      state.bracketRound = Number(b.dataset.r);
-      renderBracket(); syncSticky();
-      view.querySelector(`[data-action="bracket-round"][data-r="${state.bracketRound}"]`)?.focus({ preventScroll: true });
-      return;
-    }
     if (a === 'bracket-player') {
-      state.bracketPlayer = b.dataset.name;
-      renderBracket(); syncSticky();
-      const sec = view.querySelector('.bk-path');
-      sec?.scrollIntoView({ block: 'start', behavior: 'smooth' });
-      sec?.querySelector('h2')?.setAttribute('tabindex', '-1');
-      sec?.querySelector('h2')?.focus({ preventScroll: true });
-      return;
-    }
-    if (a === 'bracket-player-close') {
-      state.bracketPlayer = null;
-      renderBracket(); syncSticky();
+      const k = b.closest('.bk-box')?.dataset.k;
+      const name = b.dataset.name;
+      state.bracketPlayer = state.bracketPlayer === name ? null : name;
+      renderBracket();
+      view.querySelector(`.bk-box[data-k="${k}"] [data-name="${CSS.escape(name)}"]`)?.focus({ preventScroll: true });
       return;
     }
     if (a === 'day-prev') return goDay(-1, '[data-action="day-prev"]');
