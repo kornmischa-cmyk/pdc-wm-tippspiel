@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-18T22:05:00+01:00",
+  "aktualisiert": "2026-12-18T22:35:00+01:00",
   "quellen": [
-    "https://www.rhein-zeitung.de/erstmal-zum-pinkeln-deutscher-neuling-bei-darts-wm-raus_arid-4178510.html",
-    "https://www.dartsactueel.nl/jermaine-wattimena-zonder-setverlies-langs-jesus-salate/",
     "https://www.dartfreakz.nl/pdc2/jermaine-wattimena-eenvoudig-door-naar-tweede-ronde-pdc-wk-2027",
     "https://www.dartfreakz.nl/pdc2/pdc-wk-2027-wattimena-eenvoudig-door-raymond-smith-stunt-tegen-price",
     "https://www.vavel.com/en/more-sport/2026/12/17/1284184-gerwyn-price-vs-raymond-smith-live-set-by-set-score-180s-and-world-darts-championship-updates.html",
@@ -21,7 +19,9 @@
     "https://www.flashscore.co.za/match/darts/schindler-martin-pWemrnqQ/vandenbogaerde-mario-61hxO5dH/",
     "https://www.sport.de/darts/pdc-weltmeisterschaft/ma12664781/martin-schindler_mario-vandenbogaerde/liveticker/",
     "https://www.flashscore.com/match/darts/crabtree-cameron-KQt8l5u6/mansell-mickey-YwMlpo1o/",
-    "https://oche180.com/news/crabtree-apologies-to-fans-after-first-ever-win-at-the-ally-pally-f6ffe066-a189-4c5f-aeb6-5c3511eb6b44"
+    "https://oche180.com/news/crabtree-apologies-to-fans-after-first-ever-win-at-the-ally-pally-f6ffe066-a189-4c5f-aeb6-5c3511eb6b44",
+    "https://www.nemzetisport.hu/egyeb-egyeni/2026/12/fallon-sherrock-is-bucsuzott-a-dartsvilagbajnoksagtol",
+    "https://www.vavel.com/en/more-sport/2026/12/18/1284314-keane-barry-vs-fallon-sherrock-live-set-by-set-score-180s-and-world-darts-championship-updates.html"
   ],
   "rounds": [
     {
@@ -590,7 +590,9 @@
       "player1": "Keane Barry",
       "player2": "Fallon Sherrock",
       "starts_at": "2026-12-18 20:00",
-      "ca": "2026-12-18 21:15"
+      "ca": "2026-12-18 21:15",
+      "sets1": 3,
+      "sets2": 1
     },
     {
       "round": 1,
