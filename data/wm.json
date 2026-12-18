@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-18T17:05:00+01:00",
+  "aktualisiert": "2026-12-18T17:35:00+01:00",
   "quellen": [
-    "https://dartsnieuws.com/pdc/wk-darts-2027-uitslagen-speelschema-format-loting-en-programma-per-dag",
-    "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/12/darts-wm-springer-nach-krimi-erstmals-in-runde-zwei",
     "https://www.dartn.de/news/dart-wm-2027-niko-springer-siegt-in-der-verlaengerung/",
     "https://dartsworld.com/2026/12/bunting-sees-off-sakai-to-make-ally-pally-second-round/",
     "https://dartsnews.de/pdc/live-darts-wm-2027-mensur-suljovic-dirk-van-duijvenbode-und-stephen-bunting-bestreiten-ihre-auftaktspiele",
@@ -21,7 +19,9 @@
     "https://dave.sport/darts/world-darts-championship/matches/brendan-dolan-vs-ryuta-arihara/",
     "https://www.flashscoreusa.com/news/pdc-world-darts-championship-day-eight-live-updates-december-18/OWSIW3J0/",
     "https://ran.joyn.de/sports/darts/darts-wm/darts-wm2027-leon-weber-verspielt20-fuehrung-gegner-fuer-niko-springer-nach-epischem-duell-fix-234556",
-    "https://www.dartn.de/news/dart-wm-2027-weber-gibt-20-fuehrung-noch-aus-der-hand/"
+    "https://www.dartn.de/news/dart-wm-2027-weber-gibt-20-fuehrung-noch-aus-der-hand/",
+    "https://www.vavel.com/en/more-sport/2026/12/18/1284310-peter-wright-vs-henry-coates-live-set-by-set-score-180s-and-world-darts-championship-updates.html",
+    "https://www.flashscore.co.uk/match/darts/coates-henry-KbjvMqFU/wright-peter-C4FCwGRt/"
   ],
   "rounds": [
     {
@@ -356,7 +356,9 @@
       "player1": "Peter Wright",
       "player2": "Henry Coates",
       "starts_at": "2026-12-18 13:30",
-      "ca": "2026-12-18 15:45"
+      "ca": "2026-12-18 15:45",
+      "sets1": 1,
+      "sets2": 3
     },
     {
       "round": 1,
