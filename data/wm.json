@@ -1,10 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-18T00:27:10+01:00",
+  "aktualisiert": "2026-12-18T16:05:00+01:00",
   "quellen": [
-    "https://dartscores.co.uk/",
-    "https://africa.espn.com/darts/story/_/id/50799484/world-darts-championship-live-first-round-updates-luke-humphries",
-    "https://live-darts.com/pdc-darts-news/pdc-world-championship/pdc-world-championship-2027-schedule-of-play",
     "https://www.dartsactueel.nl/raymond-van-barneveld-wint-na-drie-jaar-weer-op-wk-gemma-hayter-wordt-verslagen/",
     "https://dartscores.co.uk/live",
     "https://dartsnieuws.com/pdc/wk-darts-2027-uitslagen-speelschema-format-loting-en-programma-per-dag",
@@ -21,7 +18,10 @@
     "https://dartsnews.com/pdc/live-world-darts-championship-2027-thursday-17-december-evening-session",
     "https://dartsnews.com/pdc/pdc-world-darts-championship-2027-results-draw-schedule-field-history-format-and-predictions",
     "https://www.flashscore.com/match/darts/evans-ricky-GA3fKcWh/pilgrim-darryl-IskRsQho/",
-    "https://www.skysports.com/darts/video/13625165/world-darts-championship-ricky-evans-reels-in-the-big-fish"
+    "https://www.skysports.com/darts/video/13625165/world-darts-championship-ricky-evans-reels-in-the-big-fish",
+    "https://www.flashscore.com/match/darts/arihara-ryuta-6cTonvr4/dolan-brendan-SrvToRJp/",
+    "https://dave.sport/darts/world-darts-championship/matches/brendan-dolan-vs-ryuta-arihara/",
+    "https://www.flashscoreusa.com/news/pdc-world-darts-championship-day-eight-live-updates-december-18/OWSIW3J0/"
   ],
   "rounds": [
     {
@@ -532,7 +532,9 @@
       "player1": "Brendan Dolan",
       "player2": "Ryuta Arihara",
       "starts_at": "2026-12-18 13:30",
-      "ca": "2026-12-18 13:45"
+      "ca": "2026-12-18 13:45",
+      "sets1": 2,
+      "sets2": 3
     },
     {
       "round": 1,
