@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-19T15:35:00+01:00",
+  "aktualisiert": "2026-12-19T17:05:00+01:00",
   "quellen": [
-    "https://dave.sport/darts/world-darts-championship/matches/brendan-dolan-vs-ryuta-arihara/",
-    "https://www.flashscoreusa.com/news/pdc-world-darts-championship-day-eight-live-updates-december-18/OWSIW3J0/",
     "https://ran.joyn.de/sports/darts/darts-wm/darts-wm2027-leon-weber-verspielt20-fuehrung-gegner-fuer-niko-springer-nach-epischem-duell-fix-234556",
     "https://www.dartn.de/news/dart-wm-2027-weber-gibt-20-fuehrung-noch-aus-der-hand/",
     "https://www.vavel.com/en/more-sport/2026/12/18/1284310-peter-wright-vs-henry-coates-live-set-by-set-score-180s-and-world-darts-championship-updates.html",
@@ -21,7 +19,9 @@
     "https://www.flashscore.com/news/pdc-world-darts-championship-day-nine-live-updates-december-19/vy5AMGtH/",
     "https://www.dartsactueel.nl/man-lok-leung-bezorgt-richard-veenstra-opnieuw-wk-exit-tegen-aziatische-tegenstander/",
     "https://www.flashscore.co.za/news/pdc-world-darts-championship-day-nine-live-updates-december-19/vy5AMGtH/",
-    "https://ran.joyn.de/sports/darts/darts-wm/darts-wm-historisches-duell-im-ally-pally-zwei-schnelle-partien-zum-auftakt-234981"
+    "https://ran.joyn.de/sports/darts/darts-wm/darts-wm-historisches-duell-im-ally-pally-zwei-schnelle-partien-zum-auftakt-234981",
+    "https://laczynasdart.pl/formalnosc-ratajski-bezblednie-otworzyl-mistrzostwa-swiata",
+    "https://nos.nl/liveblog/2644630-noppert-op-voorsprong-tegen-hall-veenstra-uitgeschakeld-door-leung"
   ],
   "rounds": [
     {
@@ -332,7 +332,9 @@
       "player1": "Krzysztof Ratajski",
       "player2": "Jim Long",
       "starts_at": "2026-12-19 13:30",
-      "ca": "2026-12-19 15:45"
+      "ca": "2026-12-19 15:45",
+      "sets1": 3,
+      "sets2": 0
     },
     {
       "round": 1,
