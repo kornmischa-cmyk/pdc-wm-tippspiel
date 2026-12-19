@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-19T10:40:00+01:00",
+  "aktualisiert": "2026-12-19T15:00:00+01:00",
   "quellen": [
-    "https://dartsnews.com/pdc/pdc-world-darts-championship-2027-results-draw-schedule-field-history-format-and-predictions",
-    "https://www.flashscore.com/match/darts/evans-ricky-GA3fKcWh/pilgrim-darryl-IskRsQho/",
     "https://www.skysports.com/darts/video/13625165/world-darts-championship-ricky-evans-reels-in-the-big-fish",
     "https://www.flashscore.com/match/darts/arihara-ryuta-6cTonvr4/dolan-brendan-SrvToRJp/",
     "https://dave.sport/darts/world-darts-championship/matches/brendan-dolan-vs-ryuta-arihara/",
@@ -21,7 +19,9 @@
     "https://lewlewsports.com/world-darts-championship-michael-van-gerwen-beats-jose-marques-to-reach-second-round-as-fallon-sherrock-loses-to-keane-barry-darts-news/",
     "https://dartsnews.com/pdc/pdc-world-darts-championship-2027-results-schedule-draw-and-format",
     "https://www.irishnews.com/sport/mixed-fortunes-for-the-irish-as-keane-barry-sets-up-michael-van-gerwen-tie-RBP66FDJZFDQRISEQHOR6ZOIXM/",
-    "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title"
+    "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
+    "https://www.flashscore.com/news/pdc-world-darts-championship-day-nine-live-updates-december-19/vy5AMGtH/",
+    "https://www.dartsactueel.nl/man-lok-leung-bezorgt-richard-veenstra-opnieuw-wk-exit-tegen-aziatische-tegenstander/"
   ],
   "rounds": [
     {
@@ -576,7 +576,9 @@
       "player1": "Richard Veenstra",
       "player2": "Man Lok Leung",
       "starts_at": "2026-12-19 13:30",
-      "ca": "2026-12-19 13:45"
+      "ca": "2026-12-19 13:45",
+      "sets1": 0,
+      "sets2": 3
     },
     {
       "round": 1,
