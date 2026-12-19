@@ -1,27 +1,27 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-19T22:56:00+01:00",
+  "aktualisiert": "2026-12-19T23:26:00+01:00",
   "quellen": [
-    "https://oche180.com/news/crabtree-apologies-to-fans-after-first-ever-win-at-the-ally-pally-f6ffe066-a189-4c5f-aeb6-5c3511eb6b44",
-    "https://www.nemzetisport.hu/egyeb-egyeni/2026/12/fallon-sherrock-is-bucsuzott-a-dartsvilagbajnoksagtol",
-    "https://www.vavel.com/en/more-sport/2026/12/18/1284314-keane-barry-vs-fallon-sherrock-live-set-by-set-score-180s-and-world-darts-championship-updates.html",
     "https://lewlewsports.com/world-darts-championship-michael-van-gerwen-beats-jose-marques-to-reach-second-round-as-fallon-sherrock-loses-to-keane-barry-darts-news/",
-    "https://dartsnews.com/pdc/pdc-world-darts-championship-2027-results-schedule-draw-and-format",
-    "https://www.irishnews.com/sport/mixed-fortunes-for-the-irish-as-keane-barry-sets-up-michael-van-gerwen-tie-RBP66FDJZFDQRISEQHOR6ZOIXM/",
-    "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
-    "https://www.flashscore.com/news/pdc-world-darts-championship-day-nine-live-updates-december-19/vy5AMGtH/",
+    "https://nos.nl/liveblog/2644630-noppert-op-voorsprong-tegen-hall-veenstra-uitgeschakeld-door-leung",
+    "https://nos.nl/liveblog/2644630-van-schie-wint-eerste-set-tegen-aspinall-kumar-en-pietreczko-naar-tweede-ronde",
+    "https://oche180.com/news/crabtree-apologies-to-fans-after-first-ever-win-at-the-ally-pally-f6ffe066-a189-4c5f-aeb6-5c3511eb6b44",
+    "https://oche180.com/news/kumar-ready-to-inspire-more-after-another-historic-ally-pally-victory-6bb56df1-b58f-4388-917b-42f3745c70b3",
+    "https://ran.joyn.de/sports/darts/darts-wm/darts-wm-historisches-duell-im-ally-pally-zwei-schnelle-partien-zum-auftakt-234981",
+    "https://ran.joyn.de/sports/darts/darts-wm/darts-wm-sensation-im-ally-pally-inder-nitin-kumar-gewinnt-gegen-top-spieler-234981",
+    "https://www.dartn.de/news/dart-wm-2027-pietreczko-gewinnt-deutsches-duell-gegen-klose/",
+    "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
+    "https://www.dartsactueel.nl/danny-noppert-in-een-vijfsetter-langs-debutant-brayden-hall/",
     "https://www.dartsactueel.nl/man-lok-leung-bezorgt-richard-veenstra-opnieuw-wk-exit-tegen-aziatische-tegenstander/",
     "https://www.flashscore.co.za/news/pdc-world-darts-championship-day-nine-live-updates-december-19/vy5AMGtH/",
-    "https://ran.joyn.de/sports/darts/darts-wm/darts-wm-historisches-duell-im-ally-pally-zwei-schnelle-partien-zum-auftakt-234981",
-    "https://laczynasdart.pl/formalnosc-ratajski-bezblednie-otworzyl-mistrzostwa-swiata",
-    "https://nos.nl/liveblog/2644630-noppert-op-voorsprong-tegen-hall-veenstra-uitgeschakeld-door-leung",
-    "https://www.dartsactueel.nl/danny-noppert-in-een-vijfsetter-langs-debutant-brayden-hall/",
-    "https://www.vavel.com/en/more-sport/2026/12/19/1284479-danny-noppert-vs-brayden-hall-live-set-by-set-score-180s-and-world-darts-championship-updates.html",
-    "https://ran.joyn.de/sports/darts/darts-wm/darts-wm-sensation-im-ally-pally-inder-nitin-kumar-gewinnt-gegen-top-spieler-234981",
-    "https://oche180.com/news/kumar-ready-to-inspire-more-after-another-historic-ally-pally-victory-6bb56df1-b58f-4388-917b-42f3745c70b3",
-    "https://www.dartn.de/news/dart-wm-2027-pietreczko-gewinnt-deutsches-duell-gegen-klose/",
+    "https://www.flashscore.com/match/darts/aspinall-nathan-KURJJrU5/van-schie-jimmy-bVfvhls2/",
+    "https://www.flashscore.com/news/pdc-world-darts-championship-day-nine-live-updates-december-19/vy5AMGtH/",
+    "https://www.irishnews.com/sport/mixed-fortunes-for-the-irish-as-keane-barry-sets-up-michael-van-gerwen-tie-RBP66FDJZFDQRISEQHOR6ZOIXM/",
+    "https://www.nemzetisport.hu/egyeb-egyeni/2026/12/fallon-sherrock-is-bucsuzott-a-dartsvilagbajnoksagtol",
+    "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
     "https://www.sportschau.de/regional/rbb/rbb-darts-wm-pietreczko-als-sechster-deutscher-in-runde-zwei-100.html",
-    "https://nos.nl/liveblog/2644630-van-schie-wint-eerste-set-tegen-aspinall-kumar-en-pietreczko-naar-tweede-ronde"
+    "https://www.vavel.com/en/more-sport/2026/12/18/1284314-keane-barry-vs-fallon-sherrock-live-set-by-set-score-180s-and-world-darts-championship-updates.html",
+    "https://www.vavel.com/en/more-sport/2026/12/19/1284479-danny-noppert-vs-brayden-hall-live-set-by-set-score-180s-and-world-darts-championship-updates.html"
   ],
   "rounds": [
     {
@@ -156,7 +156,9 @@
       "player1": "Nathan Aspinall",
       "player2": "Jimmy van Schie",
       "starts_at": "2026-12-19 20:00",
-      "ca": "2026-12-19 22:15"
+      "ca": "2026-12-19 22:15",
+      "sets1": 3,
+      "sets2": 1
     },
     {
       "round": 1,
