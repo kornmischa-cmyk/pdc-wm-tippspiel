@@ -1237,16 +1237,12 @@
     const rest = finishedCount
       ? rows.filter((r) => !podIds.has(r.player_id))
       : [...rows].sort((a, b) => a.name.localeCompare(b.name, 'de'));
-    const meRow = rest.find((r) => r.player_id === meId);
-    if (finishedCount && meRow && groups.length) {
-      html += `<a class="myplace" href="#me" data-action="myplace" aria-label="Dein Platz ${meRow.rank}, ${plural(meRow.points, 'Punkt', 'Punkte')}. Zu deinem Eintrag springen"><span class="mp-k">Dein Platz</span><b>${meRow.rank}</b><span class="mp-pts">${plural(meRow.points, 'Punkt', 'Punkte')}</span><span class="mp-go" aria-hidden="true"></span></a>`;
-    }
     if (rows.length === 1) {
       html += '<p class="alone">Noch bist du allein in der Wertung. Sobald weitere aus der Mannschaft ein Profil anlegen, erscheinen sie hier.</p>';
     } else if (rest.length) {
       html += `<ol class="board-list">${rest.map((r) => {
         const me = r.player_id === meId;
-        return `<li${me ? ' class="me" id="me" tabindex="-1"' : ''}><span class="rank">${finishedCount ? r.rank : '–'}</span><div><div class="pname">${esc(r.name)}${me ? ` ${du}` : ''}</div><div class="pstats">${finishedCount ? `${r.hits} Treffer · ${r.exacts} exakt · ${r.tipped} gewertet${r.bonus ? ` · ${r.bonus} Sonder` : ''}` : 'noch nichts gewertet'}</div></div><div class="ppoints">${r.points}<small>Pkt</small></div></li>`;
+        return `<li${me ? ' class="me" id="me"' : ''}><span class="rank">${finishedCount ? r.rank : '–'}</span><div><div class="pname">${esc(r.name)}${me ? ` ${du}` : ''}</div><div class="pstats">${finishedCount ? `${r.hits} Treffer · ${r.exacts} exakt · ${r.tipped} gewertet${r.bonus ? ` · ${r.bonus} Sonder` : ''}` : 'noch nichts gewertet'}</div></div><div class="ppoints">${r.points}<small>Pkt</small></div></li>`;
       }).join('')}</ol>`;
     }
 
@@ -1429,9 +1425,24 @@
   const topbar = document.querySelector('.topbar');
   function syncSticky() {
     document.body.style.setProperty('--tb-h', `${topbar.offsetHeight}px`);
+    document.body.style.setProperty('--tabs-h', `${tabs.hidden ? 0 : tabs.offsetHeight}px`);
+    markStuck();
     const sb = view.querySelector('.statusbar');
     if (sb) view.style.setProperty('--sb-h', `${sb.offsetHeight}px`);
   }
+  // Die eigene Zeile in der Rangliste klebt oben oder unten, solange sie nicht an
+  // ihrem Platz im Bild ist; dann bekommt sie einen Schatten, damit sie sich abhebt.
+  function markStuck() {
+    const me = view.querySelector('.board-list li.me');
+    if (!me) return;
+    const prev = me.previousElementSibling; const next = me.nextElementSibling;
+    const r = me.getBoundingClientRect();
+    const off = prev ? Math.abs(r.top - prev.getBoundingClientRect().bottom) > 1
+      : next ? Math.abs(r.bottom - next.getBoundingClientRect().top) > 1 : false;
+    me.classList.toggle('stuck', off);
+  }
+  let stuckRaf = 0;
+  window.addEventListener('scroll', () => { if (!stuckRaf) stuckRaf = requestAnimationFrame(() => { stuckRaf = 0; markStuck(); }); }, { passive: true });
   if ('ResizeObserver' in window) new ResizeObserver(syncSticky).observe(topbar);
   window.addEventListener('resize', syncSticky);
 
@@ -1608,14 +1619,6 @@
       else view.querySelector('[data-action="retry"]')?.focus();
       return;
     }
-    if (a === 'myplace') {
-      ev.preventDefault();
-      const me = document.getElementById('me');
-      me?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
-      me?.focus({ preventScroll: true });
-      return;
-    }
-
     if (a === 'bq-open') {
       const q = b.dataset.q;
       state.bonusOpen = state.bonusOpen === q ? null : q;
