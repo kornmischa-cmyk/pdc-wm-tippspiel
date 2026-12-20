@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-20T15:27:00+01:00",
+  "aktualisiert": "2026-12-20T16:40:00+01:00",
   "quellen": [
-    "https://www.dartn.de/news/dart-wm-2027-pietreczko-gewinnt-deutsches-duell-gegen-klose/",
-    "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
     "https://www.dartsactueel.nl/danny-noppert-in-een-vijfsetter-langs-debutant-brayden-hall/",
     "https://www.dartsactueel.nl/man-lok-leung-bezorgt-richard-veenstra-opnieuw-wk-exit-tegen-aziatische-tegenstander/",
     "https://www.flashscore.co.za/news/pdc-world-darts-championship-day-nine-live-updates-december-19/vy5AMGtH/",
@@ -21,7 +19,9 @@
     "https://www.alexandrapalace.com/blog/all-you-need-to-know-world-darts-championship/",
     "https://www.sport1.de/daten/darts-sport/pdc-darts-wm/spielplan",
     "https://www.fvn.no/sport/n/8PB7Jw/cor-dekker-vant-igjen-i-dart-vm-en-seier-unna-mulig-littler-kamp",
-    "https://dartsnews.de/pdc/pdc-darts-wm-2027-ergebnisse-spielplan-format-und-auslosung"
+    "https://dartsnews.de/pdc/pdc-darts-wm-2027-ergebnisse-spielplan-format-und-auslosung",
+    "https://dartsnews.com/pdc/pdc-world-darts-championship-202627-draw-schedule-field-history-format",
+    "https://www.flashscore.co.za/match/darts/gilding-andrew-x2eT5hRq/muramatsu-haruki-6FrGsgyq/"
   ],
   "rounds": [
     {
@@ -686,7 +686,9 @@
       "player1": "Andrew Gilding",
       "player2": "Haruki Muramatsu",
       "starts_at": "2026-12-20 13:30",
-      "ca": "2026-12-20 14:45"
+      "ca": "2026-12-20 14:45",
+      "sets1": 3,
+      "sets2": 1
     },
     {
       "round": 2,
