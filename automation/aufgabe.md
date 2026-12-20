@@ -33,7 +33,8 @@ Diese Datei steuert die geplante Claude-Aufgabe. Sie liegt im Repo, damit Anpass
    - **Phase B: Paarungen stehen in der Datei** (auch vor WM-Beginn).
      - **Beginnzeiten haben Vorrang.** Spiele ohne `starts_at` sind in der App tippbar, ohne Tippschluss. Für jedes Spiel ohne `starts_at` suchst du die Beginnzeit und trägst sie ein, sobald sie veröffentlicht ist, egal wie weit das Spiel in der Zukunft liegt.
      - **Sicherung:** Hat ein Spiel ohne `starts_at` laut Spielplan oder Live-Ticker schon begonnen oder ist vorbei, trägst du sofort die Beginnzeit ein (notfalls die Session-Startzeit). Das sperrt die Tipps. Auf das Ergebnis wartest du dafür nicht.
-     - Für jedes Spiel mit `starts_at` in der Vergangenheit und ohne Ergebnis suchst du das Ergebnis (Regel 2). Spiele späterer Runden legst du mit `round` und `pos` an und ergänzt nur `starts_at`. Die Spieler setzt die Datenbank automatisch aus den Siegern. Gib `player1`/`player2` trotzdem an, wenn sie feststehen. Prüfe dabei, dass sie zum Baum passen. Passen sie nicht, nichts schreiben und melden.
+     - Für jedes Spiel mit `starts_at` in der Vergangenheit und ohne Ergebnis suchst du das Ergebnis (Regel 2). Spiele späterer Runden legst du mit `round` und `pos` an und ergänzt `starts_at` und `ca` (Regel 6). Die Spieler setzt die Datenbank automatisch aus den Siegern. Gib `player1`/`player2` trotzdem an, wenn sie feststehen. Prüfe dabei, dass sie zum Baum passen. Passen sie nicht, nichts schreiben und melden.
+     - **Match-Zeiten (`ca`) in jedem Lauf prüfen.** Für jedes Spiel mit `starts_at` in der Zukunft, das noch kein `ca` hat, liest du die Zeit von der sport1-Spielplanseite (Regel 7) und trägst sie ein. Zuordnung über die beiden Spielernamen, nicht über die Reihenfolge. Hat sport1 für das Spiel noch keine Zeit („-:-“), lässt du `ca` weg; der nächste Lauf versucht es erneut. Steht ein Spiel schon mit `ca` in der Datei und sport1 nennt eine andere Zeit, passt du `ca` an.
      - Ein Walkover oder eine Aufgabe vor Matchbeginn wird mit dem Sieger auf voller Satzzahl und 0 für den Gegner eingetragen. Das erwähnst du im Bericht.
    - **Phase C: das Finale hat ein Ergebnis.** Löse zuerst alle Sondertipps auf (siehe unten, „nach dem Finale“). Melde dann „WM abgeschlossen“ mit der Auflösung der Sondertipps und empfiehl, die geplanten Aufgaben zu deaktivieren. Danach nichts mehr ändern.
    - **Sondertipps auflösen (Feld `bonus`, ab Phase B).** Für Ergebnisse gilt Regel 2 (PDC allein reicht, sonst zwei übereinstimmende Quellen). Namen exakt wie in `matches`. Bei Gleichstand stehen alle Gleichplatzierten in der Liste.
@@ -47,7 +48,7 @@ Diese Datei steuert die geplante Claude-Aufgabe. Sie liegt im Repo, damit Anpass
 5. **Bericht an Mischa** als kurze Nachricht auf Deutsch (SendUserMessage). Während der WM läuft die Aufgabe stündlich; damit Mischas Handy nicht ständig klingelt, geht nur in diesen Fällen eine Nachricht raus:
    - **Immer:** offene Konflikte (ein nach Regel 3 über sport1 geklärter Widerspruch zählt nicht als Konflikt), Fehler (Klonen, Push, GitHub Action) oder Unklarheiten. Diese stehen zuerst.
    - **Phase A:** wenn du Spielplan oder Format eingetragen hast.
-   - **Lauf um 10:25 Uhr (Tageszusammenfassung):** was seit dem Vortag eingetragen wurde (Anzahl, Beispiele; `git log --since="yesterday 10:00" -- data/wm.json` hilft), und welche begonnenen Spiele seit mehr als 6 Stunden noch ohne Ergebnis sind und warum (z. B. „nur eine Quelle“). War nichts los (z. B. Spielpause), reicht ein Satz.
+   - **Lauf um 10:25 Uhr (Tageszusammenfassung):** was seit dem Vortag eingetragen wurde (Anzahl, Beispiele; `git log --since="yesterday 10:00" -- data/wm.json` hilft), und welche begonnenen Spiele seit mehr als 6 Stunden noch ohne Ergebnis sind und warum (z. B. „nur eine Quelle“). Außerdem: wie viele Spiele der nächsten 48 Stunden mit `starts_at` noch ohne `ca` sind und warum (sport1-Seite nicht gefunden, oder sport1 hat noch keine Zeit). Ist es keins, erwähnst du es nicht. War nichts los (z. B. Spielpause), reicht ein Satz.
    - **Phase C:** „WM abgeschlossen“.
    - **Sonst keine Nachricht**, auch wenn du Ergebnisse eingetragen hast. Beende den Lauf dann mit einem Satz, was du getan hast.
 
@@ -62,7 +63,7 @@ Diese Datei steuert die geplante Claude-Aufgabe. Sie liegt im Repo, damit Anpass
   "bonus": {"check_170": ["Luke Littler"], "neun_darter": ["Gian van Veen"], "anzahl_180": 1000},
   "matches": [
     {"round": 1, "pos": 1, "player1": "…", "player2": "…", "starts_at": "2026-12-11 20:00", "ca": "2026-12-11 22:15", "sets1": 3, "sets2": 1},
-    {"round": 2, "pos": 1, "starts_at": "2026-12-19 14:00"}
+    {"round": 2, "pos": 1, "starts_at": "2026-12-20 20:00", "ca": "2026-12-20 22:15"}
   ]
 }
 ```
