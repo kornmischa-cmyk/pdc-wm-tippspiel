@@ -1,6 +1,6 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-20T00:56:00+01:00",
+  "aktualisiert": "2026-12-20T09:00:00+01:00",
   "quellen": [
     "https://oche180.com/news/crabtree-apologies-to-fans-after-first-ever-win-at-the-ally-pally-f6ffe066-a189-4c5f-aeb6-5c3511eb6b44",
     "https://oche180.com/news/kumar-ready-to-inspire-more-after-another-historic-ally-pally-victory-6bb56df1-b58f-4388-917b-42f3745c70b3",
@@ -21,7 +21,8 @@
     "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
     "https://news.bet365.com/en-gb/article/confirmed-2027-world-darts-championship-draw-tournament-bracket-and-daily-schedule/2026113013032315476",
     "https://www.flashscore.co.uk/news/pdc-world-darts-championship-live-day-9-scores-highlights-updates/2FslhEV8/",
-    "https://dartsnews.com/pdc/world-darts-championship-emotional-nathan-aspinall-honours-late-grandfather-after-career-best-display-as-nitin-kumar-hands-mike-de-decker-ally-pally-de-ja-vu"
+    "https://dartsnews.com/pdc/world-darts-championship-emotional-nathan-aspinall-honours-late-grandfather-after-career-best-display-as-nitin-kumar-hands-mike-de-decker-ally-pally-de-ja-vu",
+    "https://www.sport1.de/daten/darts-sport/pdc-darts-wm/spielplan"
   ],
   "rounds": [
     {
@@ -675,112 +676,192 @@
       "pos": 3,
       "player1": "Cor Dekker",
       "player2": "Ian White",
-      "starts_at": "2026-12-20 13:30"
+      "starts_at": "2026-12-20 13:30",
+      "ca": "2026-12-20 13:45"
     },
     {
       "round": 2,
       "pos": 14,
       "player1": "Andrew Gilding",
       "player2": "Haruki Muramatsu",
-      "starts_at": "2026-12-20 13:30"
+      "starts_at": "2026-12-20 13:30",
+      "ca": "2026-12-20 14:45"
     },
     {
       "round": 2,
       "pos": 6,
       "player1": "Jack Drayton",
       "player2": "Jeffrey de Graaf",
-      "starts_at": "2026-12-20 13:30"
+      "starts_at": "2026-12-20 13:30",
+      "ca": "2026-12-20 15:45"
     },
     {
       "round": 2,
       "pos": 2,
       "player1": "Joe Cullen",
       "player2": "Scott Williams",
-      "starts_at": "2026-12-20 13:30"
+      "starts_at": "2026-12-20 13:30",
+      "ca": "2026-12-20 16:45"
     },
     {
       "round": 2,
       "pos": 4,
       "player1": "Kevin Doets",
       "player2": "Connor Scutt",
-      "starts_at": "2026-12-20 20:00"
+      "starts_at": "2026-12-20 20:00",
+      "ca": "2026-12-20 20:15"
     },
     {
       "round": 2,
       "pos": 5,
       "player1": "Beau Greaves",
       "player2": "Gabriel Clemens",
-      "starts_at": "2026-12-20 20:00"
+      "starts_at": "2026-12-20 20:00",
+      "ca": "2026-12-20 21:15"
     },
     {
       "round": 2,
       "pos": 1,
       "player1": "Luke Littler",
       "player2": "Adam Sevada",
-      "starts_at": "2026-12-20 20:00"
+      "starts_at": "2026-12-20 20:00",
+      "ca": "2026-12-20 22:15"
     },
     {
       "round": 2,
       "pos": 12,
       "player1": "Jermaine Wattimena",
       "player2": "Ricky Evans",
-      "starts_at": "2026-12-20 20:00"
+      "starts_at": "2026-12-20 20:00",
+      "ca": "2026-12-20 23:15"
     },
     {
       "round": 2,
       "pos": 10,
       "player1": "William O'Connor",
       "player2": "Ritchie Edhouse",
-      "starts_at": "2026-12-21 13:30"
+      "starts_at": "2026-12-21 13:30",
+      "ca": "2026-12-21 13:45"
     },
     {
       "round": 2,
       "pos": 16,
       "player1": "Krzysztof Ratajski",
       "player2": "Christian Perez",
-      "starts_at": "2026-12-21 13:30"
+      "starts_at": "2026-12-21 13:30",
+      "ca": "2026-12-21 14:45"
     },
     {
       "round": 2,
       "pos": 11,
       "player1": "Adam Gawlas",
       "player2": "Charlie Manby",
-      "starts_at": "2026-12-21 13:30"
+      "starts_at": "2026-12-21 13:30",
+      "ca": "2026-12-21 15:45"
     },
     {
       "round": 2,
       "pos": 8,
       "player1": "Rob Cross",
       "player2": "Ricardo Pietreczko",
-      "starts_at": "2026-12-21 13:30"
+      "starts_at": "2026-12-21 13:30",
+      "ca": "2026-12-21 16:45"
     },
     {
       "round": 2,
       "pos": 15,
       "player1": "Martin Schindler",
       "player2": "Karel Sedlacek",
-      "starts_at": "2026-12-21 20:00"
+      "starts_at": "2026-12-21 20:00",
+      "ca": "2026-12-21 20:15"
     },
     {
       "round": 2,
       "pos": 13,
       "player1": "Joe Hunt",
       "player2": "Archie Self",
-      "starts_at": "2026-12-21 20:00"
+      "starts_at": "2026-12-21 20:00",
+      "ca": "2026-12-21 21:15"
     },
     {
       "round": 2,
       "pos": 9,
       "player1": "Luke Humphries",
       "player2": "Bradley Brooks",
-      "starts_at": "2026-12-21 20:00"
+      "starts_at": "2026-12-21 20:00",
+      "ca": "2026-12-21 22:15"
     },
     {
       "round": 2,
       "pos": 7,
       "player1": "Nathan Aspinall",
       "player2": "Callan Rydz",
-      "starts_at": "2026-12-21 20:00"
+      "starts_at": "2026-12-21 20:00",
+      "ca": "2026-12-21 23:15"
+    },
+    {
+      "round": 2,
+      "pos": 18,
+      "player1": "Daryl Gurney",
+      "player2": "Mensur Suljovic",
+      "starts_at": "2026-12-22 13:30",
+      "ca": "2026-12-22 13:45"
+    },
+    {
+      "round": 2,
+      "pos": 22,
+      "player1": "Niels Zonneveld",
+      "player2": "Paolo Nebrida",
+      "starts_at": "2026-12-22 13:30",
+      "ca": "2026-12-22 14:45"
+    },
+    {
+      "round": 2,
+      "pos": 19,
+      "player1": "Danny Noppert",
+      "player2": "Justin Hood",
+      "starts_at": "2026-12-22 13:30",
+      "ca": "2026-12-22 15:45"
+    },
+    {
+      "round": 2,
+      "pos": 23,
+      "player1": "Stephen Bunting",
+      "player2": "Lukas Wenig",
+      "starts_at": "2026-12-22 13:30",
+      "ca": "2026-12-22 16:45"
+    },
+    {
+      "round": 2,
+      "pos": 24,
+      "player1": "Dirk van Duijvenbode",
+      "player2": "Raymond van Barneveld",
+      "starts_at": "2026-12-22 20:00",
+      "ca": "2026-12-22 20:15"
+    },
+    {
+      "round": 2,
+      "pos": 20,
+      "player1": "Gary Anderson",
+      "player2": "Michael Smith",
+      "starts_at": "2026-12-22 20:00",
+      "ca": "2026-12-22 21:15"
+    },
+    {
+      "round": 2,
+      "pos": 17,
+      "player1": "Gian van Veen",
+      "player2": "Henry Coates",
+      "starts_at": "2026-12-22 20:00",
+      "ca": "2026-12-22 22:15"
+    },
+    {
+      "round": 2,
+      "pos": 21,
+      "player1": "Ross Smith",
+      "player2": "Rob Owen",
+      "starts_at": "2026-12-22 20:00",
+      "ca": "2026-12-22 23:15"
     }
   ],
   "spieler": {
