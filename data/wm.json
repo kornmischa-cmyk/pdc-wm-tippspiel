@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-20T10:35:00+01:00",
+  "aktualisiert": "2026-12-20T15:27:00+01:00",
   "quellen": [
-    "https://ran.joyn.de/sports/darts/darts-wm/darts-wm-historisches-duell-im-ally-pally-zwei-schnelle-partien-zum-auftakt-234981",
-    "https://ran.joyn.de/sports/darts/darts-wm/darts-wm-sensation-im-ally-pally-inder-nitin-kumar-gewinnt-gegen-top-spieler-234981",
     "https://www.dartn.de/news/dart-wm-2027-pietreczko-gewinnt-deutsches-duell-gegen-klose/",
     "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
     "https://www.dartsactueel.nl/danny-noppert-in-een-vijfsetter-langs-debutant-brayden-hall/",
@@ -21,7 +19,9 @@
     "https://www.flashscore.co.uk/news/pdc-world-darts-championship-live-day-9-scores-highlights-updates/2FslhEV8/",
     "https://dartsnews.com/pdc/world-darts-championship-emotional-nathan-aspinall-honours-late-grandfather-after-career-best-display-as-nitin-kumar-hands-mike-de-decker-ally-pally-de-ja-vu",
     "https://www.alexandrapalace.com/blog/all-you-need-to-know-world-darts-championship/",
-    "https://www.sport1.de/daten/darts-sport/pdc-darts-wm/spielplan"
+    "https://www.sport1.de/daten/darts-sport/pdc-darts-wm/spielplan",
+    "https://www.fvn.no/sport/n/8PB7Jw/cor-dekker-vant-igjen-i-dart-vm-en-seier-unna-mulig-littler-kamp",
+    "https://dartsnews.de/pdc/pdc-darts-wm-2027-ergebnisse-spielplan-format-und-auslosung"
   ],
   "rounds": [
     {
@@ -676,7 +676,9 @@
       "player1": "Cor Dekker",
       "player2": "Ian White",
       "starts_at": "2026-12-20 13:30",
-      "ca": "2026-12-20 13:45"
+      "ca": "2026-12-20 13:45",
+      "sets1": 3,
+      "sets2": 1
     },
     {
       "round": 2,
