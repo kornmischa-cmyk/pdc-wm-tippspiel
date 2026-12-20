@@ -1,10 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-20T16:56:00+01:00",
+  "aktualisiert": "2026-12-20T18:05:00+01:00",
   "quellen": [
-    "https://www.flashscore.co.za/news/pdc-world-darts-championship-day-nine-live-updates-december-19/vy5AMGtH/",
-    "https://www.flashscore.com/match/darts/aspinall-nathan-KURJJrU5/van-schie-jimmy-bVfvhls2/",
-    "https://www.flashscore.com/news/pdc-world-darts-championship-day-nine-live-updates-december-19/vy5AMGtH/",
     "https://www.irishnews.com/sport/mixed-fortunes-for-the-irish-as-keane-barry-sets-up-michael-van-gerwen-tie-RBP66FDJZFDQRISEQHOR6ZOIXM/",
     "https://www.nemzetisport.hu/egyeb-egyeni/2026/12/fallon-sherrock-is-bucsuzott-a-dartsvilagbajnoksagtol",
     "https://www.sportschau.de/regional/rbb/rbb-darts-wm-pietreczko-als-sechster-deutscher-in-runde-zwei-100.html",
@@ -21,7 +18,10 @@
     "https://dartsnews.com/pdc/pdc-world-darts-championship-202627-draw-schedule-field-history-format",
     "https://www.flashscore.co.za/match/darts/gilding-andrew-x2eT5hRq/muramatsu-haruki-6FrGsgyq/",
     "https://news.bet365.com/en-gb/article/confirmed-world-darts-championship-second-round-matches-and-schedule/2026121809413187146",
-    "https://www.live-darts.com/pdc-darts-news/pdc-world-championship/world-championship-26-27-schedule/"
+    "https://www.live-darts.com/pdc-darts-news/pdc-world-championship/world-championship-26-27-schedule/",
+    "https://www.dartn.de/news/dart-wm-2027-williams-besiegt-cullen-klar-auch-gilding-weiter/",
+    "https://ran.joyn.de/sports/darts/darts-wm/darts-wm2027-favorit-gilding-setzt-sich-durch-jungstar-drayton-in-der-dritten-runde-235421",
+    "https://www.lincsonline.co.uk/spalding/sport/williams-produces-impressive-performance-to-reach-next-round-9496360/"
   ],
   "rounds": [
     {
@@ -696,7 +696,9 @@
       "player1": "Jack Drayton",
       "player2": "Jeffrey de Graaf",
       "starts_at": "2026-12-20 13:30",
-      "ca": "2026-12-20 15:45"
+      "ca": "2026-12-20 15:45",
+      "sets1": 3,
+      "sets2": 2
     },
     {
       "round": 2,
@@ -704,7 +706,9 @@
       "player1": "Joe Cullen",
       "player2": "Scott Williams",
       "starts_at": "2026-12-20 13:30",
-      "ca": "2026-12-20 16:45"
+      "ca": "2026-12-20 16:45",
+      "sets1": 0,
+      "sets2": 3
     },
     {
       "round": 2,
