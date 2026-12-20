@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-20T21:27:00+01:00",
+  "aktualisiert": "2026-12-20T22:35:00+01:00",
   "quellen": [
-    "https://www.sportschau.de/regional/rbb/rbb-darts-wm-pietreczko-als-sechster-deutscher-in-runde-zwei-100.html",
-    "https://www.vavel.com/en/more-sport/2026/12/18/1284314-keane-barry-vs-fallon-sherrock-live-set-by-set-score-180s-and-world-darts-championship-updates.html",
     "https://www.vavel.com/en/more-sport/2026/12/19/1284479-danny-noppert-vs-brayden-hall-live-set-by-set-score-180s-and-world-darts-championship-updates.html",
     "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
     "https://news.bet365.com/en-gb/article/confirmed-2027-world-darts-championship-draw-tournament-bracket-and-daily-schedule/2026113013032315476",
@@ -21,7 +19,9 @@
     "https://ran.joyn.de/sports/darts/darts-wm/darts-wm2027-favorit-gilding-setzt-sich-durch-jungstar-drayton-in-der-dritten-runde-235421",
     "https://www.lincsonline.co.uk/spalding/sport/williams-produces-impressive-performance-to-reach-next-round-9496360/",
     "https://africa.espn.com/darts/story/_/id/50838436/world-darts-championship-live-updates-beau-greaves-luke-littler",
-    "https://www.flashscore.com/match/darts/doets-kevin-I14LCcyQ/scuut-connor-Gn5sph7C/"
+    "https://www.flashscore.com/match/darts/doets-kevin-I14LCcyQ/scuut-connor-Gn5sph7C/",
+    "https://derstandard.de/story/3000000355255/beau-greaves-dreht-02-rueckstand-und-steht-in-runde-drei-der-darts-wm",
+    "https://www.dartn.de/news/dart-wm-2027-greaves-schlaegt-clemens-mit-9-legs-in-folge/"
   ],
   "rounds": [
     {
@@ -726,7 +726,9 @@
       "player1": "Beau Greaves",
       "player2": "Gabriel Clemens",
       "starts_at": "2026-12-20 20:00",
-      "ca": "2026-12-20 21:15"
+      "ca": "2026-12-20 21:15",
+      "sets1": 3,
+      "sets2": 2
     },
     {
       "round": 2,
