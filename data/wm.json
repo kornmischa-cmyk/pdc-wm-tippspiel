@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-20T16:40:00+01:00",
+  "aktualisiert": "2026-12-20T16:56:00+01:00",
   "quellen": [
-    "https://www.dartsactueel.nl/danny-noppert-in-een-vijfsetter-langs-debutant-brayden-hall/",
-    "https://www.dartsactueel.nl/man-lok-leung-bezorgt-richard-veenstra-opnieuw-wk-exit-tegen-aziatische-tegenstander/",
     "https://www.flashscore.co.za/news/pdc-world-darts-championship-day-nine-live-updates-december-19/vy5AMGtH/",
     "https://www.flashscore.com/match/darts/aspinall-nathan-KURJJrU5/van-schie-jimmy-bVfvhls2/",
     "https://www.flashscore.com/news/pdc-world-darts-championship-day-nine-live-updates-december-19/vy5AMGtH/",
@@ -21,7 +19,9 @@
     "https://www.fvn.no/sport/n/8PB7Jw/cor-dekker-vant-igjen-i-dart-vm-en-seier-unna-mulig-littler-kamp",
     "https://dartsnews.de/pdc/pdc-darts-wm-2027-ergebnisse-spielplan-format-und-auslosung",
     "https://dartsnews.com/pdc/pdc-world-darts-championship-202627-draw-schedule-field-history-format",
-    "https://www.flashscore.co.za/match/darts/gilding-andrew-x2eT5hRq/muramatsu-haruki-6FrGsgyq/"
+    "https://www.flashscore.co.za/match/darts/gilding-andrew-x2eT5hRq/muramatsu-haruki-6FrGsgyq/",
+    "https://news.bet365.com/en-gb/article/confirmed-world-darts-championship-second-round-matches-and-schedule/2026121809413187146",
+    "https://www.live-darts.com/pdc-darts-news/pdc-world-championship/world-championship-26-27-schedule/"
   ],
   "rounds": [
     {
@@ -870,49 +870,57 @@
       "round": 2,
       "pos": 25,
       "player1": "Raymond Smith",
-      "player2": "Alan Soutar"
+      "player2": "Alan Soutar",
+      "starts_at": "2026-12-23 13:30"
     },
     {
       "round": 2,
       "pos": 26,
       "player1": "Niko Springer",
-      "player2": "Ryuta Arihara"
+      "player2": "Ryuta Arihara",
+      "starts_at": "2026-12-23 13:30"
     },
     {
       "round": 2,
       "pos": 27,
       "player1": "Ryan Searle",
-      "player2": "Cam Crabtree"
+      "player2": "Cam Crabtree",
+      "starts_at": "2026-12-23 20:00"
     },
     {
       "round": 2,
       "pos": 28,
       "player1": "Luke Woodhouse",
-      "player2": "Man Lok Leung"
+      "player2": "Man Lok Leung",
+      "starts_at": "2026-12-23 13:30"
     },
     {
       "round": 2,
       "pos": 29,
       "player1": "Michael van Gerwen",
-      "player2": "Keane Barry"
+      "player2": "Keane Barry",
+      "starts_at": "2026-12-23 20:00"
     },
     {
       "round": 2,
       "pos": 30,
       "player1": "Ryan Joyce",
-      "player2": "Nitin Kumar"
+      "player2": "Nitin Kumar",
+      "starts_at": "2026-12-23 13:30"
     },
     {
       "round": 2,
       "pos": 31,
       "player1": "Wessel Nijman",
-      "player2": "Max Hopp"
+      "player2": "Max Hopp",
+      "starts_at": "2026-12-23 20:00"
     },
     {
       "round": 2,
       "pos": 32,
       "player1": "Damon Heta",
-      "player2": "Dave Chisnall"
+      "player2": "Dave Chisnall",
+      "starts_at": "2026-12-23 20:00"
     }
   ],
   "spieler": {
