@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-20T23:26:00+01:00",
+  "aktualisiert": "2026-12-20T23:56:00+01:00",
   "quellen": [
-    "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
-    "https://news.bet365.com/en-gb/article/confirmed-2027-world-darts-championship-draw-tournament-bracket-and-daily-schedule/2026113013032315476",
     "https://www.flashscore.co.uk/news/pdc-world-darts-championship-live-day-9-scores-highlights-updates/2FslhEV8/",
     "https://dartsnews.com/pdc/world-darts-championship-emotional-nathan-aspinall-honours-late-grandfather-after-career-best-display-as-nitin-kumar-hands-mike-de-decker-ally-pally-de-ja-vu",
     "https://www.alexandrapalace.com/blog/all-you-need-to-know-world-darts-championship/",
@@ -21,7 +19,9 @@
     "https://www.flashscore.com/match/darts/doets-kevin-I14LCcyQ/scuut-connor-Gn5sph7C/",
     "https://derstandard.de/story/3000000355255/beau-greaves-dreht-02-rueckstand-und-steht-in-runde-drei-der-darts-wm",
     "https://www.dartn.de/news/dart-wm-2027-greaves-schlaegt-clemens-mit-9-legs-in-folge/",
-    "https://dartscores.co.uk/"
+    "https://dartscores.co.uk/",
+    "https://www.flashscore.com/match/darts/evans-ricky-GA3fKcWh/wattimena-jermaine-0hcDtau6/",
+    "https://www.sportbible.com/darts/ricky-evans-jermaine-wattimena-world-darts-championship-426372-20261220"
   ],
   "rounds": [
     {
@@ -746,7 +746,9 @@
       "player1": "Jermaine Wattimena",
       "player2": "Ricky Evans",
       "starts_at": "2026-12-20 20:00",
-      "ca": "2026-12-20 23:15"
+      "ca": "2026-12-20 23:15",
+      "sets1": 3,
+      "sets2": 0
     },
     {
       "round": 2,
