@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-21T21:26:30+01:00",
+  "aktualisiert": "2026-12-21T22:35:00+01:00",
   "quellen": [
-    "https://ran.joyn.de/sports/darts/darts-wm/darts-wm2027-favorit-gilding-setzt-sich-durch-jungstar-drayton-in-der-dritten-runde-235421",
-    "https://www.lincsonline.co.uk/spalding/sport/williams-produces-impressive-performance-to-reach-next-round-9496360/",
     "https://africa.espn.com/darts/story/_/id/50838436/world-darts-championship-live-updates-beau-greaves-luke-littler",
     "https://www.flashscore.com/match/darts/doets-kevin-I14LCcyQ/scuut-connor-Gn5sph7C/",
     "https://derstandard.de/story/3000000355255/beau-greaves-dreht-02-rueckstand-und-steht-in-runde-drei-der-darts-wm",
@@ -21,7 +19,9 @@
     "https://dartsnews.com/pdc/live-world-darts-championship-rob-cross-returns-against-ricardo-pietreczko-as-charlie-manby-aims-to-continue-ally-pally-success",
     "https://www.flashscore.com/match/darts/cross-rob-zs8lbtNH/pietreczko-ricardo-MFLqi6fl/",
     "https://www.kicker.de/souveraener-schindler-meistert-auch-zweite-huerde-bei-der-darts-wm-1283464/artikel",
-    "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/12/darts-wm-2027-martin-schindler-stuermt-mit-spektakel-in-runde-drei"
+    "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/12/darts-wm-2027-martin-schindler-stuermt-mit-spektakel-in-runde-drei",
+    "https://www.islandecho.co.uk/joe-hunt-bows-out-of-world-darts-championship-after-thrilling-5-set-battle/",
+    "https://www.flashscore.com/match/darts/hunt-joe-bX9hv4f5/self-archie-z93lho2K/"
   ],
   "rounds": [
     {
@@ -806,7 +806,9 @@
       "player1": "Joe Hunt",
       "player2": "Archie Self",
       "starts_at": "2026-12-21 20:00",
-      "ca": "2026-12-21 21:15"
+      "ca": "2026-12-21 21:15",
+      "sets1": 2,
+      "sets2": 3
     },
     {
       "round": 2,
@@ -1088,7 +1090,8 @@
       "Scott Williams",
       "Chris Dobey",
       "Jonny Clayton",
-      "Ricky Evans", "Martin Schindler"
+      "Ricky Evans",
+      "Martin Schindler"
     ],
     "check_150": [
       "Mike De Decker"
