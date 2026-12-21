@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-21T17:26:48+01:00",
+  "aktualisiert": "2026-12-21T18:02:21+01:00",
   "quellen": [
-    "https://www.flashscore.co.za/match/darts/gilding-andrew-x2eT5hRq/muramatsu-haruki-6FrGsgyq/",
-    "https://news.bet365.com/en-gb/article/confirmed-world-darts-championship-second-round-matches-and-schedule/2026121809413187146",
     "https://www.live-darts.com/pdc-darts-news/pdc-world-championship/world-championship-26-27-schedule/",
     "https://www.dartn.de/news/dart-wm-2027-williams-besiegt-cullen-klar-auch-gilding-weiter/",
     "https://ran.joyn.de/sports/darts/darts-wm/darts-wm2027-favorit-gilding-setzt-sich-durch-jungstar-drayton-in-der-dritten-runde-235421",
@@ -21,7 +19,9 @@
     "https://przegladsportowy.onet.pl/dart/krzysztof-ratajski-zaczal-jak-maszyna-a-potem-niespodziewana-zmiana-na-ms/v2thj3l",
     "https://www.flashscore.co.uk/match/darts/perez-christian-zHu8QDyd/ratajski-krzysztof-jNZjSeIT/",
     "https://www.flashscore.com.gh/match/darts/gawlas-adam-GrlBDxKQ/manby-charlie-bPLltm0n/",
-    "https://sport.aktualne.cz/ostatni-sporty/sipkarska-senzace-pokracuje-gawlas-prepsal-ceske-maximum-na-mistrovstvi-sveta/r~aaa293fa821188c4542ed5ab660190ec/?lp=1"
+    "https://sport.aktualne.cz/ostatni-sporty/sipkarska-senzace-pokracuje-gawlas-prepsal-ceske-maximum-na-mistrovstvi-sveta/r~aaa293fa821188c4542ed5ab660190ec/?lp=1",
+    "https://dartsnews.com/pdc/live-world-darts-championship-rob-cross-returns-against-ricardo-pietreczko-as-charlie-manby-aims-to-continue-ally-pally-success",
+    "https://www.flashscore.com/match/darts/cross-rob-zs8lbtNH/pietreczko-ricardo-MFLqi6fl/"
   ],
   "rounds": [
     {
@@ -786,7 +786,9 @@
       "player1": "Rob Cross",
       "player2": "Ricardo Pietreczko",
       "starts_at": "2026-12-21 13:30",
-      "ca": "2026-12-21 16:45"
+      "ca": "2026-12-21 16:45",
+      "sets1": 3,
+      "sets2": 0
     },
     {
       "round": 2,
