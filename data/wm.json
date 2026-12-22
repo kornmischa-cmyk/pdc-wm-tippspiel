@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-22T22:27:00+01:00",
+  "aktualisiert": "2026-12-22T23:35:00+01:00",
   "quellen": [
-    "https://www.flashscore.com.gh/match/darts/gawlas-adam-GrlBDxKQ/manby-charlie-bPLltm0n/",
-    "https://www.flashscore.com/match/darts/cross-rob-zs8lbtNH/pietreczko-ricardo-MFLqi6fl/",
     "https://www.flashscore.com/match/darts/hunt-joe-bX9hv4f5/self-archie-z93lho2K/",
     "https://www.flashscore.de/news/pdc-world-darts-championship-darts-wm-2027-live-tracker-tag-11/8QaJCrpd/",
     "https://www.islandecho.co.uk/joe-hunt-bows-out-of-world-darts-championship-after-thrilling-5-set-battle/",
@@ -21,7 +19,9 @@
     "https://news.bet365.com/en-gb/article/dirk-van-duijvenbode-raymond-van-barneveld-match-stats/2026122219070210435",
     "https://www.vavel.com/en/more-sport/2026/12/22/1284874-dirk-van-duijvenbode-vs-raymond-van-barneveld-live-set-by-set-score-180s-and-world-darts-champi.html",
     "https://news.bet365.com/en-gb/article/gary-anderson-michael-smith-match-stats/2026122219101538590",
-    "https://ran.joyn.de/sports/darts/darts-wm/darts-wm-michael-smith-kassiert-heftige-abreibung-von-gary-anderson-lukas-wenig-ohne-chance-gegen-stephen-bunting-raymond-van-barneveld-in-runde3-236431"
+    "https://ran.joyn.de/sports/darts/darts-wm/darts-wm-michael-smith-kassiert-heftige-abreibung-von-gary-anderson-lukas-wenig-ohne-chance-gegen-stephen-bunting-raymond-van-barneveld-in-runde3-236431",
+    "https://dartsking.nl/nieuws/van-veen-met-tien-180s-naar-de-derde-ronde-van-het-wk-dan-ben-ik-een-hele-gevaarlijke-klant/",
+    "https://ukpulse.co.uk/news/van-veen-breezes-through-at-world-darts-championship"
   ],
   "rounds": [
     {
@@ -896,7 +896,9 @@
       "player1": "Gian van Veen",
       "player2": "Henry Coates",
       "starts_at": "2026-12-22 20:00",
-      "ca": "2026-12-22 22:15"
+      "ca": "2026-12-22 22:15",
+      "sets1": 3,
+      "sets2": 0
     },
     {
       "round": 2,
