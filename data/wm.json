@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-22T16:56:00+01:00",
+  "aktualisiert": "2026-12-22T17:57:00+01:00",
   "quellen": [
-    "https://dartsnews.com/pdc/world-darts-championship-two-days-after-career-best-display-nathan-aspinall-falls-to-callan-rydz-as-17-year-old-archie-self-wins-five-set-thriller",
-    "https://news.bet365.com/en-gb/article/luke-humphries-bradley-brooks-match-stats-former-champion-eases-to-victory/2026122121590321874",
     "https://nos.nl/liveblog/2644994-zonneveld-in-actie-tegen-nebrida-daarna-nog-vier-nederlanders",
     "https://przegladsportowy.onet.pl/dart/krzysztof-ratajski-zaczal-jak-maszyna-a-potem-niespodziewana-zmiana-na-ms/v2thj3l",
     "https://sport.aktualne.cz/ostatni-sporty/sipkarska-senzace-pokracuje-gawlas-prepsal-ceske-maximum-na-mistrovstvi-sveta/r~aaa293fa821188c4542ed5ab660190ec/?lp=1",
@@ -21,7 +19,9 @@
     "https://www.sport1.de/daten/darts-sport/pdc-darts-wm/live-ticker",
     "https://www.sport1.de/daten/darts-sport/pdc-darts-wm/spielplan",
     "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/12/darts-wm-2027-martin-schindler-stuermt-mit-spektakel-in-runde-drei",
-    "https://www.sportbible.com/darts/ricky-evans-jermaine-wattimena-world-darts-championship-426372-20261220"
+    "https://www.sportbible.com/darts/ricky-evans-jermaine-wattimena-world-darts-championship-426372-20261220",
+    "https://www.dartsactueel.nl/justin-hood-weer-te-sterk-voor-danny-noppert/",
+    "https://flashscore.de/news/pdc-world-darts-championship-darts-wm-2027-live-tracker-tag-12/CI8lc0I5"
   ],
   "rounds": [
     {
@@ -856,7 +856,9 @@
       "player1": "Danny Noppert",
       "player2": "Justin Hood",
       "starts_at": "2026-12-22 13:30",
-      "ca": "2026-12-22 15:45"
+      "ca": "2026-12-22 15:45",
+      "sets1": 1,
+      "sets2": 3
     },
     {
       "round": 2,
