@@ -1,27 +1,27 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-22T15:31:00+01:00",
+  "aktualisiert": "2026-12-22T16:56:00+01:00",
   "quellen": [
-    "https://www.sportbible.com/darts/ricky-evans-jermaine-wattimena-world-darts-championship-426372-20261220",
-    "https://www.sport1.de/daten/darts-sport/pdc-darts-wm/spielplan",
-    "https://www.flashscore.de/news/pdc-world-darts-championship-darts-wm-2027-live-tracker-tag-11/8QaJCrpd/",
-    "https://www.sport1.de/daten/darts-sport/pdc-darts-wm/live-ticker",
+    "https://dartsnews.com/pdc/world-darts-championship-two-days-after-career-best-display-nathan-aspinall-falls-to-callan-rydz-as-17-year-old-archie-self-wins-five-set-thriller",
+    "https://news.bet365.com/en-gb/article/luke-humphries-bradley-brooks-match-stats-former-champion-eases-to-victory/2026122121590321874",
+    "https://nos.nl/liveblog/2644994-zonneveld-in-actie-tegen-nebrida-daarna-nog-vier-nederlanders",
     "https://przegladsportowy.onet.pl/dart/krzysztof-ratajski-zaczal-jak-maszyna-a-potem-niespodziewana-zmiana-na-ms/v2thj3l",
-    "https://www.flashscore.co.uk/match/darts/perez-christian-zHu8QDyd/ratajski-krzysztof-jNZjSeIT/",
-    "https://www.flashscore.com.gh/match/darts/gawlas-adam-GrlBDxKQ/manby-charlie-bPLltm0n/",
     "https://sport.aktualne.cz/ostatni-sporty/sipkarska-senzace-pokracuje-gawlas-prepsal-ceske-maximum-na-mistrovstvi-sveta/r~aaa293fa821188c4542ed5ab660190ec/?lp=1",
-    "https://dartsnews.com/pdc/live-world-darts-championship-rob-cross-returns-against-ricardo-pietreczko-as-charlie-manby-aims-to-continue-ally-pally-success",
+    "https://sport.orf.at/stories/3166582",
+    "https://www.flashscore.co.uk/match/darts/perez-christian-zHu8QDyd/ratajski-krzysztof-jNZjSeIT/",
+    "https://www.flashscore.co.uk/news/darts-pdc-world-championship-world-darts-championship-day-12-live-suljovic-faces-gurney-bunting-in-action-later/K6S7fJnf/",
+    "https://www.flashscore.com.gh/match/darts/gawlas-adam-GrlBDxKQ/manby-charlie-bPLltm0n/",
     "https://www.flashscore.com/match/darts/cross-rob-zs8lbtNH/pietreczko-ricardo-MFLqi6fl/",
-    "https://www.kicker.de/souveraener-schindler-meistert-auch-zweite-huerde-bei-der-darts-wm-1283464/artikel",
-    "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/12/darts-wm-2027-martin-schindler-stuermt-mit-spektakel-in-runde-drei",
-    "https://www.islandecho.co.uk/joe-hunt-bows-out-of-world-darts-championship-after-thrilling-5-set-battle/",
     "https://www.flashscore.com/match/darts/hunt-joe-bX9hv4f5/self-archie-z93lho2K/",
     "https://www.flashscore.de/news/pdc-world-darts-championship-darts-wm-2027-live-tracker-tag-11/8QaJCrpd/",
-    "https://news.bet365.com/en-gb/article/luke-humphries-bradley-brooks-match-stats-former-champion-eases-to-victory/2026122121590321874",
-    "https://dartsnews.com/pdc/world-darts-championship-two-days-after-career-best-display-nathan-aspinall-falls-to-callan-rydz-as-17-year-old-archie-self-wins-five-set-thriller",
+    "https://www.islandecho.co.uk/joe-hunt-bows-out-of-world-darts-championship-after-thrilling-5-set-battle/",
+    "https://www.kicker.de/souveraener-schindler-meistert-auch-zweite-huerde-bei-der-darts-wm-1283464/artikel",
     "https://www.newsy-today.com/archie-self-advances-third-round-pdc-world-darts-championship/",
-    "https://nos.nl/liveblog/2644994-zonneveld-in-actie-tegen-nebrida-daarna-nog-vier-nederlanders",
-    "https://sport.orf.at/stories/3166582"
+    "https://www.omroepbrabant.nl/nieuws/6040407/zonneveld-bijt-door-en-plaatst-zich-na-zware-strijd-voor-derde-ronde-op-wk",
+    "https://www.sport1.de/daten/darts-sport/pdc-darts-wm/live-ticker",
+    "https://www.sport1.de/daten/darts-sport/pdc-darts-wm/spielplan",
+    "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/12/darts-wm-2027-martin-schindler-stuermt-mit-spektakel-in-runde-drei",
+    "https://www.sportbible.com/darts/ricky-evans-jermaine-wattimena-world-darts-championship-426372-20261220"
   ],
   "rounds": [
     {
@@ -846,7 +846,9 @@
       "player1": "Niels Zonneveld",
       "player2": "Paolo Nebrida",
       "starts_at": "2026-12-22 13:30",
-      "ca": "2026-12-22 14:45"
+      "ca": "2026-12-22 14:45",
+      "sets1": 3,
+      "sets2": 2
     },
     {
       "round": 2,
