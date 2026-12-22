@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-22T23:35:00+01:00",
+  "aktualisiert": "2026-12-23T00:35:00+01:00",
   "quellen": [
-    "https://www.flashscore.com/match/darts/hunt-joe-bX9hv4f5/self-archie-z93lho2K/",
-    "https://www.flashscore.de/news/pdc-world-darts-championship-darts-wm-2027-live-tracker-tag-11/8QaJCrpd/",
     "https://www.islandecho.co.uk/joe-hunt-bows-out-of-world-darts-championship-after-thrilling-5-set-battle/",
     "https://www.kicker.de/souveraener-schindler-meistert-auch-zweite-huerde-bei-der-darts-wm-1283464/artikel",
     "https://www.newsy-today.com/archie-self-advances-third-round-pdc-world-darts-championship/",
@@ -21,7 +19,9 @@
     "https://news.bet365.com/en-gb/article/gary-anderson-michael-smith-match-stats/2026122219101538590",
     "https://ran.joyn.de/sports/darts/darts-wm/darts-wm-michael-smith-kassiert-heftige-abreibung-von-gary-anderson-lukas-wenig-ohne-chance-gegen-stephen-bunting-raymond-van-barneveld-in-runde3-236431",
     "https://dartsking.nl/nieuws/van-veen-met-tien-180s-naar-de-derde-ronde-van-het-wk-dan-ben-ik-een-hele-gevaarlijke-klant/",
-    "https://ukpulse.co.uk/news/van-veen-breezes-through-at-world-darts-championship"
+    "https://ukpulse.co.uk/news/van-veen-breezes-through-at-world-darts-championship",
+    "https://dartsnews.com/pdc/world-darts-championship-gary-anderson-and-raymond-van-barneveld-give-darts-old-guard-a-night-to-savour-as-ross-smith-and-van-veen-make-statement-ally-pally-wins",
+    "https://dartsplanet.tv/2027-world-darts-championship-day-12-gary-anderson"
   ],
   "rounds": [
     {
@@ -906,7 +906,9 @@
       "player1": "Ross Smith",
       "player2": "Rob Owen",
       "starts_at": "2026-12-22 20:00",
-      "ca": "2026-12-22 23:15"
+      "ca": "2026-12-22 23:15",
+      "sets1": 3,
+      "sets2": 1
     },
     {
       "round": 2,
