@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-22T18:27:00+01:00",
+  "aktualisiert": "2026-12-22T21:35:00+01:00",
   "quellen": [
-    "https://sport.aktualne.cz/ostatni-sporty/sipkarska-senzace-pokracuje-gawlas-prepsal-ceske-maximum-na-mistrovstvi-sveta/r~aaa293fa821188c4542ed5ab660190ec/?lp=1",
-    "https://sport.orf.at/stories/3166582",
     "https://www.flashscore.co.uk/match/darts/perez-christian-zHu8QDyd/ratajski-krzysztof-jNZjSeIT/",
     "https://www.flashscore.co.uk/news/darts-pdc-world-championship-world-darts-championship-day-12-live-suljovic-faces-gurney-bunting-in-action-later/K6S7fJnf/",
     "https://www.flashscore.com.gh/match/darts/gawlas-adam-GrlBDxKQ/manby-charlie-bPLltm0n/",
@@ -21,7 +19,9 @@
     "https://www.dartsactueel.nl/justin-hood-weer-te-sterk-voor-danny-noppert/",
     "https://flashscore.de/news/pdc-world-darts-championship-darts-wm-2027-live-tracker-tag-12/CI8lc0I5",
     "https://www.flashscore.com/match/darts/bunting-stephen-xANKMtPG/wenig-lukas-dWKiF6Pi/",
-    "https://www.dartn.de/news/dart-wm-2027-bunting-schlaegt-wenig-suljovic-verspielt-fuehrung/"
+    "https://www.dartn.de/news/dart-wm-2027-bunting-schlaegt-wenig-suljovic-verspielt-fuehrung/",
+    "https://news.bet365.com/en-gb/article/dirk-van-duijvenbode-raymond-van-barneveld-match-stats/2026122219070210435",
+    "https://www.vavel.com/en/more-sport/2026/12/22/1284874-dirk-van-duijvenbode-vs-raymond-van-barneveld-live-set-by-set-score-180s-and-world-darts-champi.html"
   ],
   "rounds": [
     {
@@ -876,7 +876,9 @@
       "player1": "Dirk van Duijvenbode",
       "player2": "Raymond van Barneveld",
       "starts_at": "2026-12-22 20:00",
-      "ca": "2026-12-22 20:15"
+      "ca": "2026-12-22 20:15",
+      "sets1": 1,
+      "sets2": 3
     },
     {
       "round": 2,
