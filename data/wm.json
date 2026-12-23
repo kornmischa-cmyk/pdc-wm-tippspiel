@@ -1,11 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-23T21:26:00+01:00",
+  "aktualisiert": "2026-12-23T22:56:00+01:00",
   "quellen": [
-    "https://news.bet365.com/en-gb/article/dirk-van-duijvenbode-raymond-van-barneveld-match-stats/2026122219070210435",
-    "https://news.bet365.com/en-gb/article/gary-anderson-michael-smith-match-stats/2026122219101538590",
-    "https://ran.joyn.de/sports/darts/darts-wm/darts-wm-michael-smith-kassiert-heftige-abreibung-von-gary-anderson-lukas-wenig-ohne-chance-gegen-stephen-bunting-raymond-van-barneveld-in-runde3-236431",
-    "https://ran.joyn.de/sports/darts/darts-wm/darts-wm-niko-springer-folgt-martin-schindler-in-runde-drei-236850",
     "https://ukpulse.co.uk/news/van-veen-breezes-through-at-world-darts-championship",
     "https://www.dartn.de/news/dart-wm-2027-bunting-schlaegt-wenig-suljovic-verspielt-fuehrung/",
     "https://www.dartsactueel.nl/justin-hood-weer-te-sterk-voor-danny-noppert/",
@@ -21,7 +17,11 @@
     "https://dartsnews.com/pdc/live-world-darts-championship-raymond-smith-and-nitin-kumar-return-to-ally-pally-as-niko-springer-and-luke-woodhouse-headline",
     "https://www.flashscore.co.za/news/darts-pdc-world-championship-soutar-wins-smith-scrap-as-woodhouse-dumped-out-of-world-darts-championship/4luQY8pn/",
     "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/12/darts-wm-ueberragend-starker-hopp-deklassiert-nijman",
-    "https://www.kicker.at/baerenstarker-auftritt-hopp-deklassiert-den-nervoesen-favoriten-nijman-1283961/artikel"
+    "https://www.kicker.at/baerenstarker-auftritt-hopp-deklassiert-den-nervoesen-favoriten-nijman-1283961/artikel",
+    "https://www.wellington-today.co.uk/sport/darts/london-somerset-darts-1369014",
+    "https://dave.sport/news/cam-crabtree-ryan-searle-world-darts-result/",
+    "https://omroepbrabant.nl/nieuws/6040711/van-gerwen-klopt-barry-en-keert-na-kerstdagen-terug-op-wk-darts",
+    "https://www.flashscore.co.uk/match/darts/barry-keane-Ycu2Oplg/van-gerwen-michael-SU4UkKsm/"
   ],
   "rounds": [
     {
@@ -936,7 +936,9 @@
       "player1": "Ryan Searle",
       "player2": "Cam Crabtree",
       "starts_at": "2026-12-23 20:00",
-      "ca": "2026-12-23 21:15"
+      "ca": "2026-12-23 21:15",
+      "sets1": 1,
+      "sets2": 3
     },
     {
       "round": 2,
@@ -954,7 +956,9 @@
       "player1": "Michael van Gerwen",
       "player2": "Keane Barry",
       "starts_at": "2026-12-23 20:00",
-      "ca": "2026-12-23 22:15"
+      "ca": "2026-12-23 22:15",
+      "sets1": 3,
+      "sets2": 1
     },
     {
       "round": 2,
