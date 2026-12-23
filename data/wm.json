@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-23T17:56:00+01:00",
+  "aktualisiert": "2026-12-23T18:56:00+01:00",
   "quellen": [
-    "https://dartsnews.com/pdc/world-darts-championship-gary-anderson-and-raymond-van-barneveld-give-darts-old-guard-a-night-to-savour-as-ross-smith-and-van-veen-make-statement-ally-pally-wins",
-    "https://dartsplanet.tv/2027-world-darts-championship-day-12-gary-anderson",
     "https://dave.sport/news/wednesday-darts-results-23-december-2026/",
     "https://flashscore.de/news/pdc-world-darts-championship-darts-wm-2027-live-tracker-tag-12/CI8lc0I5",
     "https://news.bet365.com/en-gb/article/dirk-van-duijvenbode-raymond-van-barneveld-match-stats/2026122219070210435",
@@ -21,7 +19,9 @@
     "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/12/darts-wm-2027-martin-schindler-stuermt-mit-spektakel-in-runde-drei",
     "https://www.sportbible.com/darts/ricky-evans-jermaine-wattimena-world-darts-championship-426372-20261220",
     "https://www.vavel.com/en/more-sport/2026/12/22/1284874-dirk-van-duijvenbode-vs-raymond-van-barneveld-live-set-by-set-score-180s-and-world-darts-champi.html",
-    "https://www.volksstimme.de/panorama/springer-folgt-schindler-meenzer-bub-bei-wm-in-runde-drei-4379083"
+    "https://www.volksstimme.de/panorama/springer-folgt-schindler-meenzer-bub-bei-wm-in-runde-drei-4379083",
+    "https://dartsnews.com/pdc/live-world-darts-championship-raymond-smith-and-nitin-kumar-return-to-ally-pally-as-niko-springer-and-luke-woodhouse-headline",
+    "https://www.flashscore.co.za/news/darts-pdc-world-championship-soutar-wins-smith-scrap-as-woodhouse-dumped-out-of-world-darts-championship/4luQY8pn/"
   ],
   "rounds": [
     {
@@ -944,7 +944,9 @@
       "player1": "Luke Woodhouse",
       "player2": "Man Lok Leung",
       "starts_at": "2026-12-23 13:30",
-      "ca": "2026-12-23 16:45"
+      "ca": "2026-12-23 16:45",
+      "sets1": 2,
+      "sets2": 3
     },
     {
       "round": 2,
