@@ -1,27 +1,27 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-23T17:40:00+01:00",
+  "aktualisiert": "2026-12-23T17:56:00+01:00",
   "quellen": [
+    "https://dartsnews.com/pdc/world-darts-championship-gary-anderson-and-raymond-van-barneveld-give-darts-old-guard-a-night-to-savour-as-ross-smith-and-van-veen-make-statement-ally-pally-wins",
+    "https://dartsplanet.tv/2027-world-darts-championship-day-12-gary-anderson",
+    "https://dave.sport/news/wednesday-darts-results-23-december-2026/",
+    "https://flashscore.de/news/pdc-world-darts-championship-darts-wm-2027-live-tracker-tag-12/CI8lc0I5",
+    "https://news.bet365.com/en-gb/article/dirk-van-duijvenbode-raymond-van-barneveld-match-stats/2026122219070210435",
+    "https://news.bet365.com/en-gb/article/gary-anderson-michael-smith-match-stats/2026122219101538590",
+    "https://ran.joyn.de/sports/darts/darts-wm/darts-wm-michael-smith-kassiert-heftige-abreibung-von-gary-anderson-lukas-wenig-ohne-chance-gegen-stephen-bunting-raymond-van-barneveld-in-runde3-236431",
+    "https://ran.joyn.de/sports/darts/darts-wm/darts-wm-niko-springer-folgt-martin-schindler-in-runde-drei-236850",
+    "https://ukpulse.co.uk/news/van-veen-breezes-through-at-world-darts-championship",
+    "https://www.dartn.de/news/dart-wm-2027-bunting-schlaegt-wenig-suljovic-verspielt-fuehrung/",
+    "https://www.dartsactueel.nl/justin-hood-weer-te-sterk-voor-danny-noppert/",
+    "https://www.flashscore.co.uk/match/darts/joyce-ryan-tYs5VMm6/kumar-nitan-v9cfloZD/",
+    "https://www.flashscore.com/match/darts/bunting-stephen-xANKMtPG/wenig-lukas-dWKiF6Pi/",
+    "https://www.flashscoreusa.com/game/darts/smith-raymond-pvhgBhO5/soutar-alan-0lKCTRWo/",
     "https://www.sport1.de/daten/darts-sport/pdc-darts-wm/live-ticker",
     "https://www.sport1.de/daten/darts-sport/pdc-darts-wm/spielplan",
     "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/12/darts-wm-2027-martin-schindler-stuermt-mit-spektakel-in-runde-drei",
     "https://www.sportbible.com/darts/ricky-evans-jermaine-wattimena-world-darts-championship-426372-20261220",
-    "https://www.dartsactueel.nl/justin-hood-weer-te-sterk-voor-danny-noppert/",
-    "https://flashscore.de/news/pdc-world-darts-championship-darts-wm-2027-live-tracker-tag-12/CI8lc0I5",
-    "https://www.flashscore.com/match/darts/bunting-stephen-xANKMtPG/wenig-lukas-dWKiF6Pi/",
-    "https://www.dartn.de/news/dart-wm-2027-bunting-schlaegt-wenig-suljovic-verspielt-fuehrung/",
-    "https://news.bet365.com/en-gb/article/dirk-van-duijvenbode-raymond-van-barneveld-match-stats/2026122219070210435",
     "https://www.vavel.com/en/more-sport/2026/12/22/1284874-dirk-van-duijvenbode-vs-raymond-van-barneveld-live-set-by-set-score-180s-and-world-darts-champi.html",
-    "https://news.bet365.com/en-gb/article/gary-anderson-michael-smith-match-stats/2026122219101538590",
-    "https://ran.joyn.de/sports/darts/darts-wm/darts-wm-michael-smith-kassiert-heftige-abreibung-von-gary-anderson-lukas-wenig-ohne-chance-gegen-stephen-bunting-raymond-van-barneveld-in-runde3-236431",
-    "https://dartsking.nl/nieuws/van-veen-met-tien-180s-naar-de-derde-ronde-van-het-wk-dan-ben-ik-een-hele-gevaarlijke-klant/",
-    "https://ukpulse.co.uk/news/van-veen-breezes-through-at-world-darts-championship",
-    "https://dartsnews.com/pdc/world-darts-championship-gary-anderson-and-raymond-van-barneveld-give-darts-old-guard-a-night-to-savour-as-ross-smith-and-van-veen-make-statement-ally-pally-wins",
-    "https://dartsplanet.tv/2027-world-darts-championship-day-12-gary-anderson",
-    "https://ran.joyn.de/sports/darts/darts-wm/darts-wm-niko-springer-folgt-martin-schindler-in-runde-drei-236850",
-    "https://www.volksstimme.de/panorama/springer-folgt-schindler-meenzer-bub-bei-wm-in-runde-drei-4379083",
-    "https://www.flashscore.co.uk/match/darts/joyce-ryan-tYs5VMm6/kumar-nitan-v9cfloZD/",
-    "https://dartsnews.com/pdc/pdc-world-darts-championship-2027-results-schedule-draw-and-format"
+    "https://www.volksstimme.de/panorama/springer-folgt-schindler-meenzer-bub-bei-wm-in-runde-drei-4379083"
   ],
   "rounds": [
     {
@@ -916,7 +916,9 @@
       "player1": "Raymond Smith",
       "player2": "Alan Soutar",
       "starts_at": "2026-12-23 13:30",
-      "ca": "2026-12-23 15:45"
+      "ca": "2026-12-23 15:45",
+      "sets1": 2,
+      "sets2": 3
     },
     {
       "round": 2,
