@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-23T22:56:00+01:00",
+  "aktualisiert": "2026-12-23T23:56:00+01:00",
   "quellen": [
-    "https://ukpulse.co.uk/news/van-veen-breezes-through-at-world-darts-championship",
-    "https://www.dartn.de/news/dart-wm-2027-bunting-schlaegt-wenig-suljovic-verspielt-fuehrung/",
     "https://www.dartsactueel.nl/justin-hood-weer-te-sterk-voor-danny-noppert/",
     "https://www.flashscore.co.uk/match/darts/joyce-ryan-tYs5VMm6/kumar-nitan-v9cfloZD/",
     "https://www.flashscore.com/match/darts/bunting-stephen-xANKMtPG/wenig-lukas-dWKiF6Pi/",
@@ -21,7 +19,9 @@
     "https://www.wellington-today.co.uk/sport/darts/london-somerset-darts-1369014",
     "https://dave.sport/news/cam-crabtree-ryan-searle-world-darts-result/",
     "https://omroepbrabant.nl/nieuws/6040711/van-gerwen-klopt-barry-en-keert-na-kerstdagen-terug-op-wk-darts",
-    "https://www.flashscore.co.uk/match/darts/barry-keane-Ycu2Oplg/van-gerwen-michael-SU4UkKsm/"
+    "https://www.flashscore.co.uk/match/darts/barry-keane-Ycu2Oplg/van-gerwen-michael-SU4UkKsm/",
+    "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
+    "https://www.flashscore.com/match/darts/chisnall-dave-vRDFv29c/heta-damon-GYfQQCI6/"
   ],
   "rounds": [
     {
@@ -986,7 +986,9 @@
       "player1": "Damon Heta",
       "player2": "Dave Chisnall",
       "starts_at": "2026-12-23 20:00",
-      "ca": "2026-12-23 23:15"
+      "ca": "2026-12-23 23:15",
+      "sets1": 1,
+      "sets2": 3
     }
   ],
   "spieler": {
