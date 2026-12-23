@@ -1,8 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-23T15:00:00+01:00",
+  "aktualisiert": "2026-12-23T17:40:00+01:00",
   "quellen": [
-    "https://www.omroepbrabant.nl/nieuws/6040407/zonneveld-bijt-door-en-plaatst-zich-na-zware-strijd-voor-derde-ronde-op-wk",
     "https://www.sport1.de/daten/darts-sport/pdc-darts-wm/live-ticker",
     "https://www.sport1.de/daten/darts-sport/pdc-darts-wm/spielplan",
     "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/12/darts-wm-2027-martin-schindler-stuermt-mit-spektakel-in-runde-drei",
@@ -21,6 +20,7 @@
     "https://dartsplanet.tv/2027-world-darts-championship-day-12-gary-anderson",
     "https://ran.joyn.de/sports/darts/darts-wm/darts-wm-niko-springer-folgt-martin-schindler-in-runde-drei-236850",
     "https://www.volksstimme.de/panorama/springer-folgt-schindler-meenzer-bub-bei-wm-in-runde-drei-4379083",
+    "https://www.flashscore.co.uk/match/darts/joyce-ryan-tYs5VMm6/kumar-nitan-v9cfloZD/",
     "https://dartsnews.com/pdc/pdc-world-darts-championship-2027-results-schedule-draw-and-format"
   ],
   "rounds": [
@@ -958,7 +958,9 @@
       "player1": "Ryan Joyce",
       "player2": "Nitin Kumar",
       "starts_at": "2026-12-23 13:30",
-      "ca": "2026-12-23 14:45"
+      "ca": "2026-12-23 14:45",
+      "sets1": 3,
+      "sets2": 0
     },
     {
       "round": 2,
