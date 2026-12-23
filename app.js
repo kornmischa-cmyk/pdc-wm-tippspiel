@@ -164,6 +164,29 @@
     }
     return data;
   }
+  // Funktionen, die Zeilen liefern, kappt Supabase bei max_rows (Standard 1000).
+  // get_public_tips liegt seit dem 23.12. darüber, dann fehlten die Tipps der
+  // Spiele mit den höchsten IDs. Deshalb seitenweise holen, bis nichts mehr kommt.
+  // Sortiert nach match_id und player_id, damit sich die Seiten nicht überschneiden.
+  async function rpcAll(fn, args = {}) {
+    const PAGE = 1000;
+    const out = [];
+    for (let from = 0, n = 0; n < 100; n++) {
+      const { data, error } = await db.rpc(fn, args)
+        .order('match_id', { ascending: true }).order('player_id', { ascending: true })
+        .range(from, from + PAGE - 1);
+      if (error) {
+        const e = new Error(error.message);
+        if (error.message === 'team_code') e.code = 'team_code';
+        throw e;
+      }
+      const rows = Array.isArray(data) ? data : [];
+      if (!rows.length) break;
+      out.push(...rows);
+      from += rows.length;
+    }
+    return out;
+  }
   const auth = () => ({ p_player: state.session.id, p_pin: state.session.pin });
   const team = () => ({ p_code: state.teamCode });
 
@@ -215,7 +238,7 @@
       db.from('rounds').select('*'),
       db.from('matches').select('*'),
       rpc('leaderboard', team()),
-      rpc('get_public_tips', team()),
+      rpcAll('get_public_tips', team()),
       rpc('list_players', team()),
       loadFileData(),
       rpc('get_bonus', team()).catch(() => null)
