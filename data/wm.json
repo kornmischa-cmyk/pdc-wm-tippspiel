@@ -1,8 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-23T23:56:00+01:00",
+  "aktualisiert": "2026-12-24T00:35:00+01:00",
   "quellen": [
-    "https://www.dartsactueel.nl/justin-hood-weer-te-sterk-voor-danny-noppert/",
     "https://www.flashscore.co.uk/match/darts/joyce-ryan-tYs5VMm6/kumar-nitan-v9cfloZD/",
     "https://www.flashscore.com/match/darts/bunting-stephen-xANKMtPG/wenig-lukas-dWKiF6Pi/",
     "https://www.flashscoreusa.com/game/darts/smith-raymond-pvhgBhO5/soutar-alan-0lKCTRWo/",
@@ -21,7 +20,8 @@
     "https://omroepbrabant.nl/nieuws/6040711/van-gerwen-klopt-barry-en-keert-na-kerstdagen-terug-op-wk-darts",
     "https://www.flashscore.co.uk/match/darts/barry-keane-Ycu2Oplg/van-gerwen-michael-SU4UkKsm/",
     "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
-    "https://www.flashscore.com/match/darts/chisnall-dave-vRDFv29c/heta-damon-GYfQQCI6/"
+    "https://www.flashscore.com/match/darts/chisnall-dave-vRDFv29c/heta-damon-GYfQQCI6/",
+    "https://news.bet365.com/en-gb/article/confirmed-world-darts-championship-third-round-matches-and-schedule/2026122314050706799"
   ],
   "rounds": [
     {
@@ -989,6 +989,102 @@
       "ca": "2026-12-23 23:15",
       "sets1": 1,
       "sets2": 3
+    },
+    {
+      "round": 3,
+      "pos": 1,
+      "player1": "Luke Littler",
+      "player2": "Scott Williams"
+    },
+    {
+      "round": 3,
+      "pos": 2,
+      "player1": "Cor Dekker",
+      "player2": "Kevin Doets"
+    },
+    {
+      "round": 3,
+      "pos": 3,
+      "player1": "Beau Greaves",
+      "player2": "Jack Drayton"
+    },
+    {
+      "round": 3,
+      "pos": 4,
+      "player1": "Callan Rydz",
+      "player2": "Rob Cross"
+    },
+    {
+      "round": 3,
+      "pos": 5,
+      "player1": "Luke Humphries",
+      "player2": "Ritchie Edhouse"
+    },
+    {
+      "round": 3,
+      "pos": 6,
+      "player1": "Adam Gawlas",
+      "player2": "Jermaine Wattimena"
+    },
+    {
+      "round": 3,
+      "pos": 7,
+      "player1": "Archie Self",
+      "player2": "Andrew Gilding"
+    },
+    {
+      "round": 3,
+      "pos": 8,
+      "player1": "Martin Schindler",
+      "player2": "Krzysztof Ratajski"
+    },
+    {
+      "round": 3,
+      "pos": 9,
+      "player1": "Gian van Veen",
+      "player2": "Daryl Gurney"
+    },
+    {
+      "round": 3,
+      "pos": 10,
+      "player1": "Justin Hood",
+      "player2": "Gary Anderson"
+    },
+    {
+      "round": 3,
+      "pos": 11,
+      "player1": "Ross Smith",
+      "player2": "Niels Zonneveld"
+    },
+    {
+      "round": 3,
+      "pos": 12,
+      "player1": "Stephen Bunting",
+      "player2": "Raymond van Barneveld"
+    },
+    {
+      "round": 3,
+      "pos": 13,
+      "player1": "Alan Soutar",
+      "player2": "Niko Springer"
+    },
+    {
+      "round": 3,
+      "pos": 14,
+      "player1": "Cam Crabtree",
+      "player2": "Man Lok Leung"
+    },
+    {
+      "round": 3,
+      "pos": 15,
+      "player1": "Michael van Gerwen",
+      "player2": "Ryan Joyce"
+    },
+    {
+      "round": 3,
+      "pos": 16,
+      "player1": "Max Hopp",
+      "player2": "Dave Chisnall"
     }
   ],
   "spieler": {
