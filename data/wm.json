@@ -1,10 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-24T00:35:00+01:00",
+  "aktualisiert": "2026-12-24T10:40:00+01:00",
   "quellen": [
-    "https://www.flashscore.co.uk/match/darts/joyce-ryan-tYs5VMm6/kumar-nitan-v9cfloZD/",
-    "https://www.flashscore.com/match/darts/bunting-stephen-xANKMtPG/wenig-lukas-dWKiF6Pi/",
-    "https://www.flashscoreusa.com/game/darts/smith-raymond-pvhgBhO5/soutar-alan-0lKCTRWo/",
     "https://www.sport1.de/daten/darts-sport/pdc-darts-wm/live-ticker",
     "https://www.sport1.de/daten/darts-sport/pdc-darts-wm/spielplan",
     "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/12/darts-wm-2027-martin-schindler-stuermt-mit-spektakel-in-runde-drei",
@@ -21,7 +18,10 @@
     "https://www.flashscore.co.uk/match/darts/barry-keane-Ycu2Oplg/van-gerwen-michael-SU4UkKsm/",
     "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
     "https://www.flashscore.com/match/darts/chisnall-dave-vRDFv29c/heta-damon-GYfQQCI6/",
-    "https://news.bet365.com/en-gb/article/confirmed-world-darts-championship-third-round-matches-and-schedule/2026122314050706799"
+    "https://news.bet365.com/en-gb/article/confirmed-world-darts-championship-third-round-matches-and-schedule/2026122314050706799",
+    "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
+    "https://www.t-online.de/sport/mehr-sport/darts/id_101549218/darts-wm-2027-spielplan-alle-matches-krohne-raus-dann-spielt-schindler.html",
+    "https://www.darts1.de/dart-wm/dart-wm-startzeiten.php"
   ],
   "rounds": [
     {
@@ -994,97 +994,113 @@
       "round": 3,
       "pos": 1,
       "player1": "Luke Littler",
-      "player2": "Scott Williams"
+      "player2": "Scott Williams",
+      "starts_at": "2026-12-27 20:00"
     },
     {
       "round": 3,
       "pos": 2,
       "player1": "Cor Dekker",
-      "player2": "Kevin Doets"
+      "player2": "Kevin Doets",
+      "starts_at": "2026-12-27 13:30"
     },
     {
       "round": 3,
       "pos": 3,
       "player1": "Beau Greaves",
-      "player2": "Jack Drayton"
+      "player2": "Jack Drayton",
+      "starts_at": "2026-12-27 20:00"
     },
     {
       "round": 3,
       "pos": 4,
       "player1": "Callan Rydz",
-      "player2": "Rob Cross"
+      "player2": "Rob Cross",
+      "starts_at": "2026-12-27 13:30"
     },
     {
       "round": 3,
       "pos": 5,
       "player1": "Luke Humphries",
-      "player2": "Ritchie Edhouse"
+      "player2": "Ritchie Edhouse",
+      "starts_at": "2026-12-28 20:00"
     },
     {
       "round": 3,
       "pos": 6,
       "player1": "Adam Gawlas",
-      "player2": "Jermaine Wattimena"
+      "player2": "Jermaine Wattimena",
+      "starts_at": "2026-12-27 13:30"
     },
     {
       "round": 3,
       "pos": 7,
       "player1": "Archie Self",
-      "player2": "Andrew Gilding"
+      "player2": "Andrew Gilding",
+      "starts_at": "2026-12-28 13:30"
     },
     {
       "round": 3,
       "pos": 8,
       "player1": "Martin Schindler",
-      "player2": "Krzysztof Ratajski"
+      "player2": "Krzysztof Ratajski",
+      "starts_at": "2026-12-27 20:00"
     },
     {
       "round": 3,
       "pos": 9,
       "player1": "Gian van Veen",
-      "player2": "Daryl Gurney"
+      "player2": "Daryl Gurney",
+      "starts_at": "2026-12-28 20:00"
     },
     {
       "round": 3,
       "pos": 10,
       "player1": "Justin Hood",
-      "player2": "Gary Anderson"
+      "player2": "Gary Anderson",
+      "starts_at": "2026-12-28 13:30"
     },
     {
       "round": 3,
       "pos": 11,
       "player1": "Ross Smith",
-      "player2": "Niels Zonneveld"
+      "player2": "Niels Zonneveld",
+      "starts_at": "2026-12-28 20:00"
     },
     {
       "round": 3,
       "pos": 12,
       "player1": "Stephen Bunting",
-      "player2": "Raymond van Barneveld"
+      "player2": "Raymond van Barneveld",
+      "starts_at": "2026-12-29 13:30"
     },
     {
       "round": 3,
       "pos": 13,
       "player1": "Alan Soutar",
-      "player2": "Niko Springer"
+      "player2": "Niko Springer",
+      "starts_at": "2026-12-28 13:30"
     },
     {
       "round": 3,
       "pos": 14,
       "player1": "Cam Crabtree",
-      "player2": "Man Lok Leung"
+      "player2": "Man Lok Leung",
+      "starts_at": "2026-12-29 13:30"
     },
     {
       "round": 3,
       "pos": 15,
       "player1": "Michael van Gerwen",
-      "player2": "Ryan Joyce"
+      "player2": "Ryan Joyce",
+      "starts_at": "2026-12-29 20:00"
     },
     {
       "round": 3,
       "pos": 16,
       "player1": "Max Hopp",
-      "player2": "Dave Chisnall"
+      "player2": "Dave Chisnall",
+      "starts_at": "2026-12-29 13:30"
     }
   ],
   "spieler": {
