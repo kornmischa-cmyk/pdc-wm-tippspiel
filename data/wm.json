@@ -1,6 +1,6 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-24T10:40:00+01:00",
+  "aktualisiert": "2026-12-26T08:15:00+01:00",
   "quellen": [
     "https://www.sport1.de/daten/darts-sport/pdc-darts-wm/live-ticker",
     "https://www.sport1.de/daten/darts-sport/pdc-darts-wm/spielplan",
@@ -995,112 +995,128 @@
       "pos": 1,
       "player1": "Luke Littler",
       "player2": "Scott Williams",
-      "starts_at": "2026-12-27 20:00"
+      "starts_at": "2026-12-27 20:00",
+      "ca": "2026-12-27 23:15"
     },
     {
       "round": 3,
       "pos": 2,
       "player1": "Cor Dekker",
       "player2": "Kevin Doets",
-      "starts_at": "2026-12-27 13:30"
+      "starts_at": "2026-12-27 13:30",
+      "ca": "2026-12-27 15:15"
     },
     {
       "round": 3,
       "pos": 3,
       "player1": "Beau Greaves",
       "player2": "Jack Drayton",
-      "starts_at": "2026-12-27 20:00"
+      "starts_at": "2026-12-27 20:00",
+      "ca": "2026-12-27 21:45"
     },
     {
       "round": 3,
       "pos": 4,
       "player1": "Callan Rydz",
       "player2": "Rob Cross",
-      "starts_at": "2026-12-27 13:30"
+      "starts_at": "2026-12-27 13:30",
+      "ca": "2026-12-27 16:45"
     },
     {
       "round": 3,
       "pos": 5,
       "player1": "Luke Humphries",
       "player2": "Ritchie Edhouse",
-      "starts_at": "2026-12-28 20:00"
+      "starts_at": "2026-12-28 20:00",
+      "ca": "2026-12-28 21:45"
     },
     {
       "round": 3,
       "pos": 6,
       "player1": "Adam Gawlas",
       "player2": "Jermaine Wattimena",
-      "starts_at": "2026-12-27 13:30"
+      "starts_at": "2026-12-27 13:30",
+      "ca": "2026-12-27 13:45"
     },
     {
       "round": 3,
       "pos": 7,
       "player1": "Archie Self",
       "player2": "Andrew Gilding",
-      "starts_at": "2026-12-28 13:30"
+      "starts_at": "2026-12-28 13:30",
+      "ca": "2026-12-28 15:15"
     },
     {
       "round": 3,
       "pos": 8,
       "player1": "Martin Schindler",
       "player2": "Krzysztof Ratajski",
-      "starts_at": "2026-12-27 20:00"
+      "starts_at": "2026-12-27 20:00",
+      "ca": "2026-12-27 20:15"
     },
     {
       "round": 3,
       "pos": 9,
       "player1": "Gian van Veen",
       "player2": "Daryl Gurney",
-      "starts_at": "2026-12-28 20:00"
+      "starts_at": "2026-12-28 20:00",
+      "ca": "2026-12-28 23:15"
     },
     {
       "round": 3,
       "pos": 10,
       "player1": "Justin Hood",
       "player2": "Gary Anderson",
-      "starts_at": "2026-12-28 13:30"
+      "starts_at": "2026-12-28 13:30",
+      "ca": "2026-12-28 16:45"
     },
     {
       "round": 3,
       "pos": 11,
       "player1": "Ross Smith",
       "player2": "Niels Zonneveld",
-      "starts_at": "2026-12-28 20:00"
+      "starts_at": "2026-12-28 20:00",
+      "ca": "2026-12-28 20:15"
     },
     {
       "round": 3,
       "pos": 12,
       "player1": "Stephen Bunting",
       "player2": "Raymond van Barneveld",
-      "starts_at": "2026-12-29 13:30"
+      "starts_at": "2026-12-29 13:30",
+      "ca": "2026-12-29 16:45"
     },
     {
       "round": 3,
       "pos": 13,
       "player1": "Alan Soutar",
       "player2": "Niko Springer",
-      "starts_at": "2026-12-28 13:30"
+      "starts_at": "2026-12-28 13:30",
+      "ca": "2026-12-28 13:45"
     },
     {
       "round": 3,
       "pos": 14,
       "player1": "Cam Crabtree",
       "player2": "Man Lok Leung",
-      "starts_at": "2026-12-29 13:30"
+      "starts_at": "2026-12-29 13:30",
+      "ca": "2026-12-29 13:45"
     },
     {
       "round": 3,
       "pos": 15,
       "player1": "Michael van Gerwen",
       "player2": "Ryan Joyce",
-      "starts_at": "2026-12-29 20:00"
+      "starts_at": "2026-12-29 20:00",
+      "ca": "2026-12-29 20:15"
     },
     {
       "round": 3,
       "pos": 16,
       "player1": "Max Hopp",
       "player2": "Dave Chisnall",
-      "starts_at": "2026-12-29 13:30"
+      "starts_at": "2026-12-29 13:30",
+      "ca": "2026-12-29 15:15"
     }
   ],
   "spieler": {
