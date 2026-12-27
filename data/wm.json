@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-27T17:35:00+01:00",
+  "aktualisiert": "2026-12-27T19:05:00+01:00",
   "quellen": [
-    "https://dartsnews.com/pdc/live-world-darts-championship-raymond-smith-and-nitin-kumar-return-to-ally-pally-as-niko-springer-and-luke-woodhouse-headline",
-    "https://www.flashscore.co.za/news/darts-pdc-world-championship-soutar-wins-smith-scrap-as-woodhouse-dumped-out-of-world-darts-championship/4luQY8pn/",
     "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/12/darts-wm-ueberragend-starker-hopp-deklassiert-nijman",
     "https://www.kicker.at/baerenstarker-auftritt-hopp-deklassiert-den-nervoesen-favoriten-nijman-1283961/artikel",
     "https://www.wellington-today.co.uk/sport/darts/london-somerset-darts-1369014",
@@ -21,7 +19,9 @@
     "https://www.flashscore.com/match/darts/dekker-cor-EkbuWlzG/doets-kevin-I14LCcyQ/",
     "https://www.sport.de/darts/pdc-weltmeisterschaft/ma12731436/cor-dekker_kevin-doets/liveticker/",
     "https://www.flashscore.com/match/darts/cross-rob-zs8lbtNH/rydz-callan-IP3PWXME/",
-    "https://www.sport.de/darts/pdc-weltmeisterschaft/ma12735498/callan-rydz_rob-cross/liveticker/"
+    "https://www.sport.de/darts/pdc-weltmeisterschaft/ma12735498/callan-rydz_rob-cross/liveticker/",
+    "https://dartsnews.com/pdc/live-world-darts-championship-rob-cross-and-kevin-doets-headline-as-third-round-action-begins",
+    "https://dartsnieuws.com/pdc/live-wk-darts-jermaine-wattimena-opent-derde-ronde-later-op-middag-kevin-doets-tegen-cor-dekker"
   ],
   "rounds": [
     {
@@ -1264,7 +1264,8 @@
       "Martin Schindler"
     ],
     "check_150": [
-      "Mike De Decker"
+      "Mike De Decker",
+      "Callan Rydz"
     ]
   }
 }
