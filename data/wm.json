@@ -1,10 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-27T19:05:00+01:00",
+  "aktualisiert": "2026-12-27T22:00:00+01:00",
   "quellen": [
-    "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/12/darts-wm-ueberragend-starker-hopp-deklassiert-nijman",
-    "https://www.kicker.at/baerenstarker-auftritt-hopp-deklassiert-den-nervoesen-favoriten-nijman-1283961/artikel",
-    "https://www.wellington-today.co.uk/sport/darts/london-somerset-darts-1369014",
     "https://dave.sport/news/cam-crabtree-ryan-searle-world-darts-result/",
     "https://omroepbrabant.nl/nieuws/6040711/van-gerwen-klopt-barry-en-keert-na-kerstdagen-terug-op-wk-darts",
     "https://www.flashscore.co.uk/match/darts/barry-keane-Ycu2Oplg/van-gerwen-michael-SU4UkKsm/",
@@ -21,7 +18,10 @@
     "https://www.flashscore.com/match/darts/cross-rob-zs8lbtNH/rydz-callan-IP3PWXME/",
     "https://www.sport.de/darts/pdc-weltmeisterschaft/ma12735498/callan-rydz_rob-cross/liveticker/",
     "https://dartsnews.com/pdc/live-world-darts-championship-rob-cross-and-kevin-doets-headline-as-third-round-action-begins",
-    "https://dartsnieuws.com/pdc/live-wk-darts-jermaine-wattimena-opent-derde-ronde-later-op-middag-kevin-doets-tegen-cor-dekker"
+    "https://dartsnieuws.com/pdc/live-wk-darts-jermaine-wattimena-opent-derde-ronde-later-op-middag-kevin-doets-tegen-cor-dekker",
+    "https://dave.sport/news/martin-schindler-nine-darter-ratajski/",
+    "https://www.vavel.com/en/more-sport/2026/12/27/1285235-martin-schindler-vs-krzysztof-ratajski-live-set-by-set-score-180s-and-world-darts-championship-.html",
+    "https://dartsnews.de/pdc/video-martin-schindler-schreibt-mit-einem-neun-darter-bei-der-darts-wm-geschichte"
   ],
   "rounds": [
     {
@@ -1058,7 +1058,9 @@
       "player1": "Martin Schindler",
       "player2": "Krzysztof Ratajski",
       "starts_at": "2026-12-27 20:00",
-      "ca": "2026-12-27 20:15"
+      "ca": "2026-12-27 20:15",
+      "sets1": 4,
+      "sets2": 2
     },
     {
       "round": 3,
@@ -1266,6 +1268,9 @@
     "check_150": [
       "Mike De Decker",
       "Callan Rydz"
+    ],
+    "neun_darter": [
+      "Martin Schindler"
     ]
   }
 }
