@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-27T16:26:00+01:00",
+  "aktualisiert": "2026-12-27T17:35:00+01:00",
   "quellen": [
-    "https://www.vavel.com/en/more-sport/2026/12/22/1284874-dirk-van-duijvenbode-vs-raymond-van-barneveld-live-set-by-set-score-180s-and-world-darts-champi.html",
-    "https://www.volksstimme.de/panorama/springer-folgt-schindler-meenzer-bub-bei-wm-in-runde-drei-4379083",
     "https://dartsnews.com/pdc/live-world-darts-championship-raymond-smith-and-nitin-kumar-return-to-ally-pally-as-niko-springer-and-luke-woodhouse-headline",
     "https://www.flashscore.co.za/news/darts-pdc-world-championship-soutar-wins-smith-scrap-as-woodhouse-dumped-out-of-world-darts-championship/4luQY8pn/",
     "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/12/darts-wm-ueberragend-starker-hopp-deklassiert-nijman",
@@ -21,7 +19,9 @@
     "https://www.vavel.com/en/more-sport/2026/12/27/1285220-adam-gawlas-vs-jermaine-wattimena-live-set-by-set-score-180s-and-world-darts-championship-updat.html",
     "https://nos.nl/artikel/2645504-wattimena-voor-het-eerst-naar-achtste-finales-wk-darts-na-zege-op-gawlas",
     "https://www.flashscore.com/match/darts/dekker-cor-EkbuWlzG/doets-kevin-I14LCcyQ/",
-    "https://www.sport.de/darts/pdc-weltmeisterschaft/ma12731436/cor-dekker_kevin-doets/liveticker/"
+    "https://www.sport.de/darts/pdc-weltmeisterschaft/ma12731436/cor-dekker_kevin-doets/liveticker/",
+    "https://www.flashscore.com/match/darts/cross-rob-zs8lbtNH/rydz-callan-IP3PWXME/",
+    "https://www.sport.de/darts/pdc-weltmeisterschaft/ma12735498/callan-rydz_rob-cross/liveticker/"
   ],
   "rounds": [
     {
@@ -1022,7 +1022,9 @@
       "player1": "Callan Rydz",
       "player2": "Rob Cross",
       "starts_at": "2026-12-27 13:30",
-      "ca": "2026-12-27 16:45"
+      "ca": "2026-12-27 16:45",
+      "sets1": 0,
+      "sets2": 4
     },
     {
       "round": 3,
