@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-28T14:57:00+01:00",
+  "aktualisiert": "2026-12-28T16:27:00+01:00",
   "quellen": [
-    "https://www.vavel.com/en/more-sport/2026/12/27/1285220-adam-gawlas-vs-jermaine-wattimena-live-set-by-set-score-180s-and-world-darts-championship-updat.html",
-    "https://nos.nl/artikel/2645504-wattimena-voor-het-eerst-naar-achtste-finales-wk-darts-na-zege-op-gawlas",
     "https://www.flashscore.com/match/darts/dekker-cor-EkbuWlzG/doets-kevin-I14LCcyQ/",
     "https://www.sport.de/darts/pdc-weltmeisterschaft/ma12731436/cor-dekker_kevin-doets/liveticker/",
     "https://www.flashscore.com/match/darts/cross-rob-zs8lbtNH/rydz-callan-IP3PWXME/",
@@ -21,7 +19,9 @@
     "https://dave.sport/news/world-darts-championship-fourth-round-draw-2026-27/",
     "https://www.flashscore.co.za/match/darts/soutar-alan-0lKCTRWo/springer-niko-t6zcTJUa/",
     "https://blasterpost.com/a/alan-soutar-springer-ally-pally-last-16",
-    "https://www.sport.de/darts/pdc-weltmeisterschaft/ma12743130/alan-soutar_niko-springer/liveticker/"
+    "https://www.sport.de/darts/pdc-weltmeisterschaft/ma12743130/alan-soutar_niko-springer/liveticker/",
+    "https://flashscore.de/news/darts-pdc-weltmeisterschaft-darts-wm-live-3-runde-mit-niko-springer-gary-anderson-und-luke-humphries/rFdH02fR",
+    "https://www.vavel.com/en/more-sport/2026/12/28/1285313-archie-self-vs-andrew-gilding-live-set-by-set-score-180s-and-world-darts-championship-updates.html"
   ],
   "rounds": [
     {
@@ -1054,7 +1054,9 @@
       "player1": "Archie Self",
       "player2": "Andrew Gilding",
       "starts_at": "2026-12-28 13:30",
-      "ca": "2026-12-28 15:15"
+      "ca": "2026-12-28 15:15",
+      "sets1": 2,
+      "sets2": 4
     },
     {
       "round": 3,
@@ -1143,6 +1145,12 @@
       "pos": 2,
       "player1": "Beau Greaves",
       "player2": "Rob Cross"
+    },
+    {
+      "round": 4,
+      "pos": 4,
+      "player1": "Andrew Gilding",
+      "player2": "Martin Schindler"
     }
   ],
   "spieler": {
