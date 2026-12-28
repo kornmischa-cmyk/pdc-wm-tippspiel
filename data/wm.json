@@ -1,10 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-28T10:27:00+01:00",
+  "aktualisiert": "2026-12-28T14:57:00+01:00",
   "quellen": [
-    "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
-    "https://www.t-online.de/sport/mehr-sport/darts/id_101549218/darts-wm-2027-spielplan-alle-matches-krohne-raus-dann-spielt-schindler.html",
-    "https://www.darts1.de/dart-wm/dart-wm-startzeiten.php",
     "https://www.vavel.com/en/more-sport/2026/12/27/1285220-adam-gawlas-vs-jermaine-wattimena-live-set-by-set-score-180s-and-world-darts-championship-updat.html",
     "https://nos.nl/artikel/2645504-wattimena-voor-het-eerst-naar-achtste-finales-wk-darts-na-zege-op-gawlas",
     "https://www.flashscore.com/match/darts/dekker-cor-EkbuWlzG/doets-kevin-I14LCcyQ/",
@@ -21,7 +18,10 @@
     "https://dartsworld.com/2026/12/greaves-makes-more-history-schindler-nails-the-nine-littlers-defence-goes-on/",
     "https://www.vavel.com/en/more-sport/2026/12/27/1285243-luke-littler-vs-scott-williams-live-sets-180s-and-world-darts-championship-updates.html",
     "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
-    "https://dave.sport/news/world-darts-championship-fourth-round-draw-2026-27/"
+    "https://dave.sport/news/world-darts-championship-fourth-round-draw-2026-27/",
+    "https://www.flashscore.co.za/match/darts/soutar-alan-0lKCTRWo/springer-niko-t6zcTJUa/",
+    "https://blasterpost.com/a/alan-soutar-springer-ally-pally-last-16",
+    "https://www.sport.de/darts/pdc-weltmeisterschaft/ma12743130/alan-soutar_niko-springer/liveticker/"
   ],
   "rounds": [
     {
@@ -1104,7 +1104,9 @@
       "player1": "Alan Soutar",
       "player2": "Niko Springer",
       "starts_at": "2026-12-28 13:30",
-      "ca": "2026-12-28 13:45"
+      "ca": "2026-12-28 13:45",
+      "sets1": 4,
+      "sets2": 1
     },
     {
       "round": 3,
