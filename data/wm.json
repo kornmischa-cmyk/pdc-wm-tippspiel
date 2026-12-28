@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-28T00:35:00+01:00",
+  "aktualisiert": "2026-12-28T10:27:00+01:00",
   "quellen": [
-    "https://www.flashscore.com/match/darts/chisnall-dave-vRDFv29c/heta-damon-GYfQQCI6/",
-    "https://news.bet365.com/en-gb/article/confirmed-world-darts-championship-third-round-matches-and-schedule/2026122314050706799",
     "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
     "https://www.t-online.de/sport/mehr-sport/darts/id_101549218/darts-wm-2027-spielplan-alle-matches-krohne-raus-dann-spielt-schindler.html",
     "https://www.darts1.de/dart-wm/dart-wm-startzeiten.php",
@@ -21,7 +19,9 @@
     "https://www.skysports.com/darts/news/13627845/world-darts-championship-beau-greaves-continues-historic-run-and-becomes-first-woman-to-reach-fourth-round-at-alexandra-palace",
     "https://ukpulse.co.uk/news/beau-greaves-makes-history-at-world-darts-championship-0843",
     "https://dartsworld.com/2026/12/greaves-makes-more-history-schindler-nails-the-nine-littlers-defence-goes-on/",
-    "https://www.vavel.com/en/more-sport/2026/12/27/1285243-luke-littler-vs-scott-williams-live-sets-180s-and-world-darts-championship-updates.html"
+    "https://www.vavel.com/en/more-sport/2026/12/27/1285243-luke-littler-vs-scott-williams-live-sets-180s-and-world-darts-championship-updates.html",
+    "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
+    "https://dave.sport/news/world-darts-championship-fourth-round-draw-2026-27/"
   ],
   "rounds": [
     {
@@ -1129,6 +1129,18 @@
       "player2": "Dave Chisnall",
       "starts_at": "2026-12-29 13:30",
       "ca": "2026-12-29 15:15"
+    },
+    {
+      "round": 4,
+      "pos": 1,
+      "player1": "Luke Littler",
+      "player2": "Cor Dekker"
+    },
+    {
+      "round": 4,
+      "pos": 2,
+      "player1": "Beau Greaves",
+      "player2": "Rob Cross"
     }
   ],
   "spieler": {
