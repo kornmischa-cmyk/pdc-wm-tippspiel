@@ -1,10 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-28T21:35:00+01:00",
+  "aktualisiert": "2026-12-28T22:35:00+01:00",
   "quellen": [
-    "https://dave.sport/news/martin-schindler-nine-darter-ratajski/",
-    "https://www.vavel.com/en/more-sport/2026/12/27/1285235-martin-schindler-vs-krzysztof-ratajski-live-set-by-set-score-180s-and-world-darts-championship-.html",
-    "https://dartsnews.de/pdc/video-martin-schindler-schreibt-mit-einem-neun-darter-bei-der-darts-wm-geschichte",
     "https://www.skysports.com/darts/news/13627845/world-darts-championship-beau-greaves-continues-historic-run-and-becomes-first-woman-to-reach-fourth-round-at-alexandra-palace",
     "https://ukpulse.co.uk/news/beau-greaves-makes-history-at-world-darts-championship-0843",
     "https://dartsworld.com/2026/12/greaves-makes-more-history-schindler-nails-the-nine-littlers-defence-goes-on/",
@@ -21,7 +18,10 @@
     "https://www.dartn.de/news/dart-wm-2027-furioser-anderson-gewinnt-12-legs-in-folge-springer-scheitert-klar/",
     "https://www.skysports.com/darts/news/13628042/world-darts-championship-archie-self-sees-debut-ended-by-andrew-gilding-as-gary-anderson-eases-into-last-16-at-alexandra-palace",
     "https://nos.nl/liveblog/2645619-zonneveld-uitgeschakeld-door-sterke-ross-smith-later-humphries-en-van-veen",
-    "https://www.flashscore.co.uk/match/darts/smith-ross-l8mIsYNm/zonneveld-niels-MeTrr5Fk/"
+    "https://www.flashscore.co.uk/match/darts/smith-ross-l8mIsYNm/zonneveld-niels-MeTrr5Fk/",
+    "https://www.flashscore.com/match/darts/edhouse-ritchie-UZgDkZeQ/humphries-luke-n34VOAWo/",
+    "https://nos.nl/liveblog/2645619-humphries-eenvoudig-langs-edhouse-straks-van-veen-tegen-gurney-zonneveld-uitgeschakeld",
+    "https://www.vavel.com/en/more-sport/2026/12/28/1285317-luke-humphries-vs-ritchie-edhouse-live-set-by-set-score-180s-and-world-darts-championship-updat.html"
   ],
   "rounds": [
     {
@@ -1036,7 +1036,9 @@
       "player1": "Luke Humphries",
       "player2": "Ritchie Edhouse",
       "starts_at": "2026-12-28 20:00",
-      "ca": "2026-12-28 21:45"
+      "ca": "2026-12-28 21:45",
+      "sets1": 4,
+      "sets2": 0
     },
     {
       "round": 3,
@@ -1157,6 +1159,12 @@
       "pos": 4,
       "player1": "Andrew Gilding",
       "player2": "Martin Schindler"
+    },
+    {
+      "round": 4,
+      "pos": 3,
+      "player1": "Luke Humphries",
+      "player2": "Jermaine Wattimena"
     }
   ],
   "spieler": {
