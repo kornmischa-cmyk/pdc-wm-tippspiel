@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-28T17:40:00+01:00",
+  "aktualisiert": "2026-12-28T18:00:00+01:00",
   "quellen": [
-    "https://www.flashscore.com/match/darts/cross-rob-zs8lbtNH/rydz-callan-IP3PWXME/",
-    "https://www.sport.de/darts/pdc-weltmeisterschaft/ma12735498/callan-rydz_rob-cross/liveticker/",
     "https://dartsnews.com/pdc/live-world-darts-championship-rob-cross-and-kevin-doets-headline-as-third-round-action-begins",
     "https://dartsnieuws.com/pdc/live-wk-darts-jermaine-wattimena-opent-derde-ronde-later-op-middag-kevin-doets-tegen-cor-dekker",
     "https://dave.sport/news/martin-schindler-nine-darter-ratajski/",
@@ -21,7 +19,9 @@
     "https://flashscore.de/news/darts-pdc-weltmeisterschaft-darts-wm-live-3-runde-mit-niko-springer-gary-anderson-und-luke-humphries/rFdH02fR",
     "https://www.vavel.com/en/more-sport/2026/12/28/1285313-archie-self-vs-andrew-gilding-live-set-by-set-score-180s-and-world-darts-championship-updates.html",
     "https://betting.betfair.com/other-sports/darts/2027-world-darts-championship-betting-tips-predictions-day-16-day-preview-tuesday-best-bets-271226-1063.html",
-    "https://dave.sport/news/luke-littler-next-match-cor-dekker/"
+    "https://dave.sport/news/luke-littler-next-match-cor-dekker/",
+    "https://www.dartn.de/news/dart-wm-2027-furioser-anderson-gewinnt-12-legs-in-folge-springer-scheitert-klar/",
+    "https://www.skysports.com/darts/news/13628042/world-darts-championship-archie-self-sees-debut-ended-by-andrew-gilding-as-gary-anderson-eases-into-last-16-at-alexandra-palace"
   ],
   "rounds": [
     {
@@ -1082,7 +1082,9 @@
       "player1": "Justin Hood",
       "player2": "Gary Anderson",
       "starts_at": "2026-12-28 13:30",
-      "ca": "2026-12-28 16:45"
+      "ca": "2026-12-28 16:45",
+      "sets1": 1,
+      "sets2": 4
     },
     {
       "round": 3,
