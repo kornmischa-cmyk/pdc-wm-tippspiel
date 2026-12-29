@@ -1,6 +1,6 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-29T23:05:00+01:00",
+  "aktualisiert": "2026-12-29T23:40:00+01:00",
   "quellen": [
     "https://www.flashscore.co.uk/match/darts/smith-ross-l8mIsYNm/zonneveld-niels-MeTrr5Fk/",
     "https://www.flashscore.com/match/darts/edhouse-ritchie-UZgDkZeQ/humphries-luke-n34VOAWo/",
@@ -1173,42 +1173,48 @@
       "pos": 4,
       "player1": "Andrew Gilding",
       "player2": "Martin Schindler",
-      "starts_at": "2026-12-30 13:30"
+      "starts_at": "2026-12-30 14:15",
+      "ca": "2026-12-30 15:15"
     },
     {
       "round": 4,
       "pos": 3,
       "player1": "Luke Humphries",
       "player2": "Jermaine Wattimena",
-      "starts_at": "2026-12-30 13:30"
+      "starts_at": "2026-12-30 20:45",
+      "ca": "2026-12-30 21:45"
     },
     {
       "round": 4,
       "pos": 5,
       "player1": "Daryl Gurney",
       "player2": "Gary Anderson",
-      "starts_at": "2026-12-30 13:30"
+      "starts_at": "2026-12-30 15:45",
+      "ca": "2026-12-30 16:45"
     },
     {
       "round": 4,
       "pos": 7,
       "player1": "Alan Soutar",
       "player2": "Cam Crabtree",
-      "starts_at": "2026-12-30 20:00"
+      "starts_at": "2026-12-30 13:30",
+      "ca": "2026-12-30 13:45"
     },
     {
       "round": 4,
       "pos": 6,
       "starts_at": "2026-12-30 20:00",
       "player1": "Ross Smith",
-      "player2": "Stephen Bunting"
+      "player2": "Stephen Bunting",
+      "ca": "2026-12-30 20:15"
     },
     {
       "round": 4,
       "pos": 8,
-      "starts_at": "2026-12-30 20:00",
+      "starts_at": "2026-12-30 22:15",
       "player1": "Ryan Joyce",
-      "player2": "Dave Chisnall"
+      "player2": "Dave Chisnall",
+      "ca": "2026-12-30 23:15"
     }
   ],
   "spieler": {

@@ -48,7 +48,7 @@
     name_taken: 'Diesen Namen gibt es schon. Melde dich an oder wähle einen anderen.',
     name_invalid: 'Der Name braucht 2 bis 24 Zeichen.',
     pin_invalid: 'Die PIN muss aus genau 4 Ziffern bestehen.',
-    locked_match: 'Tippschluss: Das Spiel hat schon begonnen.',
+    locked_match: 'Tippschluss erreicht: Für dieses Spiel kann nicht mehr getippt werden.',
     match_not_ready: 'Für dieses Spiel fehlen noch Paarung oder Beginn.',
     match_unknown: 'Dieses Spiel gibt es nicht mehr.',
     sets_invalid: 'Dieses Satzergebnis ist nicht möglich.',
@@ -211,7 +211,7 @@
   // Fehlt die Datei oder ein Eintrag, gibt es einfach keine Flagge.
   const normName = (n) => String(n || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
   // Aus data/wm.json: Flaggen („spieler“) und der voraussichtliche Matchbeginn („ca“).
-  // Der Tippschluss bleibt starts_at aus der Datenbank (Beginn der Session).
+  // Der Tippschluss bleibt starts_at aus der Datenbank (ab Achtelfinale 30.12. pro Spiel, siehe automation/aufgabe.md).
   async function loadFileData() {
     try {
       const res = await fetch('data/wm.json', { cache: 'no-cache' });
