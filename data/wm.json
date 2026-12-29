@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-29T16:35:00+01:00",
+  "aktualisiert": "2026-12-29T17:05:00+01:00",
   "quellen": [
-    "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
-    "https://dave.sport/news/world-darts-championship-fourth-round-draw-2026-27/",
     "https://www.flashscore.co.za/match/darts/soutar-alan-0lKCTRWo/springer-niko-t6zcTJUa/",
     "https://blasterpost.com/a/alan-soutar-springer-ally-pally-last-16",
     "https://www.sport.de/darts/pdc-weltmeisterschaft/ma12743130/alan-soutar_niko-springer/liveticker/",
@@ -21,7 +19,9 @@
     "https://www.vavel.com/en/more-sport/2026/12/28/1285318-gian-van-veen-vs-daryl-gurney-live-set-by-set-score-180s-and-world-darts-championship-updates.html",
     "https://www.flashscore.com/match/darts/gurney-daryl-UBbHHv2p/van-veen-gian-jgT1AT29/",
     "https://www.flashscoreusa.com/news/pdc-world-darts-championship-day-sixteen-live-updates-december-29/235daTF5/",
-    "https://www.vavel.com/en/more-sport/2026/12/29/1285402-cam-crabtree-vs-man-lok-leung-live-set-by-set-score-180s-and-world-darts-championship-updates.html"
+    "https://www.vavel.com/en/more-sport/2026/12/29/1285402-cam-crabtree-vs-man-lok-leung-live-set-by-set-score-180s-and-world-darts-championship-updates.html",
+    "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/12/enttaeuschung-bei-der-darts-wm-hopp-verpasst-achtelfinale",
+    "https://www.skysportaustria.at/chisnall-zu-stark-hopp-verpasst-achtelfinale/"
   ],
   "rounds": [
     {
@@ -1142,7 +1142,9 @@
       "player1": "Max Hopp",
       "player2": "Dave Chisnall",
       "starts_at": "2026-12-29 13:30",
-      "ca": "2026-12-29 15:15"
+      "ca": "2026-12-29 15:15",
+      "sets1": 2,
+      "sets2": 4
     },
     {
       "round": 4,
