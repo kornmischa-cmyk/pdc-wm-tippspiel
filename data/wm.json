@@ -1,11 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-29T21:56:00+01:00",
+  "aktualisiert": "2026-12-29T23:05:00+01:00",
   "quellen": [
-    "https://dave.sport/news/luke-littler-next-match-cor-dekker/",
-    "https://www.dartn.de/news/dart-wm-2027-furioser-anderson-gewinnt-12-legs-in-folge-springer-scheitert-klar/",
-    "https://www.skysports.com/darts/news/13628042/world-darts-championship-archie-self-sees-debut-ended-by-andrew-gilding-as-gary-anderson-eases-into-last-16-at-alexandra-palace",
-    "https://nos.nl/liveblog/2645619-zonneveld-uitgeschakeld-door-sterke-ross-smith-later-humphries-en-van-veen",
     "https://www.flashscore.co.uk/match/darts/smith-ross-l8mIsYNm/zonneveld-niels-MeTrr5Fk/",
     "https://www.flashscore.com/match/darts/edhouse-ritchie-UZgDkZeQ/humphries-luke-n34VOAWo/",
     "https://nos.nl/liveblog/2645619-humphries-eenvoudig-langs-edhouse-straks-van-veen-tegen-gurney-zonneveld-uitgeschakeld",
@@ -21,7 +17,11 @@
     "https://www.flashscore.com/match/darts/bunting-stephen-xANKMtPG/van-barneveld-raymond-QyLUYvr0/",
     "https://dartsnews.com/pdc/live-world-darts-championship-stephen-bunting-looks-to-avoid-upset-result-against-five-time-world-champion-van-barneveld",
     "https://sport.sky.de/mehr-sportarten/artikel/darts-wm-van-gerwen-sensationell-raus-dreimaliger-weltmeister-scheitert-an-joyce/13628421/34130",
-    "https://www.sportschau.de/darts/van-gerwen-scheitert-bei-darts-wm-in-runde-drei,darts-wm-van-gerwen-joyce-100.html"
+    "https://www.sportschau.de/darts/van-gerwen-scheitert-bei-darts-wm-in-runde-drei,darts-wm-van-gerwen-joyce-100.html",
+    "https://www.tagesspiegel.de/sport/dpa-turnier-im-alexandra-palace-darts-wm-cross-stoppt-greaves-van-gerwen-ausgeschieden-16464778.html",
+    "https://www.flashscore.co.uk/match/darts/cross-rob-zs8lbtNH/greaves-beau-SrVLyn8o/",
+    "https://www.skysports.com/darts/video/13628426/world-darts-championship-rob-cross-reels-in-big-fish-in-style-vs-beau-greaves",
+    "https://www.sport1.de/tv-video/video/greaves-kann-nur-zuschauen-cross-mit-big-fish__6f0292f9-961f-4868-9220-932cdd211e06"
   ],
   "rounds": [
     {
@@ -1164,7 +1164,9 @@
       "player1": "Beau Greaves",
       "player2": "Rob Cross",
       "starts_at": "2026-12-29 20:00",
-      "ca": "2026-12-29 21:45"
+      "ca": "2026-12-29 21:45",
+      "sets1": 2,
+      "sets2": 4
     },
     {
       "round": 4,
@@ -1345,7 +1347,8 @@
       "Chris Dobey",
       "Jonny Clayton",
       "Ricky Evans",
-      "Martin Schindler"
+      "Martin Schindler",
+      "Rob Cross"
     ],
     "check_150": [
       "Mike De Decker",
