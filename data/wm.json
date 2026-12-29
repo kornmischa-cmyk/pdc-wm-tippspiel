@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-29T08:40:00+01:00",
+  "aktualisiert": "2026-12-29T16:05:00+01:00",
   "quellen": [
-    "https://dartsworld.com/2026/12/greaves-makes-more-history-schindler-nails-the-nine-littlers-defence-goes-on/",
-    "https://www.vavel.com/en/more-sport/2026/12/27/1285243-luke-littler-vs-scott-williams-live-sets-180s-and-world-darts-championship-updates.html",
     "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
     "https://dave.sport/news/world-darts-championship-fourth-round-draw-2026-27/",
     "https://www.flashscore.co.za/match/darts/soutar-alan-0lKCTRWo/springer-niko-t6zcTJUa/",
@@ -21,7 +19,9 @@
     "https://nos.nl/liveblog/2645619-humphries-eenvoudig-langs-edhouse-straks-van-veen-tegen-gurney-zonneveld-uitgeschakeld",
     "https://www.vavel.com/en/more-sport/2026/12/28/1285317-luke-humphries-vs-ritchie-edhouse-live-set-by-set-score-180s-and-world-darts-championship-updat.html",
     "https://www.vavel.com/en/more-sport/2026/12/28/1285318-gian-van-veen-vs-daryl-gurney-live-set-by-set-score-180s-and-world-darts-championship-updates.html",
-    "https://www.flashscore.com/match/darts/gurney-daryl-UBbHHv2p/van-veen-gian-jgT1AT29/"
+    "https://www.flashscore.com/match/darts/gurney-daryl-UBbHHv2p/van-veen-gian-jgT1AT29/",
+    "https://www.flashscoreusa.com/news/pdc-world-darts-championship-day-sixteen-live-updates-december-29/235daTF5/",
+    "https://www.vavel.com/en/more-sport/2026/12/29/1285402-cam-crabtree-vs-man-lok-leung-live-set-by-set-score-180s-and-world-darts-championship-updates.html"
   ],
   "rounds": [
     {
@@ -1124,7 +1124,9 @@
       "player1": "Cam Crabtree",
       "player2": "Man Lok Leung",
       "starts_at": "2026-12-29 13:30",
-      "ca": "2026-12-29 13:45"
+      "ca": "2026-12-29 13:45",
+      "sets1": 4,
+      "sets2": 2
     },
     {
       "round": 3,
