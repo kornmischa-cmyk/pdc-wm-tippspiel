@@ -1,6 +1,6 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-28T23:57:00+01:00",
+  "aktualisiert": "2026-12-29T08:40:00+01:00",
   "quellen": [
     "https://dartsworld.com/2026/12/greaves-makes-more-history-schindler-nails-the-nine-littlers-defence-goes-on/",
     "https://www.vavel.com/en/more-sport/2026/12/27/1285243-luke-littler-vs-scott-williams-live-sets-180s-and-world-darts-championship-updates.html",
@@ -1147,14 +1147,16 @@
       "pos": 1,
       "player1": "Luke Littler",
       "player2": "Cor Dekker",
-      "starts_at": "2026-12-29 20:00"
+      "starts_at": "2026-12-29 20:00",
+      "ca": "2026-12-29 23:15"
     },
     {
       "round": 4,
       "pos": 2,
       "player1": "Beau Greaves",
       "player2": "Rob Cross",
-      "starts_at": "2026-12-29 20:00"
+      "starts_at": "2026-12-29 20:00",
+      "ca": "2026-12-29 21:45"
     },
     {
       "round": 4,
