@@ -1,6 +1,6 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-29T16:05:00+01:00",
+  "aktualisiert": "2026-12-29T16:35:00+01:00",
   "quellen": [
     "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
     "https://dave.sport/news/world-darts-championship-fourth-round-draw-2026-27/",
@@ -1177,6 +1177,12 @@
       "pos": 5,
       "player1": "Daryl Gurney",
       "player2": "Gary Anderson"
+    },
+    {
+      "round": 4,
+      "pos": 7,
+      "player1": "Alan Soutar",
+      "player2": "Cam Crabtree"
     }
   ],
   "spieler": {
