@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-29T17:05:00+01:00",
+  "aktualisiert": "2026-12-29T17:35:00+01:00",
   "quellen": [
-    "https://www.flashscore.co.za/match/darts/soutar-alan-0lKCTRWo/springer-niko-t6zcTJUa/",
-    "https://blasterpost.com/a/alan-soutar-springer-ally-pally-last-16",
     "https://www.sport.de/darts/pdc-weltmeisterschaft/ma12743130/alan-soutar_niko-springer/liveticker/",
     "https://flashscore.de/news/darts-pdc-weltmeisterschaft-darts-wm-live-3-runde-mit-niko-springer-gary-anderson-und-luke-humphries/rFdH02fR",
     "https://www.vavel.com/en/more-sport/2026/12/28/1285313-archie-self-vs-andrew-gilding-live-set-by-set-score-180s-and-world-darts-championship-updates.html",
@@ -21,7 +19,9 @@
     "https://www.flashscoreusa.com/news/pdc-world-darts-championship-day-sixteen-live-updates-december-29/235daTF5/",
     "https://www.vavel.com/en/more-sport/2026/12/29/1285402-cam-crabtree-vs-man-lok-leung-live-set-by-set-score-180s-and-world-darts-championship-updates.html",
     "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/12/enttaeuschung-bei-der-darts-wm-hopp-verpasst-achtelfinale",
-    "https://www.skysportaustria.at/chisnall-zu-stark-hopp-verpasst-achtelfinale/"
+    "https://www.skysportaustria.at/chisnall-zu-stark-hopp-verpasst-achtelfinale/",
+    "https://www.sportschau.de/darts/spielplan-der-darts-wm,spielplan-darts-wm-100.html",
+    "https://www.live-darts.com/pdc-darts-news/pdc-world-championship/world-championship-results-schedule-of-play-2027/"
   ],
   "rounds": [
     {
@@ -1166,25 +1166,39 @@
       "round": 4,
       "pos": 4,
       "player1": "Andrew Gilding",
-      "player2": "Martin Schindler"
+      "player2": "Martin Schindler",
+      "starts_at": "2026-12-30 13:30"
     },
     {
       "round": 4,
       "pos": 3,
       "player1": "Luke Humphries",
-      "player2": "Jermaine Wattimena"
+      "player2": "Jermaine Wattimena",
+      "starts_at": "2026-12-30 13:30"
     },
     {
       "round": 4,
       "pos": 5,
       "player1": "Daryl Gurney",
-      "player2": "Gary Anderson"
+      "player2": "Gary Anderson",
+      "starts_at": "2026-12-30 13:30"
     },
     {
       "round": 4,
       "pos": 7,
       "player1": "Alan Soutar",
-      "player2": "Cam Crabtree"
+      "player2": "Cam Crabtree",
+      "starts_at": "2026-12-30 20:00"
+    },
+    {
+      "round": 4,
+      "pos": 6,
+      "starts_at": "2026-12-30 20:00"
+    },
+    {
+      "round": 4,
+      "pos": 8,
+      "starts_at": "2026-12-30 20:00"
     }
   ],
   "spieler": {
