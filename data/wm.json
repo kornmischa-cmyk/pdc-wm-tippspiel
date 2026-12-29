@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-29T17:35:00+01:00",
+  "aktualisiert": "2026-12-29T18:00:00+01:00",
   "quellen": [
-    "https://www.sport.de/darts/pdc-weltmeisterschaft/ma12743130/alan-soutar_niko-springer/liveticker/",
-    "https://flashscore.de/news/darts-pdc-weltmeisterschaft-darts-wm-live-3-runde-mit-niko-springer-gary-anderson-und-luke-humphries/rFdH02fR",
     "https://www.vavel.com/en/more-sport/2026/12/28/1285313-archie-self-vs-andrew-gilding-live-set-by-set-score-180s-and-world-darts-championship-updates.html",
     "https://betting.betfair.com/other-sports/darts/2027-world-darts-championship-betting-tips-predictions-day-16-day-preview-tuesday-best-bets-271226-1063.html",
     "https://dave.sport/news/luke-littler-next-match-cor-dekker/",
@@ -21,7 +19,9 @@
     "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/12/enttaeuschung-bei-der-darts-wm-hopp-verpasst-achtelfinale",
     "https://www.skysportaustria.at/chisnall-zu-stark-hopp-verpasst-achtelfinale/",
     "https://www.sportschau.de/darts/spielplan-der-darts-wm,spielplan-darts-wm-100.html",
-    "https://www.live-darts.com/pdc-darts-news/pdc-world-championship/world-championship-results-schedule-of-play-2027/"
+    "https://www.live-darts.com/pdc-darts-news/pdc-world-championship/world-championship-results-schedule-of-play-2027/",
+    "https://www.flashscore.com/match/darts/bunting-stephen-xANKMtPG/van-barneveld-raymond-QyLUYvr0/",
+    "https://dartsnews.com/pdc/live-world-darts-championship-stephen-bunting-looks-to-avoid-upset-result-against-five-time-world-champion-van-barneveld"
   ],
   "rounds": [
     {
@@ -1106,7 +1106,9 @@
       "player1": "Stephen Bunting",
       "player2": "Raymond van Barneveld",
       "starts_at": "2026-12-29 13:30",
-      "ca": "2026-12-29 16:45"
+      "ca": "2026-12-29 16:45",
+      "sets1": 4,
+      "sets2": 1
     },
     {
       "round": 3,
@@ -1193,7 +1195,9 @@
     {
       "round": 4,
       "pos": 6,
-      "starts_at": "2026-12-30 20:00"
+      "starts_at": "2026-12-30 20:00",
+      "player1": "Ross Smith",
+      "player2": "Stephen Bunting"
     },
     {
       "round": 4,
