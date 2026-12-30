@@ -1,10 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-30T17:05:00+01:00",
+  "aktualisiert": "2026-12-30T17:58:00+01:00",
   "quellen": [
-    "https://www.flashscoreusa.com/news/pdc-world-darts-championship-day-sixteen-live-updates-december-29/235daTF5/",
-    "https://www.vavel.com/en/more-sport/2026/12/29/1285402-cam-crabtree-vs-man-lok-leung-live-set-by-set-score-180s-and-world-darts-championship-updates.html",
-    "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/12/enttaeuschung-bei-der-darts-wm-hopp-verpasst-achtelfinale",
     "https://www.skysportaustria.at/chisnall-zu-stark-hopp-verpasst-achtelfinale/",
     "https://www.sportschau.de/darts/spielplan-der-darts-wm,spielplan-darts-wm-100.html",
     "https://www.live-darts.com/pdc-darts-news/pdc-world-championship/world-championship-results-schedule-of-play-2027/",
@@ -21,7 +18,10 @@
     "https://www.vavel.com/en/more-sport/2026/12/30/1285549-alan-soutar-vs-cam-crabtree-live-sets-180s-and-world-darts-championship-updates.html",
     "https://dave.sport/darts/world-darts-championship/matches/alan-soutar-vs-cam-crabtree/",
     "https://www.t-online.de/sport/mehr-sport/darts/id_101596802/darts-wm-martin-schindler-scheiter-in-dramatischem-achtelfinale-.html",
-    "https://www.flashscore.com/match/darts/gilding-andrew-x2eT5hRq/schindler-martin-pWemrnqQ/"
+    "https://www.flashscore.com/match/darts/gilding-andrew-x2eT5hRq/schindler-martin-pWemrnqQ/",
+    "https://www.vavel.com/en/more-sport/2026/12/30/1285546-daryl-gurney-vs-gary-anderson-live-sets-180s-and-world-darts-championship-updates.html",
+    "https://www.flashscore.com/match/darts/anderson-gary-MyKZZS6r/gurney-daryl-UBbHHv2p/",
+    "https://news.stv.tv/sport/alan-soutar-and-gary-anderson-book-spots-in-world-darts-championship-quarter-finals"
   ],
   "rounds": [
     {
@@ -1194,7 +1194,9 @@
       "player1": "Daryl Gurney",
       "player2": "Gary Anderson",
       "starts_at": "2026-12-30 15:45",
-      "ca": "2026-12-30 16:45"
+      "ca": "2026-12-30 16:45",
+      "sets1": 0,
+      "sets2": 4
     },
     {
       "round": 4,
