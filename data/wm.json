@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-30T00:26:00+01:00",
+  "aktualisiert": "2026-12-30T15:26:00+01:00",
   "quellen": [
-    "https://nos.nl/liveblog/2645619-humphries-eenvoudig-langs-edhouse-straks-van-veen-tegen-gurney-zonneveld-uitgeschakeld",
-    "https://www.vavel.com/en/more-sport/2026/12/28/1285317-luke-humphries-vs-ritchie-edhouse-live-set-by-set-score-180s-and-world-darts-championship-updat.html",
     "https://www.vavel.com/en/more-sport/2026/12/28/1285318-gian-van-veen-vs-daryl-gurney-live-set-by-set-score-180s-and-world-darts-championship-updates.html",
     "https://www.flashscore.com/match/darts/gurney-daryl-UBbHHv2p/van-veen-gian-jgT1AT29/",
     "https://www.flashscoreusa.com/news/pdc-world-darts-championship-day-sixteen-live-updates-december-29/235daTF5/",
@@ -21,7 +19,9 @@
     "https://www.skysports.com/darts/video/13628426/world-darts-championship-rob-cross-reels-in-big-fish-in-style-vs-beau-greaves",
     "https://www.sport1.de/tv-video/video/greaves-kann-nur-zuschauen-cross-mit-big-fish__6f0292f9-961f-4868-9220-932cdd211e06",
     "https://www.flashscore.co.uk/news/darts-pdc-world-championship-littler-beats-dekker-as-greaves-run-ends-and-van-gerwen-stunned-at-ally-pally/hGGATfU6/",
-    "https://www.lvscore.com/darts/match/cor-dekker-290mq7fj/luke-littler-11xtjkjh/"
+    "https://www.lvscore.com/darts/match/cor-dekker-290mq7fj/luke-littler-11xtjkjh/",
+    "https://www.vavel.com/en/more-sport/2026/12/30/1285549-alan-soutar-vs-cam-crabtree-live-sets-180s-and-world-darts-championship-updates.html",
+    "https://dave.sport/darts/world-darts-championship/matches/alan-soutar-vs-cam-crabtree/"
   ],
   "rounds": [
     {
@@ -1200,7 +1200,9 @@
       "player1": "Alan Soutar",
       "player2": "Cam Crabtree",
       "starts_at": "2026-12-30 13:30",
-      "ca": "2026-12-30 13:45"
+      "ca": "2026-12-30 13:45",
+      "sets1": 4,
+      "sets2": 3
     },
     {
       "round": 4,
