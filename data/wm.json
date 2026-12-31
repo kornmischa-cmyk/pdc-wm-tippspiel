@@ -1,10 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-30T23:26:00+01:00",
+  "aktualisiert": "2026-12-31T01:40:00+01:00",
   "quellen": [
-    "https://www.tagesspiegel.de/sport/dpa-turnier-im-alexandra-palace-darts-wm-cross-stoppt-greaves-van-gerwen-ausgeschieden-16464778.html",
-    "https://www.flashscore.co.uk/match/darts/cross-rob-zs8lbtNH/greaves-beau-SrVLyn8o/",
-    "https://www.skysports.com/darts/video/13628426/world-darts-championship-rob-cross-reels-in-big-fish-in-style-vs-beau-greaves",
     "https://www.sport1.de/tv-video/video/greaves-kann-nur-zuschauen-cross-mit-big-fish__6f0292f9-961f-4868-9220-932cdd211e06",
     "https://www.flashscore.co.uk/news/darts-pdc-world-championship-littler-beats-dekker-as-greaves-run-ends-and-van-gerwen-stunned-at-ally-pally/hGGATfU6/",
     "https://www.lvscore.com/darts/match/cor-dekker-290mq7fj/luke-littler-11xtjkjh/",
@@ -21,7 +18,10 @@
     "https://www.vavel.com/en/more-sport/2026/12/30/1285553-ross-smith-vs-stephen-bunting-live-sets-180s-and-world-darts-championship-updates.html",
     "https://dartsnews.com/pdc/live-world-darts-championship-ross-smith-v-stephen-bunting-and-luke-humphries-headline-wednesday-night",
     "https://www.sport1.de/news/darts-sport/pdc-darts-wm/2026/12/darts-wm-humphries-locker-weiter-smith-besiegt-bunting",
-    "https://www.skysportaustria.at/viertelfinale-ex-darts-weltmeister-humphries-locker-weiter/"
+    "https://www.skysportaustria.at/viertelfinale-ex-darts-weltmeister-humphries-locker-weiter/",
+    "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
+    "https://www.beyond.radio/news/local-sport/dave-chisnall-eliminated-from-pdc-world-darts-championship-despite-thrilling-comeback/",
+    "https://news.bet365.com/en-gb/article/ryan-joyce-v-dave-chisnall-stats-averages-180s-highest-checkout/2026123023375630890"
   ],
   "rounds": [
     {
@@ -1226,25 +1226,37 @@
       "starts_at": "2026-12-30 22:15",
       "player1": "Ryan Joyce",
       "player2": "Dave Chisnall",
-      "ca": "2026-12-30 23:15"
+      "ca": "2026-12-30 23:15",
+      "sets1": 4,
+      "sets2": 3
     },
     {
       "round": 5,
       "pos": 1,
       "player1": "Luke Littler",
-      "player2": "Rob Cross"
+      "player2": "Rob Cross",
+      "starts_at": "2027-01-01 20:00"
     },
     {
       "round": 5,
       "pos": 3,
       "player1": "Gary Anderson",
-      "player2": "Ross Smith"
+      "player2": "Ross Smith",
+      "starts_at": "2027-01-01 13:30"
     },
     {
       "round": 5,
       "pos": 2,
       "player1": "Luke Humphries",
-      "player2": "Andrew Gilding"
+      "player2": "Andrew Gilding",
+      "starts_at": "2027-01-01 20:00"
+    },
+    {
+      "round": 5,
+      "pos": 4,
+      "player1": "Alan Soutar",
+      "player2": "Ryan Joyce",
+      "starts_at": "2027-01-01 13:30"
     }
   ],
   "spieler": {
