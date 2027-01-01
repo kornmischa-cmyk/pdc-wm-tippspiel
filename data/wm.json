@@ -1,9 +1,7 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2027-01-01T15:35:00+01:00",
+  "aktualisiert": "2027-01-01T17:00:00+01:00",
   "quellen": [
-    "https://www.vavel.com/en/more-sport/2026/12/30/1285549-alan-soutar-vs-cam-crabtree-live-sets-180s-and-world-darts-championship-updates.html",
-    "https://dave.sport/darts/world-darts-championship/matches/alan-soutar-vs-cam-crabtree/",
     "https://www.t-online.de/sport/mehr-sport/darts/id_101596802/darts-wm-martin-schindler-scheiter-in-dramatischem-achtelfinale-.html",
     "https://www.flashscore.com/match/darts/gilding-andrew-x2eT5hRq/schindler-martin-pWemrnqQ/",
     "https://www.vavel.com/en/more-sport/2026/12/30/1285546-daryl-gurney-vs-gary-anderson-live-sets-180s-and-world-darts-championship-updates.html",
@@ -21,7 +19,9 @@
     "https://news.bet365.com/en-gb/article/ryan-joyce-v-dave-chisnall-stats-averages-180s-highest-checkout/2026123023375630890",
     "https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title6",
     "https://dartsplanet.tv/2027-pdc-world-darts-championship-quarter-finals-live/",
-    "https://flashscore.com/news/pdc-world-darts-championship-quarter-finals-live-updates-january-1/Czn2Wuen"
+    "https://flashscore.com/news/pdc-world-darts-championship-quarter-finals-live-updates-january-1/Czn2Wuen",
+    "https://dartscores.co.uk/match-post/2027/pdc-world-darts-championship/quarter-finals/gary-anderson-vs-ross-smith-104629",
+    "https://dartsnews.com/pdc/live-world-darts-championship-first-semi-final-places-up-for-grabs-as-smith-anderson-headlines"
   ],
   "rounds": [
     {
@@ -1244,7 +1244,9 @@
       "player1": "Gary Anderson",
       "player2": "Ross Smith",
       "starts_at": "2027-01-01 13:30",
-      "ca": "2027-01-01 15:30"
+      "ca": "2027-01-01 15:30",
+      "sets1": 2,
+      "sets2": 5
     },
     {
       "round": 5,
@@ -1272,7 +1274,9 @@
     {
       "round": 6,
       "pos": 2,
-      "starts_at": "2027-01-02 20:30"
+      "starts_at": "2027-01-02 20:30",
+      "player1": "Ross Smith",
+      "player2": "Ryan Joyce"
     },
     {
       "round": 7,
