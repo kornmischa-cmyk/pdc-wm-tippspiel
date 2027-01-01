@@ -1,6 +1,6 @@
 {
   "hinweis": "Wird von der geplanten Claude-Aufgabe gepflegt (siehe automation/aufgabe.md). Jede Änderung auf main wird per GitHub Action nach Supabase übertragen.",
-  "aktualisiert": "2026-12-31T10:35:00+01:00",
+  "aktualisiert": "2027-01-01T15:25:00+01:00",
   "quellen": [
     "https://www.flashscore.co.uk/news/darts-pdc-world-championship-littler-beats-dekker-as-greaves-run-ends-and-van-gerwen-stunned-at-ally-pally/hGGATfU6/",
     "https://www.lvscore.com/darts/match/cor-dekker-290mq7fj/luke-littler-11xtjkjh/",
@@ -1235,28 +1235,32 @@
       "pos": 1,
       "player1": "Luke Littler",
       "player2": "Rob Cross",
-      "starts_at": "2027-01-01 20:00"
+      "starts_at": "2027-01-01 21:00",
+      "ca": "2027-01-01 22:00"
     },
     {
       "round": 5,
       "pos": 3,
       "player1": "Gary Anderson",
       "player2": "Ross Smith",
-      "starts_at": "2027-01-01 13:30"
+      "starts_at": "2027-01-01 13:30",
+      "ca": "2027-01-01 15:30"
     },
     {
       "round": 5,
       "pos": 2,
       "player1": "Luke Humphries",
       "player2": "Andrew Gilding",
-      "starts_at": "2027-01-01 20:00"
+      "starts_at": "2027-01-01 20:00",
+      "ca": "2027-01-01 20:15"
     },
     {
       "round": 5,
       "pos": 4,
       "player1": "Alan Soutar",
       "player2": "Ryan Joyce",
-      "starts_at": "2027-01-01 13:30"
+      "starts_at": "2027-01-01 13:30",
+      "ca": "2027-01-01 13:45"
     },
     {
       "round": 6,
